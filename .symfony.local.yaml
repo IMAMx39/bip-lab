@@ -1,0 +1,14 @@
+# Configuration de la Symfony CLI : « symfony serve » lance aussi le hub Mercure (Docker) et le worker Messenger.
+# https://symfony.com/doc/current/setup/symfony_cli.html
+
+http:
+    use_gzip: true
+    # HTTP simple : le hub Mercure (Docker) est en HTTP, une page HTTPS ne pourrait pas s'y abonner
+    no_tls: true
+
+workers:
+    docker_compose: ~
+    # Traite les messages Messenger (toasts différés, exports) et redémarre quand le code change
+    messenger_consume_async:
+        cmd: ['symfony', 'console', 'messenger:consume', 'async']
+        watch: ['config', 'src', 'templates', 'vendor/composer/installed.json']

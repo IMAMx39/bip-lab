@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ category.title }} · Bip Lab{% endblock %}
+
+{% block body %}
+    <header class="page-head">
+        <h1><span class="page-head__icon">{{ category.icon }}</span>{{ category.title }}</h1>
+        <p>{{ category.summary }}</p>
+    </header>
+
+    {% for example in category.examples %}
+        {% set sources = example.code|map(reference => lab_source(reference))|merge([lab_source('templates/' ~ example.template)]) %}
+
+        <article class="example" id="{{ example.id }}">
+            <div class="example__code" data-controller="tabs">
+                <div class="tabs" role="tablist">
+                    {% for source in sources %}
+                        <button type="button" role="tab" class="tab" data-tabs-target="tab" data-action="tabs#select"
+                                aria-selected="{{ loop.first ? 'true' : 'false' }}" title="{{ source.label }}">
+                            {{ source.label|split('/')|last }}
+                        </button>
+                    {% endfor %}
+                </div>
+                {% for source in sources %}
+                    <div class="code" data-tabs-target="panel" {{ not loop.first ? 'hidden' }}>
+                        <p class="code__path">{{ source.label }}</p>
+                        <pre><code>{{ source.html|raw }}</code></pre>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="example__demo">
+                <h2>{{ example.title }}</h2>
+                <p class="example__text">{{ example.text }}</p>
+
+                <div class="try">
+                    {% if (example.needs ?? null) == 'user' and not app.user %}
+                        <p class="notice">Cet exemple envoie le toast à l'utilisateur connecté, par Mercure. Connectez-vous d'abord :</p>
+                        {{ include('lab/_quick_login.html.twig') }}
+                    {% else %}
+                        {{ include(example.template) }}
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    {% endfor %}
+{% endblock %}

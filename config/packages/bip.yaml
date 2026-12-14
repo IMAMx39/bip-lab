@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema.json
+# Configuration de Bip pour le lab : chaque option est montrée dans un exemple.
+bip:
+    position: bottom-right
+    auto_errors:
+        login_route: lab_login   # bouton « Se reconnecter » sur le toast de session expirée (401)
+        keep_page: true          # le lab tourne en mode debug : garder la page et afficher le toast, même pour une 500
+    mercure: true                # toasts en temps réel, sur le topic privé de chaque utilisateur
+    security: true               # toasts de connexion, de déconnexion, de page protégée et de switch_user
+    exceptions:
+        App\Domain\StockInsuffisant: warning
+    spring:
+        stiffness: 380           # raideur : plus haut = plus vif
+        damping: 30              # amortissement : plus bas = plus de rebond

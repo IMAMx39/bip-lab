@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.json
+messenger:
+    transports:
+        async:
+            dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+            # Pas de nouvelle tentative : l'exemple d'échec affiche son toast tout de suite
+            retry_strategy:
+                max_retries: 0
+
+    routing:
+        App\Message\PushToast: async
+        App\Message\ExportClients: async
+
+when@test:
+    messenger:
+        transports:
+            async: 'in-memory://'

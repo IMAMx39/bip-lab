@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <section class="hero">
+        <h1>Modifiez un contrôleur, rechargez, voyez le toast.</h1>
+        <p>
+            Chaque page montre, à gauche, le code qui s'exécute vraiment (lu dans <code>src/</code> au moment de l'affichage)
+            et, à droite, le bouton pour l'essayer. Changez un titre de toast dans un contrôleur, rechargez : le nouveau code
+            et le nouveau toast apparaissent.
+        </p>
+        <ol class="steps">
+            <li><code>docker compose up -d</code> <span>hub Mercure</span></li>
+            <li><code>symfony serve -d</code> <span>serveur et worker Messenger</span></li>
+            <li><a href="{{ path('lab_example', {category: 'toasts'}) }}">Commencer par les toasts →</a></li>
+        </ol>
+    </section>
+
+    <div class="cards">
+        {% for slug, category in lab_categories() %}
+            <a class="card" href="{{ path('lab_example', {category: slug}) }}">
+                <span class="card__icon">{{ category.icon }}</span>
+                <strong>{{ category.title }}</strong>
+                <span>{{ category.summary }}</span>
+                <small>{{ category.examples|length }} exemple{{ category.examples|length > 1 ? 's' }}</small>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock %}

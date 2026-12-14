@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Bip Lab{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%235b5bd6%22/><circle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22white%22/></svg>">
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        <header class="topbar">
+            <a class="brand" href="{{ path('lab_home') }}">
+                <span class="brand__dot"></span>Bip Lab
+            </a>
+            <span class="badge">imamx95/bip 1.3</span>
+
+            <nav class="topbar__end">
+                <span class="lang">
+                    {% for locale in ['fr', 'en'] %}
+                        <a href="{{ path('lab_locale', {locale: locale}) }}" class="{{ app.request.locale == locale ? 'is-active' }}">{{ locale|upper }}</a>
+                    {% endfor %}
+                </span>
+                {% if app.user %}
+                    <a class="user" href="{{ path('lab_account') }}">{{ app.user.userIdentifier }}</a>
+                    <a href="{{ path('lab_logout') }}">Déconnexion</a>
+                {% else %}
+                    <a href="{{ path('lab_example', {category: 'securite'}) }}">Se connecter</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <a class="sidebar__link {{ app.request.attributes.get('_route') == 'lab_home' ? 'is-active' }}" href="{{ path('lab_home') }}">
+                    <span class="sidebar__icon">⌂</span> Accueil
+                </a>
+                <p class="sidebar__title">Exemples</p>
+                {% for slug, category in lab_categories() %}
+                    <a class="sidebar__link {{ app.request.attributes.get('category') == slug ? 'is-active' }}" href="{{ path('lab_example', {category: slug}) }}">
+                        <span class="sidebar__icon">{{ category.icon }}</span> {{ category.title }}
+                    </a>
+                {% endfor %}
+            </aside>
+
+            <main class="main">
+                {% block body %}{% endblock %}
+            </main>
+        </div>
+
+        {{ bip_toaster() }}
+    </body>
+</html>

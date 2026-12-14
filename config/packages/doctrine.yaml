@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../schema.json
+# DBAL seulement : il sert à la file Messenger (SQLite), le lab n'a pas d'entité
+doctrine:
+    dbal:
+        url: '%env(resolve:DATABASE_URL)%'
+        profiling_collect_backtrace: '%kernel.debug%'

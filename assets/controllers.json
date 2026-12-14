@@ -1,0 +1,48 @@
+{
+    "controllers": {
+        "@imamx95/bip": {
+            "toaster": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@imamx95/bip/styles/bip.css": true
+                }
+            },
+            "dialog": {
+                "enabled": true,
+                "fetch": "eager"
+            },
+            "confirm": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "alert": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        },
+        "@symfony/ux-live-component": {
+            "live": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@symfony/ux-live-component/dist/live.min.css": true
+                }
+            }
+        },
+        "@symfony/ux-turbo": {
+            "turbo-core": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@symfony/ux-turbo/dist/mercure_stream_source_element.js": true
+                }
+            },
+            "mercure-turbo-stream": {
+                "enabled": false,
+                "fetch": "eager"
+            }
+        }
+    },
+    "entrypoints": []
+}
