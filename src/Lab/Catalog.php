@@ -27,6 +27,18 @@ final class Catalog
                     ['id' => 'undo', 'title' => 'Supprimer, puis annuler', 'text' => 'Le bouton Annuler du toast envoie un POST protégé par un jeton CSRF, généré par Bip.', 'code' => ['App\Controller\Example\ToastController::delete', 'App\Controller\Example\ToastController::restore'], 'template' => 'example/toasts/_undo.html.twig'],
                 ],
             ],
+            'javascript' => [
+                'title' => 'API JavaScript',
+                'icon' => '{}',
+                'summary' => 'toast(), toast.promise(), toast.progress(), actions onClick, événement bip:toast.',
+                'examples' => [
+                    ['id' => 'types', 'title' => 'toast() et ses cinq types', 'text' => 'import { toast } from \'@imamx95/bip\' : success, error, warning, info, loading, un toast persistant (duration: null) et toast.clear().', 'code' => ['assets/controllers/toast_types_controller.js'], 'template' => 'example/javascript/_types.html.twig'],
+                    ['id' => 'promise', 'title' => 'toast.promise()', 'text' => 'Un toast de chargement le temps de la requête fetch(), transformé en succès ou en erreur avec le message renvoyé par le serveur.', 'code' => ['assets/controllers/promise_controller.js', 'App\Controller\Example\JavascriptController::export'], 'template' => 'example/javascript/_promise.html.twig'],
+                    ['id' => 'progress', 'title' => 'Barre de progression', 'text' => 'toast.progress(id, valeur) fait avancer la barre sans réafficher le toast ; le même id le transforme ensuite en succès.', 'code' => ['assets/controllers/progress_controller.js'], 'template' => 'example/javascript/_progress.html.twig'],
+                    ['id' => 'action', 'title' => 'Action côté client', 'text' => 'Le bouton Annuler du toast appelle une fonction (onClick) au lieu d\'ouvrir une URL.', 'code' => ['assets/controllers/client_action_controller.js'], 'template' => 'example/javascript/_action.html.twig'],
+                    ['id' => 'event', 'title' => 'Sans import : l\'événement bip:toast', 'text' => 'Un script qui ne charge pas Bip (widget tiers, ancien code) affiche un toast avec un CustomEvent sur window.', 'code' => [], 'template' => 'example/javascript/_event.html.twig'],
+                ],
+            ],
             'turbo-stream' => [
                 'title' => 'Sans rechargement',
                 'icon' => '↯',
@@ -39,10 +51,12 @@ final class Catalog
             'confirmations' => [
                 'title' => 'Confirmations et dialogues',
                 'icon' => '◫',
-                'summary' => 'data-bip-confirm, data-turbo-confirm, dialogue avec formulaire, prompt().',
+                'summary' => 'data-bip-confirm, data-turbo-confirm, confirm() et prompt() en JavaScript, <twig:Bip:Dialog>.',
                 'examples' => [
                     ['id' => 'bip-confirm', 'title' => 'data-bip-confirm', 'text' => 'Une confirmation déclarative sur un formulaire, un bouton ou un lien, sans JavaScript à écrire.', 'code' => ['App\Controller\Example\ConfirmController::delete'], 'template' => 'example/confirmations/_bip_confirm.html.twig'],
                     ['id' => 'turbo-confirm', 'title' => 'data-turbo-confirm', 'text' => 'L\'attribut de Turbo ouvre le dialogue Bip au lieu de la boîte confirm() du navigateur.', 'code' => ['App\Controller\Example\ConfirmController::delete'], 'template' => 'example/confirmations/_turbo_confirm.html.twig'],
+                    ['id' => 'confirm-js', 'title' => 'confirm() en JavaScript', 'text' => 'confirm() renvoie une promesse : true si l\'utilisateur confirme. Options : confirmLabel, cancelLabel, danger, trigger.', 'code' => ['assets/controllers/validate_controller.js'], 'template' => 'example/confirmations/_confirm_js.html.twig'],
+                    ['id' => 'dialog-events', 'title' => 'Dialogue : taille et valeur de retour', 'text' => '<twig:Bip:Dialog size="lg">. La valeur du bouton data-bip-dismiss cliqué arrive dans l\'événement bip:dialog:close.', 'code' => ['assets/controllers/dialog_result_controller.js'], 'template' => 'example/confirmations/_dialog_events.html.twig'],
                     ['id' => 'dialog', 'title' => 'Formulaire dans un dialogue', 'text' => 'Envoyez le formulaire vide : le dialogue se rouvre de lui-même avec les erreurs.', 'code' => ['App\Controller\Example\ConfirmController::contact', 'App\Form\ContactType::buildForm'], 'template' => 'example/confirmations/_dialog.html.twig'],
                     ['id' => 'prompt', 'title' => 'prompt() : demander une valeur', 'text' => 'Le motif du refus est demandé dans un dialogue Bip, puis envoyé avec le formulaire.', 'code' => ['App\Controller\Example\ConfirmController::refuse', 'assets/controllers/reason_controller.js'], 'template' => 'example/confirmations/_prompt.html.twig'],
                 ],
@@ -79,6 +93,7 @@ final class Catalog
                 'examples' => [
                     ['id' => 'push', 'title' => 'ToastPublisher::push()', 'text' => 'Le worker Messenger envoie le toast 3 secondes plus tard, par Mercure, sur votre topic privé.', 'code' => ['App\Controller\Example\RealtimeController::later', 'App\MessageHandler\PushToastHandler::__invoke'], 'template' => 'example/temps-reel/_push.html.twig', 'needs' => 'user'],
                     ['id' => 'stamp', 'title' => 'ToastStamp : fin de tâche', 'text' => 'Le toast de chargement se transforme en succès ou en erreur quand le worker a fini. Le handler ne connaît pas Bip.', 'code' => ['App\Controller\Example\RealtimeController::export', 'App\MessageHandler\ExportClientsHandler::__invoke'], 'template' => 'example/temps-reel/_stamp.html.twig', 'needs' => 'user'],
+                    ['id' => 'progress', 'title' => 'Import avec progression', 'text' => 'Le worker renvoie le même toast avec une autre progression après chaque lot : la barre avance, puis le toast devient un succès.', 'code' => ['App\Controller\Example\RealtimeController::import', 'App\MessageHandler\ImportArticlesHandler::__invoke'], 'template' => 'example/temps-reel/_progress.html.twig', 'needs' => 'user'],
                     ['id' => 'command', 'title' => 'bip:toast depuis le terminal', 'text' => 'Envoyez-vous un toast depuis un terminal, pour essayer Mercure sans écrire de code.', 'code' => [], 'template' => 'example/temps-reel/_command.html.twig', 'needs' => 'user'],
                 ],
             ],
@@ -99,21 +114,41 @@ final class Catalog
                     ['id' => 'protected', 'title' => 'Page protégée et switch_user', 'text' => 'Sans être connecté, la page protégée redirige vers la connexion avec un toast. Alice peut prendre le compte de Bob.', 'code' => ['App\Controller\SecurityController::account'], 'template' => 'example/securite/_protected.html.twig'],
                 ],
             ],
+            'son' => [
+                'title' => 'Son et vibration',
+                'icon' => '♪',
+                'summary' => 'Un signal par type, pour les terminaux et les entrepôts ; toast.mute().',
+                'examples' => [
+                    ['id' => 'scan', 'title' => 'Forcer le son d\'un toast', 'text' => 'bip.feedback est désactivé dans ce lab : sound() et vibrate() le forcent pour un toast. La vibration ne fonctionne que sur Android.', 'code' => ['App\Controller\Example\FeedbackController::scan'], 'template' => 'example/son/_scan.html.twig'],
+                    ['id' => 'mute', 'title' => 'Un son par type, et toast.mute()', 'text' => 'Écoutez les quatre signaux, puis coupez le son : le choix est gardé dans le navigateur, même pour les toasts qui forcent le son.', 'code' => ['assets/controllers/mute_controller.js'], 'template' => 'example/son/_mute.html.twig'],
+                ],
+            ],
+            'apparence' => [
+                'title' => 'Apparence',
+                'icon' => '◐',
+                'summary' => 'Thème clair ou sombre, variables CSS --bip-*.',
+                'examples' => [
+                    ['id' => 'theme', 'title' => 'Clair, sombre ou automatique', 'text' => 'Bip suit prefers-color-scheme ; data-theme="dark" ou "light" sur <html> force le thème. Avec Bootstrap ou Tailwind, bip-bootstrap.css et bip-tailwind.css suivent leur propre mode sombre.', 'code' => ['assets/controllers/theme_controller.js', 'templates/lab/_theme_switch.html.twig', 'templates/lab/_theme_script.html.twig'], 'template' => 'example/apparence/_theme.html.twig'],
+                    ['id' => 'variables', 'title' => 'Variables CSS', 'text' => 'Couleurs et dimensions sont des variables --bip-* : changez-les ici en direct, puis recopiez-les dans votre feuille de style.', 'code' => ['assets/controllers/appearance_controller.js'], 'template' => 'example/apparence/_variables.html.twig'],
+                ],
+            ],
             'reglages' => [
                 'title' => 'Réglages',
                 'icon' => '⚙',
-                'summary' => 'bip.yaml, le ressort, la langue.',
+                'summary' => 'bip.yaml, position, pile repliée, ressort, langue.',
                 'examples' => [
                     ['id' => 'config', 'title' => 'config/packages/bip.yaml', 'text' => 'Modifiez ce fichier puis rechargez la page : en mode dev, Symfony applique le changement aussitôt. Essayez damping: 12 pour plus de rebond.', 'code' => ['config/packages/bip.yaml'], 'template' => 'example/reglages/_config.html.twig'],
+                    ['id' => 'toaster', 'title' => 'Position, pile repliée, nombre visible', 'text' => 'Essayez les options position, stack et max_visible de bip.yaml sans recharger. Avec stack: collapsed, la pile se déplie au survol.', 'code' => ['assets/controllers/toaster_settings_controller.js'], 'template' => 'example/reglages/_toaster.html.twig'],
                     ['id' => 'locale', 'title' => 'Langue', 'text' => 'Les libellés de Bip (Fermer, Annuler…) et les toasts traduisibles suivent la langue de la requête.', 'code' => ['App\Controller\Example\SettingsController::translated', 'translations/lab.fr.yaml'], 'template' => 'example/reglages/_locale.html.twig'],
                 ],
             ],
             'tests' => [
-                'title' => 'Tests',
+                'title' => 'Tests et Profiler',
                 'icon' => '✓',
-                'summary' => 'assertToastDisplayed() dans les tests fonctionnels.',
+                'summary' => 'assertToastDisplayed() dans les tests fonctionnels, panneau Bip du Profiler.',
                 'examples' => [
                     ['id' => 'assertions', 'title' => 'Les tests de ce lab', 'text' => 'BipAssertionsTrait lit les toasts de la page ou de la réponse Turbo Stream. Lancez-les avec php bin/phpunit.', 'code' => ['App\Tests\Controller\ExamplesTest::testFlashBecomesAToast', 'App\Tests\Controller\ExamplesTest::testStreamShowsAToastWithoutReload', 'App\Tests\Controller\ExamplesTest::testBusinessExceptionKeepsThePage'], 'template' => 'example/tests/_tests.html.twig'],
+                    ['id' => 'profiler', 'title' => 'Panneau Bip du Profiler', 'text' => 'La barre de débogage compte les toasts de la requête ; le panneau Bip montre ceux affichés, ceux en attente, leur canal et la configuration.', 'code' => ['App\Controller\Example\ProfilerController::profiler'], 'template' => 'example/tests/_profiler.html.twig'],
                 ],
             ],
         ];

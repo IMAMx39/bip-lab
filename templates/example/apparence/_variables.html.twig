@@ -1,0 +1,21 @@
+<div class="stack" data-controller="appearance">
+    <label class="field">--bip-accent
+        <input type="color" name="--bip-accent" data-appearance-target="input" data-action="input->appearance#change">
+        <output data-appearance-target="output"></output>
+    </label>
+    <label class="field">--bip-radius
+        <input type="range" name="--bip-radius" min="0" max="24" data-unit="px" data-appearance-target="input" data-action="input->appearance#change">
+        <output data-appearance-target="output"></output>
+    </label>
+    <label class="field">--bip-toaster-width
+        <input type="range" name="--bip-toaster-width" min="280" max="480" step="10" data-unit="px" data-appearance-target="input" data-action="input->appearance#change">
+        <output data-appearance-target="output"></output>
+    </label>
+
+    <twig:Bip:Alert type="warning" title="Aperçu">L'arrondi s'applique aussi aux alertes et aux dialogues.</twig:Bip:Alert>
+
+    <div class="row">
+        <button type="button" class="bip-button bip-button--primary" data-action="appearance#preview">Afficher un toast</button>
+        <button type="button" class="bip-button" data-action="appearance#reset">Réinitialiser</button>
+    </div>
+</div>

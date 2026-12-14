@@ -1,0 +1,10 @@
+<div class="stack" data-controller="mute">
+    <div class="row">
+        {% for type in ['success', 'error', 'warning', 'info'] %}
+            <button type="button" class="bip-button" data-action="mute#play" data-mute-type-param="{{ type }}">{{ type }}</button>
+        {% endfor %}
+    </div>
+    <div class="row">
+        <button type="button" class="bip-button" data-mute-target="mute" data-action="mute#toggle"></button>
+    </div>
+</div>

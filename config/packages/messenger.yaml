@@ -10,6 +10,7 @@ messenger:
     routing:
         App\Message\PushToast: async
         App\Message\ExportClients: async
+        App\Message\ImportArticles: async
 
 when@test:
     messenger:

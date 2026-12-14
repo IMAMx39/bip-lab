@@ -1,0 +1,7 @@
+<div class="row">
+    <form method="post" action="{{ path('tests_profiler') }}">
+        <button class="bip-button bip-button--primary">Afficher deux toasts</button>
+    </form>
+    {# Lien en dur : les routes du Profiler n'existent qu'en environnement dev #}
+    <a class="bip-button" href="/_profiler/latest?panel=bip" data-turbo="false">Ouvrir le panneau Bip</a>
+</div>

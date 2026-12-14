@@ -1,0 +1,5 @@
+{# Un script qui ne connaît pas Bip (widget tiers, code existant) n'a besoin que d'un événement du navigateur #}
+<button type="button" class="bip-button"
+        onclick="window.dispatchEvent(new CustomEvent('bip:toast', { detail: { type: 'error', title: 'Échec de connexion', description: 'Envoyé par un script qui n\'importe pas Bip.' } }))">
+    Envoyer l'événement bip:toast
+</button>

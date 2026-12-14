@@ -1,16 +1,28 @@
+/*
+ * Thème : celui du système, ou celui choisi dans la barre du haut (data-theme sur <html>, que Bip lit aussi).
+ * light-dark() prend la première couleur en clair et la seconde en sombre, selon color-scheme.
+ */
 :root {
-    --lab-bg: #f6f6f9;
-    --lab-surface: #ffffff;
-    --lab-border: #e3e3ea;
-    --lab-text: #1d1d27;
-    --lab-muted: #6b6b7b;
-    --lab-accent: #5b5bd6;
-    --lab-code-bg: #22272e;
-    --lab-code-head: #1c2128;
+    color-scheme: light dark;
+    --lab-bg: light-dark(#f6f6f9, #111114);
+    --lab-surface: light-dark(#ffffff, #1a1a1f);
+    --lab-field: light-dark(#ffffff, #141418);
+    --lab-border: light-dark(#e3e3ea, #2c2c35);
+    --lab-text: light-dark(#1d1d27, #ececf1);
+    --lab-muted: light-dark(#6b6b7b, #9a9aab);
+    --lab-accent: light-dark(#5b5bd6, #8b85ff);
+    --lab-accent-contrast: light-dark(#ffffff, #111113);
+    --lab-accent-soft: color-mix(in srgb, var(--lab-accent) 10%, transparent);
+    --lab-inline-code: light-dark(#ececf4, #26262e);
+    --lab-error: light-dark(#c4312d, #f87171);
+    --lab-code-bg: light-dark(#22272e, #16181d);
+    --lab-code-head: light-dark(#1c2128, #101215);
     --lab-code-text: #adbac7;
     --lab-radius: 10px;
-    --bip-accent: #5b5bd6;
+    --bip-accent: #5b5bd6; /* en sombre, Bip garde son propre accent, plus clair */
 }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
@@ -25,7 +37,7 @@ a { color: var(--lab-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 code, pre { font: 13px/1.6 ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace; font-variant-ligatures: none; }
-:not(pre) > code { background: #ececf4; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+:not(pre) > code { background: var(--lab-inline-code); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
 
 /* Barre du haut */
 .topbar {
@@ -36,13 +48,16 @@ code, pre { font: 13px/1.6 ui-monospace, "Cascadia Code", "SF Mono", Consolas, m
 }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; color: var(--lab-text); }
 .brand:hover { text-decoration: none; }
-.brand__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--lab-accent); box-shadow: 0 0 0 4px #5b5bd622; }
+.brand__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--lab-accent); box-shadow: 0 0 0 4px var(--lab-accent-soft); }
 .badge { font-size: 12px; color: var(--lab-muted); border: 1px solid var(--lab-border); border-radius: 999px; padding: 1px 9px; }
 .topbar__end { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 14px; }
 .user { color: var(--lab-text); font-weight: 600; }
-.lang { display: inline-flex; border: 1px solid var(--lab-border); border-radius: 6px; overflow: hidden; }
-.lang a { padding: 2px 8px; color: var(--lab-muted); font-size: 12px; }
-.lang a.is-active { background: var(--lab-accent); color: #fff; }
+.lang, .segmented { display: inline-flex; border: 1px solid var(--lab-border); border-radius: 6px; overflow: hidden; }
+.lang a, .segmented button { padding: 2px 8px; color: var(--lab-muted); font-size: 12px; }
+.segmented button { border: 0; background: none; font-family: inherit; line-height: inherit; cursor: pointer; }
+.segmented button + button { border-left: 1px solid var(--lab-border); }
+.segmented button:hover { color: var(--lab-text); }
+.lang a.is-active, .segmented button[aria-pressed="true"] { background: var(--lab-accent); color: var(--lab-accent-contrast); }
 .lang a:hover { text-decoration: none; }
 
 /* Mise en page */
@@ -54,7 +69,7 @@ code, pre { font: 13px/1.6 ui-monospace, "Cascadia Code", "SF Mono", Consolas, m
 .sidebar__title { margin: 18px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-muted); }
 .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 7px; color: var(--lab-text); font-size: 14px; }
 .sidebar__link:hover { background: var(--lab-bg); text-decoration: none; }
-.sidebar__link.is-active { background: #5b5bd614; color: var(--lab-accent); font-weight: 600; }
+.sidebar__link.is-active { background: var(--lab-accent-soft); color: var(--lab-accent); font-weight: 600; }
 .sidebar__icon { width: 18px; text-align: center; color: var(--lab-muted); }
 .sidebar__link.is-active .sidebar__icon { color: var(--lab-accent); }
 .main { padding: 32px 40px 80px; max-width: 1400px; }
@@ -65,7 +80,7 @@ code, pre { font: 13px/1.6 ui-monospace, "Cascadia Code", "SF Mono", Consolas, m
 .hero p { color: var(--lab-muted); margin: 0 0 18px; }
 .steps { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; counter-reset: step; }
 .steps li { counter-increment: step; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--lab-surface); border: 1px solid var(--lab-border); border-radius: 8px; font-size: 14px; }
-.steps li::before { content: counter(step); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--lab-accent); color: #fff; font-size: 11px; font-weight: 700; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--lab-accent); color: var(--lab-accent-contrast); font-size: 11px; font-weight: 700; }
 .steps span { color: var(--lab-muted); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
 .card {
@@ -115,16 +130,29 @@ form { margin: 0; }
 .muted { color: var(--lab-muted); }
 .notice { margin: 0 0 12px; font-size: 14px; }
 .right { text-align: right; }
-.input { padding: 7px 10px; border: 1px solid var(--lab-border); border-radius: 7px; font: inherit; background: #fff; min-width: 0; }
+.input { padding: 7px 10px; border: 1px solid var(--lab-border); border-radius: 7px; font: inherit; color: inherit; background: var(--lab-field); min-width: 0; }
 .input--small { width: 80px; }
-.table { width: 100%; border-collapse: collapse; margin-bottom: 12px; background: #fff; border-radius: 7px; overflow: hidden; }
+.table { width: 100%; border-collapse: collapse; margin-bottom: 12px; background: var(--lab-field); border-radius: 7px; overflow: hidden; }
 .table td { padding: 8px 12px; border-bottom: 1px solid var(--lab-border); font-size: 14px; }
 .command { margin: 8px 0 0; padding: 10px 14px; overflow-x: auto; border-radius: 7px; }
 .form { display: grid; gap: 12px; }
 .form label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
-.form ul { margin: 0; padding: 0; list-style: none; color: #c4312d; font-size: 13px; font-weight: 400; }
+.form ul { margin: 0; padding: 0; list-style: none; color: var(--lab-error); font-size: 13px; font-weight: 400; }
 .form > div > div { display: grid; gap: 4px; margin-bottom: 10px; }
-.form input:not([type="hidden"]) { padding: 7px 10px; border: 1px solid var(--lab-border); border-radius: 7px; font: inherit; }
+.form input:not([type="hidden"]) { padding: 7px 10px; border: 1px solid var(--lab-border); border-radius: 7px; font: inherit; color: inherit; background: var(--lab-field); }
+.form select, select.input { cursor: pointer; }
+.field { display: grid; grid-template-columns: 120px minmax(0, 1fr) 56px; align-items: center; gap: 10px; font-size: 14px; }
+.field output { color: var(--lab-muted); font-size: 13px; text-align: right; }
+.field input[type="color"] { width: 56px; height: 30px; padding: 2px; border: 1px solid var(--lab-border); border-radius: 6px; background: var(--lab-field); }
+.label { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px; }
+.bip-button[aria-pressed="true"] { border-color: var(--bip-accent); color: var(--bip-accent); }
+.lines { margin: 0 0 12px; padding: 0; list-style: none; }
+.lines li { padding: 6px 10px; border: 1px solid var(--lab-border); border-radius: 7px; background: var(--lab-field); font-size: 14px; }
+.lines li + li { margin-top: 6px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.plans div { padding: 14px; border: 1px solid var(--bip-border); border-radius: calc(var(--bip-radius) - 4px); }
+.plans strong { display: block; margin-bottom: 4px; }
 .panel { max-width: 420px; padding: 24px; background: var(--lab-surface); border: 1px solid var(--lab-border); border-radius: var(--lab-radius); }
 
 @media (max-width: 1100px) {

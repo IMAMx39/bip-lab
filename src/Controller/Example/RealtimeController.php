@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Example;
 
 use App\Message\ExportClients;
+use App\Message\ImportArticles;
 use App\Message\PushToast;
 use Imamx95\Bip\Controller\ToastTrait;
 use Imamx95\Bip\Messenger\ToastStamp;
@@ -44,5 +45,14 @@ final class RealtimeController extends AbstractController
         $bus->dispatch(new ExportClients(fail: $request->getPayload()->getBoolean('fail')), [$stamp]);
 
         return $this->toastStream(Toast::loading('Export en cours…')->id($stamp->getId()));
+    }
+
+    #[Route('/import', name: 'import')]
+    public function import(MessageBusInterface $bus): Response
+    {
+        $toastId = 'import-'.bin2hex(random_bytes(4));
+        $bus->dispatch(new ImportArticles($this->getUser()->getUserIdentifier(), $toastId));
+
+        return $this->toastStream(Toast::loading('Import des articles…')->id($toastId)->progress(0));
     }
 }

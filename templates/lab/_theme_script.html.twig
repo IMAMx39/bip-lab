@@ -1,0 +1,7 @@
+{# Dans <head>, avant le premier rendu : la page s'affiche directement avec le thème choisi, sans flash. #}
+<script>
+    (() => {
+        const theme = localStorage.getItem('lab-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    })();
+</script>

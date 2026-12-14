@@ -1,0 +1,11 @@
+<div class="stack" data-controller="toast-types">
+    <div class="row">
+        {% for type in ['success', 'error', 'warning', 'info', 'loading'] %}
+            <button type="button" class="bip-button" data-action="toast-types#show" data-toast-types-type-param="{{ type }}">{{ type }}</button>
+        {% endfor %}
+    </div>
+    <div class="row">
+        <button type="button" class="bip-button bip-button--primary" data-action="toast-types#persistent">Toast persistant</button>
+        <button type="button" class="bip-button" data-action="toast-types#clear">Tout fermer</button>
+    </div>
+</div>
