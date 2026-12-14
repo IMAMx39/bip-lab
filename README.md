@@ -78,11 +78,12 @@ Le `Dockerfile` construit une seule image : FrankenPHP sert le lab et le hub Mer
    | `PORT` | `8080` |
    | `APP_SECRET` | 32 caractères au hasard (`openssl rand -hex 16`) |
    | `MERCURE_JWT_SECRET` | 64 caractères au hasard (`openssl rand -hex 32`) |
-   | `DEFAULT_URI` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` |
-   | `MERCURE_JWT_ISSUER` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` |
-   | `MERCURE_PUBLIC_URL` | `https://${{RAILWAY_PUBLIC_DOMAIN}}/.well-known/mercure` |
    | `MERCURE_URL` | `http://localhost:8080/.well-known/mercure` |
    | `SYMFONY_TRUSTED_PROXIES` | `REMOTE_ADDR` |
+
+   `docker/start.sh` construit `DEFAULT_URI`, `MERCURE_JWT_ISSUER` et `MERCURE_PUBLIC_URL` à partir de
+   `RAILWAY_PUBLIC_DOMAIN`, que Railway fournit quand le service a un domaine public. Sur un autre hébergeur,
+   définissez-les vous-même.
 
 Railway redéploie à chaque push sur `master`. Pour essayer l'image sur votre machine :
 
