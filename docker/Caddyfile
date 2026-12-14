@@ -1,0 +1,35 @@
+{
+	skip_install_trust
+	# The hosting platform terminates HTTPS and forwards plain HTTP to the container.
+	auto_https off
+
+	frankenphp
+
+	servers {
+		# Only the platform's proxy can reach the container.
+		trusted_proxies static 0.0.0.0/0 ::/0
+	}
+}
+
+:{$PORT:8080} {
+	root /app/public
+
+	# Compressed SSE streams cost memory per subscriber.
+	@compressible not path /.well-known/mercure
+	encode @compressible zstd br gzip
+
+	mercure {
+		issuer {$MERCURE_JWT_ISSUER} {
+			publisher {
+				jwt {env.MERCURE_JWT_SECRET} HS256
+			}
+			subscriber {
+				jwt {env.MERCURE_JWT_SECRET} HS256
+			}
+		}
+		# Symfony puts the public hub URL in the "aud" claim of its tokens.
+		resource_identifier {$MERCURE_PUBLIC_URL}
+	}
+
+	php_server
+}

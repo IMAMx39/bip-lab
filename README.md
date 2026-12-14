@@ -63,3 +63,33 @@ Pour ajouter un exemple : une méthode dans un contrôleur, un gabarit, une entr
 ```bash
 php bin/phpunit
 ```
+
+## Mise en ligne (Railway)
+
+Le `Dockerfile` construit une seule image : FrankenPHP sert le lab et le hub Mercure sur le même domaine, et
+`docker/start.sh` lance aussi le worker Messenger. `railway.json` dit à Railway d'utiliser ce `Dockerfile`.
+
+1. Sur railway.com, créez un projet avec « Deploy from GitHub repo » et choisissez `bip-lab`.
+2. Dans *Settings > Networking*, cliquez sur « Generate Domain », avec le port `8080`.
+3. Dans *Variables*, ajoutez :
+
+   | Variable | Valeur |
+   |---|---|
+   | `PORT` | `8080` |
+   | `APP_SECRET` | 32 caractères au hasard (`openssl rand -hex 16`) |
+   | `MERCURE_JWT_SECRET` | 64 caractères au hasard (`openssl rand -hex 32`) |
+   | `DEFAULT_URI` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` |
+   | `MERCURE_JWT_ISSUER` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` |
+   | `MERCURE_PUBLIC_URL` | `https://${{RAILWAY_PUBLIC_DOMAIN}}/.well-known/mercure` |
+   | `MERCURE_URL` | `http://localhost:8080/.well-known/mercure` |
+   | `SYMFONY_TRUSTED_PROXIES` | `REMOTE_ADDR` |
+
+Railway redéploie à chaque push sur `master`. Pour essayer l'image sur votre machine :
+
+```bash
+docker build -t bip-lab-prod .
+docker run -p 8099:8080 -e APP_SECRET=… -e MERCURE_JWT_SECRET=… bip-lab-prod
+```
+
+En HTTP local, les toasts temps réel ne marchent pas pour un utilisateur connecté : en production, le cookie
+d'autorisation Mercure s'appelle `__Secure-mercure_access_token` et demande HTTPS.
