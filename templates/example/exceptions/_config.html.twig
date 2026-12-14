@@ -1,0 +1,9 @@
+<p class="muted">Stock disponible de ART-1188 : 2. Commandez-en 5.</p>
+<form method="post" action="{{ path('order_order') }}" class="row">
+    <input class="input input--small" type="number" name="quantity" value="5" min="1">
+    <button class="bip-button bip-button--primary">Commander (Turbo)</button>
+</form>
+<form method="post" action="{{ path('order_order') }}" class="row" data-turbo="false">
+    <input class="input input--small" type="number" name="quantity" value="5" min="1">
+    <button class="bip-button">Commander (sans Turbo)</button>
+</form>

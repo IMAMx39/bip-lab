@@ -1,0 +1,16 @@
+<table class="table">
+    <tr>
+        {% if client_deleted %}
+            <td class="muted"><s>Dupont SARL</s> — supprimé</td>
+            <td></td>
+        {% else %}
+            <td>Dupont SARL</td>
+            <td class="right">
+                <form method="post" action="{{ path('toasts_delete', {id: 7}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete7') }}">
+                    <button class="bip-button bip-button--danger">Supprimer</button>
+                </form>
+            </td>
+        {% endif %}
+    </tr>
+</table>

@@ -1,0 +1,8 @@
+<div class="row">
+    <form method="post" action="{{ path('settings_translated') }}">
+        <button class="bip-button bip-button--primary">Toast traduit</button>
+    </form>
+    <a class="bip-button" href="{{ path('lab_locale', {locale: app.request.locale == 'fr' ? 'en' : 'fr'}) }}">
+        Passer en {{ app.request.locale == 'fr' ? 'anglais' : 'français' }}
+    </a>
+</div>

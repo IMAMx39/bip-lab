@@ -1,0 +1,6 @@
+<div class="row">
+    <form method="post" action="{{ path('error_server') }}"><button class="bip-button">Erreur 500</button></form>
+    <form method="post" action="{{ path('error_forbidden') }}"><button class="bip-button">Erreur 403</button></form>
+    <form method="post" action="{{ path('error_unauthorized') }}"><button class="bip-button">Erreur 401</button></form>
+    <button type="button" class="bip-button" data-controller="offline" data-action="offline#simulate">Passer hors ligne 3 s</button>
+</div>

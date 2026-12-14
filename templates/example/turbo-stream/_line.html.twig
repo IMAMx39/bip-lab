@@ -1,0 +1,12 @@
+<table class="table">
+    <tbody id="quote-lines">
+        {% for line in lines %}
+            {{ include('example/turbo-stream/_line_row.html.twig', {number: loop.index, label: line}) }}
+        {% endfor %}
+    </tbody>
+</table>
+
+<form method="post" action="{{ path('stream_line') }}" class="row">
+    <input class="input" name="label" placeholder="Libellé de la ligne" value="Audit de sécurité">
+    <button class="bip-button bip-button--primary">Ajouter la ligne</button>
+</form>
