@@ -1,0 +1,10 @@
+<table class="table">
+    <tbody>
+        {% for name in ['close', 'cancel', 'confirm', 'sessionExpired', 'offline'] %}
+            <tr><td><code>bip_label('{{ name }}')</code></td><td>{{ bip_label(name) }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="row">
+    <button type="button" class="bip-button" data-controller="labels" data-action="labels#custom">confirm() avec setLabels()</button>
+</div>

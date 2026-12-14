@@ -29,21 +29,21 @@ Comptes de démonstration (mot de passe `demo`) : `alice@bip.lab` (peut prendre 
 | Page | Exemples |
 |---|---|
 | Bac à sable | Composer un toast, l'afficher avec JS ou PHP, copier son code |
-| Toasts | `addFlash()`, objet `Toast`, même `id` qui se transforme, « Annuler » en POST avec CSRF |
-| API JavaScript | `toast()` et ses types, `toast.promise()`, `toast.progress()`, action `onClick`, événement `bip:toast` |
+| Toasts | `addFlash()`, objet `Toast`, service `Toaster`, même `id` qui se transforme, « Annuler » en POST avec CSRF |
+| API JavaScript | `toast()` et ses types, `toast.dismiss()`, `toast.promise()`, `toast.progress()`, action `onClick`, `new Toaster()` sans Symfony, événement `bip:toast` |
 | Sans rechargement | `toastStream()`, ligne de tableau et toast dans un même Turbo Stream, Turbo Frame |
-| Confirmations et dialogues | `data-bip-confirm`, `data-turbo-confirm`, `confirm()`, `prompt()`, `<twig:Bip:Dialog>` (taille, valeur de retour, formulaire) |
+| Confirmations et dialogues | `data-bip-confirm`, `data-turbo-confirm`, `confirm()`, `prompt()` avec validation, `<twig:Bip:Dialog>` (taille, sans croix, événements, valeur de retour, formulaire) |
 | Alertes | `<twig:Bip:Alert>` |
 | Erreurs automatiques | 500, 403, 401, serveur injoignable, hors ligne |
 | Exceptions métier | `bip.exceptions`, `ToastableException`, avec et sans Turbo |
 | Temps réel | `ToastPublisher::push()` depuis le worker, import avec progression, `ToastStamp`, `bin/console bip:toast` |
 | Live Components | `LiveToastTrait` |
 | Connexion et sécurité | Bienvenue, déconnexion, page protégée, `switch_user` |
-| Son et vibration | `->sound()`, `->vibrate()`, un son par type, `toast.mute()` |
+| Son et vibration | `->sound()`, `->vibrate()`, `->silent()`, son pour toute une page (`bip_toaster(sound: true)`), `bip.feedback.types`, `toast.mute()` |
 | Cas limites | Rafale, contenu difficile (HTML, emojis, arabe), même toast renvoyé, navigation, onglet caché, plusieurs onglets, clavier |
 | Apparence | Thème clair, sombre ou automatique, Bootstrap et Tailwind (dans des iframes), animations réduites, variables `--bip-*` |
-| Réglages | `config/packages/bip.yaml`, position, pile repliée, durées, ressort, langue, flashes traduits |
-| Tests et Profiler | `BipAssertionsTrait`, panneau Bip du Profiler |
+| Réglages | `config/packages/bip.yaml`, position, pile repliée, durées, ressort, 7 langues, flashes traduits, `bip_label()` et `setLabels()`, options qui coupent une fonctionnalité |
+| Tests et Profiler | `BipAssertionsTrait` (`assertToastDisplayed()`, `assertToastCount()`, `assertNoToast()`), panneau Bip du Profiler |
 
 Le sélecteur « Auto / Clair / Sombre » de la barre du haut change le thème du lab et celui de Bip (`data-theme` sur `<html>`).
 L'exemple Tailwind charge Tailwind depuis jsDelivr : il demande un accès à internet.

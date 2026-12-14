@@ -55,7 +55,7 @@ final class LabController extends AbstractController
         return $this->render('lab/example.html.twig', $parameters);
     }
 
-    #[Route('/langue/{locale}', name: 'lab_locale', requirements: ['locale' => 'fr|en'], methods: ['GET'])]
+    #[Route('/langue/{locale}', name: 'lab_locale', requirements: ['locale' => 'fr|en|de|es|it|nl|pt'], methods: ['GET'])]
     public function locale(Request $request, string $locale): Response
     {
         $request->getSession()->set('_locale', $locale);

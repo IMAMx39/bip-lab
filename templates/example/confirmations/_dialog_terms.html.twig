@@ -1,0 +1,14 @@
+<div data-controller="terms" data-action="bip:dialog:open->terms#opened bip:dialog:close->terms#closed">
+    <button type="button" class="bip-button bip-button--primary" data-bip-open="terms">Lire les conditions</button>
+
+    {# closable: false, pas de bouton × : l'utilisateur choisit dans le pied du dialogue #}
+    <twig:Bip:Dialog id="terms" title="Conditions d'utilisation" :closable="false">
+        <p class="bip-dialog__text">Les données de vos clients restent hébergées en France et ne sont jamais revendues.</p>
+        <p class="bip-dialog__text muted" data-terms-target="openedAt"></p>
+
+        <twig:block name="footer">
+            <button type="button" class="bip-button" data-bip-dismiss="refuse">Refuser</button>
+            <button type="button" class="bip-button bip-button--primary" data-bip-dismiss="accept">Accepter</button>
+        </twig:block>
+    </twig:Bip:Dialog>
+</div>

@@ -7,6 +7,8 @@ bip:
         keep_page: true          # le lab tourne en mode debug : garder la page et afficher le toast, même pour une 500
     mercure: true                # toasts en temps réel, sur le topic privé de chaque utilisateur
     security: true               # toasts de connexion, de déconnexion, de page protégée et de switch_user
+    feedback:
+        types: [error, warning, success, info]  # en mode terminal, info a aussi son signal (un « tic » léger)
     flash_translation_domain: lab  # les addFlash('success', 'flash.client_saved') sont traduits ; un texte sans traduction reste tel quel
     exceptions:
         App\Domain\StockInsuffisant: warning

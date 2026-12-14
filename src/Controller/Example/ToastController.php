@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Example;
 
+use App\Inventory\LowStockNotifier;
 use Imamx95\Bip\Controller\ToastTrait;
 use Imamx95\Bip\Toast\Toast;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -42,6 +43,15 @@ final class ToastController extends AbstractController
         );
 
         return $this->redirectToRoute('lab_example', ['category' => 'toasts'], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/inventaire', name: 'inventory')]
+    public function inventory(LowStockNotifier $notifier): Response
+    {
+        // Le contrôleur ne crée pas le toast : c'est le service qui l'ajoute
+        $notifier->check('ART-1188', 2);
+
+        return $this->redirectToRoute('lab_example', ['category' => 'toasts', '_fragment' => 'service'], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/import', name: 'import_start')]

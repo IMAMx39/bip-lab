@@ -1,0 +1,6 @@
+{#
+    Le conteneur des toasts, une fois par page. En mode terminal (cookie posé par l'exemple « Son et vibration »),
+    son et vibration sont activés pour toute la page ; sinon, c'est la configuration bip.feedback qui décide (null).
+#}
+{% set terminal = app.request.cookies.has('lab_terminal') %}
+{{ bip_toaster(sound: terminal ?: null, vibrate: terminal ?: null) }}
