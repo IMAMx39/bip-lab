@@ -1,3 +1,6 @@
+flash:
+    client_saved: 'Client enregistré'
+
 order:
     saved: 'Commande %number% enregistrée'
     sent: 'Confirmation envoyée à %email%'

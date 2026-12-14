@@ -27,7 +27,12 @@ return [
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@hotwired/turbo' => ['version' => '8.0.23'],
     '@imamx95/bip' => ['path' => './vendor/imamx95/bip/assets/src/index.js'],
+    '@imamx95/bip/styles/bip-bootstrap.css' => ['path' => './vendor/imamx95/bip/assets/src/styles/bip-bootstrap.css', 'type' => 'css'],
+    '@imamx95/bip/styles/bip-tailwind.css' => ['path' => './vendor/imamx95/bip/assets/src/styles/bip-tailwind.css', 'type' => 'css'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'frame-bootstrap' => ['path' => './assets/frame-bootstrap.js', 'entrypoint' => true],
+    'frame-tailwind' => ['path' => './assets/frame-tailwind.js', 'entrypoint' => true],
+    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
 ];

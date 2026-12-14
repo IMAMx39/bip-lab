@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('error_server') }}"
+      data-controller="network" data-action="turbo:before-fetch-request->network#unreachable">
+    <button class="bip-button">Serveur injoignable</button>
+</form>

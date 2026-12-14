@@ -1,0 +1,30 @@
+<div class="playground" data-controller="playground">
+    {{ form_start(playground_form, {attr: {class: 'form', novalidate: 'novalidate', 'data-playground-target': 'form', 'data-action': 'input->playground#render change->playground#render'}}) }}
+        <div class="playground__fields">
+            {% for name in ['type', 'title', 'description', 'id', 'duration', 'progress', 'actionLabel', 'actionUrl'] %}
+                {{ form_row(playground_form[name], {attr: {class: 'input'}}) }}
+            {% endfor %}
+        </div>
+        <div class="row playground__checks">
+            {{ form_row(playground_form.persistent) }}
+            {{ form_row(playground_form.sound) }}
+            {{ form_row(playground_form.vibrate) }}
+        </div>
+        <div class="row">
+            <button type="button" class="bip-button bip-button--primary" data-action="playground#show">Afficher avec JS</button>
+            <button class="bip-button bip-button--primary">Afficher avec PHP</button>
+        </div>
+    {{ form_end(playground_form) }}
+
+    <div class="playground__code">
+        {% for lang, label in {php: 'PHP, dans un contrôleur', js: 'JavaScript'} %}
+            <div class="code">
+                <p class="code__path playground__head">
+                    {{ label }}
+                    <button type="button" class="tab" data-action="playground#copy" data-playground-lang-param="{{ lang }}">Copier</button>
+                </p>
+                <pre><code data-playground-target="{{ lang }}"></code></pre>
+            </div>
+        {% endfor %}
+    </div>
+</div>

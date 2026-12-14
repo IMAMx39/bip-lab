@@ -11,11 +11,19 @@ namespace App\Lab;
 final class Catalog
 {
     /**
-     * @return array<string, array{title: string, icon: string, summary: string, examples: list<array{id: string, title: string, text: string, code: list<string>, template: string, needs?: string}>}>
+     * @return array<string, array{title: string, icon: string, summary: string, examples: list<array{id: string, title: string, text: string, code: list<string>, template: string, needs?: string, wide?: bool}>}>
      */
     public static function categories(): array
     {
         return [
+            'bac-a-sable' => [
+                'title' => 'Bac à sable',
+                'icon' => '✎',
+                'summary' => 'Composez un toast, affichez-le, copiez son code PHP et JavaScript.',
+                'examples' => [
+                    ['id' => 'playground', 'title' => 'Composer un toast', 'text' => 'Chaque option de Bip a son champ. « Afficher avec JS » appelle toast() dans le navigateur ; « Afficher avec PHP » envoie le formulaire au serveur, qui répond avec toastStream(). Les deux toasts sont identiques.', 'code' => ['App\Lab\PlaygroundToast', 'App\Controller\Example\PlaygroundController::show', 'assets/controllers/playground_controller.js'], 'template' => 'example/bac-a-sable/_playground.html.twig', 'wide' => true],
+                ],
+            ],
             'toasts' => [
                 'title' => 'Toasts',
                 'icon' => '◉',
@@ -42,10 +50,11 @@ final class Catalog
             'turbo-stream' => [
                 'title' => 'Sans rechargement',
                 'icon' => '↯',
-                'summary' => 'Réponses Turbo Stream : le toast arrive, la page ne bouge pas.',
+                'summary' => 'Réponses Turbo Stream et Turbo Frames : le toast arrive, la page ne bouge pas.',
                 'examples' => [
                     ['id' => 'stream', 'title' => 'toastStream()', 'text' => 'Le formulaire est envoyé par Turbo ; la réponse Turbo Stream affiche le toast sans recharger.', 'code' => ['App\Controller\Example\StreamController::addToCart'], 'template' => 'example/turbo-stream/_stream.html.twig'],
                     ['id' => 'line', 'title' => 'Une ligne et son toast', 'text' => 'Un même Turbo Stream ajoute la ligne au tableau et affiche le toast, avec bip_toast_stream().', 'code' => ['App\Controller\Example\StreamController::addLine', 'templates/example/turbo-stream/line_added.stream.html.twig'], 'template' => 'example/turbo-stream/_line.html.twig'],
+                    ['id' => 'frame', 'title' => 'Dans une Turbo Frame', 'text' => 'Le formulaire est dans une <turbo-frame> : la réponse met à jour la frame et affiche le toast. Une erreur 403 ou 500 garde le contenu de la frame au lieu d\'afficher « Content missing ».', 'code' => ['App\Controller\Example\StreamController::reserve', 'templates/example/turbo-stream/stock_reserved.stream.html.twig', 'templates/example/turbo-stream/_stock.html.twig'], 'template' => 'example/turbo-stream/_frame.html.twig'],
                 ],
             ],
             'confirmations' => [
@@ -72,9 +81,10 @@ final class Catalog
             'erreurs' => [
                 'title' => 'Erreurs automatiques',
                 'icon' => '⚠',
-                'summary' => '500, 403, 401 et hors ligne : un toast sans une ligne de code.',
+                'summary' => '500, 403, 401, serveur injoignable et hors ligne : un toast sans une ligne de code.',
                 'examples' => [
                     ['id' => 'http', 'title' => 'Réponses d\'erreur', 'text' => 'Le contrôleur échoue ; Bip garde la page et affiche le toast qui correspond au statut.', 'code' => ['App\Controller\Example\ErrorController::serverError', 'App\Controller\Example\ErrorController::forbidden', 'App\Controller\Example\ErrorController::unauthorized'], 'template' => 'example/erreurs/_http.html.twig'],
+                    ['id' => 'network', 'title' => 'Serveur injoignable', 'text' => 'La requête n\'atteint pas le serveur (coupure, serveur arrêté) : Bip affiche « Impossible de joindre le serveur ». Ici, la panne est simulée en dirigeant la requête vers un port fermé.', 'code' => ['assets/controllers/network_controller.js'], 'template' => 'example/erreurs/_network.html.twig'],
                 ],
             ],
             'exceptions' => [
@@ -126,10 +136,26 @@ final class Catalog
             'apparence' => [
                 'title' => 'Apparence',
                 'icon' => '◐',
-                'summary' => 'Thème clair ou sombre, variables CSS --bip-*.',
+                'summary' => 'Thème clair ou sombre, Bootstrap et Tailwind, animations réduites, variables CSS --bip-*.',
                 'examples' => [
                     ['id' => 'theme', 'title' => 'Clair, sombre ou automatique', 'text' => 'Bip suit prefers-color-scheme ; data-theme="dark" ou "light" sur <html> force le thème. Avec Bootstrap ou Tailwind, bip-bootstrap.css et bip-tailwind.css suivent leur propre mode sombre.', 'code' => ['assets/controllers/theme_controller.js', 'templates/lab/_theme_switch.html.twig', 'templates/lab/_theme_script.html.twig'], 'template' => 'example/apparence/_theme.html.twig'],
+                    ['id' => 'frameworks', 'title' => 'Bootstrap et Tailwind', 'text' => 'bip-bootstrap.css et bip-tailwind.css relient Bip aux variables du framework : police, arrondis, ombre, couleurs et mode sombre (data-bs-theme, classe dark). Chaque framework est chargé dans une iframe, pour ne pas changer le style du lab.', 'code' => ['assets/frame-bootstrap.js', 'assets/frame-tailwind.js', 'templates/frame/tailwind.html.twig', 'assets/controllers/frame_theme_controller.js', 'importmap.php'], 'template' => 'example/apparence/_frameworks.html.twig', 'wide' => true],
+                    ['id' => 'motion', 'title' => 'Animations réduites', 'text' => 'Avec prefers-reduced-motion: reduce, toasts et dialogues apparaissent sans ressort. Pour essayer : DevTools, menu ⋮ > More tools > Rendering > Emulate CSS media feature prefers-reduced-motion.', 'code' => ['assets/controllers/motion_controller.js'], 'template' => 'example/apparence/_motion.html.twig'],
                     ['id' => 'variables', 'title' => 'Variables CSS', 'text' => 'Couleurs et dimensions sont des variables --bip-* : changez-les ici en direct, puis recopiez-les dans votre feuille de style.', 'code' => ['assets/controllers/appearance_controller.js'], 'template' => 'example/apparence/_variables.html.twig'],
+                ],
+            ],
+            'cas-limites' => [
+                'title' => 'Cas limites',
+                'icon' => '⚡',
+                'summary' => 'Rafale, contenu difficile, onglet caché, plusieurs onglets, clavier : ce qui casse souvent.',
+                'examples' => [
+                    ['id' => 'burst', 'title' => 'Rafale de 20 toasts', 'text' => 'Seuls max_visible toasts restent à l\'écran (5 par défaut). Avec le son, une rafale ne fait qu\'un signal.', 'code' => ['assets/controllers/burst_controller.js'], 'template' => 'example/cas-limites/_burst.html.twig'],
+                    ['id' => 'content', 'title' => 'Contenu difficile', 'text' => 'Texte long, mot sans espace, HTML, emojis, arabe : le même contenu envoyé par JavaScript et par PHP. Le HTML doit rester du texte.', 'code' => ['App\Controller\Example\EdgeCaseController', 'assets/controllers/hard_content_controller.js'], 'template' => 'example/cas-limites/_content.html.twig'],
+                    ['id' => 'same', 'title' => 'Le même toast, deux fois', 'text' => 'Même id et même contenu : le toast ne bouge pas, sa minuterie repart. Même id et autre contenu : il se transforme.', 'code' => ['assets/controllers/same_toast_controller.js'], 'template' => 'example/cas-limites/_same.html.twig'],
+                    ['id' => 'navigation', 'title' => 'Changer de page', 'text' => 'Le conteneur des toasts est permanent pour Turbo : un toast affiché survit à la navigation.', 'code' => ['assets/controllers/survivor_controller.js'], 'template' => 'example/cas-limites/_navigation.html.twig'],
+                    ['id' => 'hidden', 'title' => 'Onglet caché', 'text' => 'Lancez le compte à rebours, passez sur un autre onglet, revenez après 10 secondes : le toast vous attend.', 'code' => ['assets/controllers/hidden_tab_controller.js'], 'template' => 'example/cas-limites/_hidden.html.twig'],
+                    ['id' => 'tabs', 'title' => 'Plusieurs onglets', 'text' => 'Ouvrez un 2e onglet, puis demandez un toast au worker : Mercure l\'affiche dans tous les onglets de l\'utilisateur.', 'code' => ['App\Controller\Example\RealtimeController::later'], 'template' => 'example/cas-limites/_tabs.html.twig', 'needs' => 'user'],
+                    ['id' => 'keyboard', 'title' => 'Au clavier', 'text' => 'Sans souris : vérifiez chaque point de la liste.', 'code' => ['assets/controllers/keyboard_controller.js'], 'template' => 'example/cas-limites/_keyboard.html.twig'],
                 ],
             ],
             'reglages' => [
@@ -138,8 +164,8 @@ final class Catalog
                 'summary' => 'bip.yaml, position, pile repliée, ressort, langue.',
                 'examples' => [
                     ['id' => 'config', 'title' => 'config/packages/bip.yaml', 'text' => 'Modifiez ce fichier puis rechargez la page : en mode dev, Symfony applique le changement aussitôt. Essayez damping: 12 pour plus de rebond.', 'code' => ['config/packages/bip.yaml'], 'template' => 'example/reglages/_config.html.twig'],
-                    ['id' => 'toaster', 'title' => 'Position, pile repliée, nombre visible', 'text' => 'Essayez les options position, stack et max_visible de bip.yaml sans recharger. Avec stack: collapsed, la pile se déplie au survol.', 'code' => ['assets/controllers/toaster_settings_controller.js'], 'template' => 'example/reglages/_toaster.html.twig'],
-                    ['id' => 'locale', 'title' => 'Langue', 'text' => 'Les libellés de Bip (Fermer, Annuler…) et les toasts traduisibles suivent la langue de la requête.', 'code' => ['App\Controller\Example\SettingsController::translated', 'translations/lab.fr.yaml'], 'template' => 'example/reglages/_locale.html.twig'],
+                    ['id' => 'toaster', 'title' => 'Position, pile, nombre visible, durées', 'text' => 'Essayez les options position, stack, max_visible et durations de bip.yaml sans recharger. Avec stack: collapsed, la pile se déplie au survol.', 'code' => ['assets/controllers/toaster_settings_controller.js'], 'template' => 'example/reglages/_toaster.html.twig'],
+                    ['id' => 'locale', 'title' => 'Langue', 'text' => 'Les libellés de Bip (Fermer, Annuler…), les toasts traduisibles et, avec flash_translation_domain, les addFlash() suivent la langue de la requête.', 'code' => ['App\Controller\Example\SettingsController::translated', 'App\Controller\Example\SettingsController::translatedFlash', 'translations/lab.fr.yaml', 'translations/lab.en.yaml'], 'template' => 'example/reglages/_locale.html.twig'],
                 ],
             ],
             'tests' => [
@@ -155,7 +181,7 @@ final class Catalog
     }
 
     /**
-     * @return array{title: string, icon: string, summary: string, examples: list<array{id: string, title: string, text: string, code: list<string>, template: string, needs?: string}>}|null
+     * @return array{title: string, icon: string, summary: string, examples: list<array{id: string, title: string, text: string, code: list<string>, template: string, needs?: string, wide?: bool}>}|null
      */
     public static function category(string $slug): ?array
     {

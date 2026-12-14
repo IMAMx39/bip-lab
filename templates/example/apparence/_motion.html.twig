@@ -1,0 +1,10 @@
+<div class="stack" data-controller="motion">
+    <p class="notice" data-motion-target="status" aria-live="polite"></p>
+    <div class="row">
+        <button type="button" class="bip-button bip-button--primary" data-action="motion#show">Afficher un toast</button>
+        <button type="button" class="bip-button" data-bip-open="change-plan-motion">Ouvrir un dialogue</button>
+    </div>
+    <twig:Bip:Dialog id="change-plan-motion" title="Dialogue de test">
+        <p class="bip-dialog__text">Sans animation, il s'ouvre et se ferme directement.</p>
+    </twig:Bip:Dialog>
+</div>

@@ -3,7 +3,7 @@ import { getActiveToaster, toast } from '@imamx95/bip';
 
 /**
  * Change les réglages du toaster de la page jusqu'au prochain rechargement complet.
- * Dans une application, ils vont dans bip.yaml : position, stack et max_visible.
+ * Dans une application, ils vont dans bip.yaml : position, stack, max_visible et durations.
  */
 export default class extends Controller {
     position({ params: { value }, currentTarget }) {
@@ -18,6 +18,17 @@ export default class extends Controller {
 
     maxVisible({ params: { value }, currentTarget }) {
         this.configure({ maxVisible: value }, currentTarget);
+        this.burst();
+    }
+
+    durations({ params: { value }, currentTarget }) {
+        // Millisecondes par type ; null garde le toast jusqu'à sa fermeture
+        const durations = {
+            short: { success: 1500, info: 1500, warning: 2500, error: 3000 },
+            default: { success: 4000, info: 4000, warning: 6000, error: 8000 },
+            long: { success: 10000, info: 10000, warning: 15000, error: null },
+        }[value];
+        this.configure({ durations }, currentTarget);
         this.burst();
     }
 

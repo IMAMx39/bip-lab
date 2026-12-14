@@ -27,6 +27,22 @@ final class StreamController extends AbstractController
         );
     }
 
+    #[Route('/stock', name: 'reserve')]
+    public function reserve(Request $request): Response
+    {
+        $stock = max(0, $request->getSession()->get('stock', 5) - 1);
+        $request->getSession()->set('stock', $stock);
+        $request->setRequestFormat(TurboBundle::STREAM_FORMAT);
+
+        // La réponse met à jour la frame et affiche le toast, dans le même Turbo Stream
+        return $this->render('example/turbo-stream/stock_reserved.stream.html.twig', [
+            'stock' => $stock,
+            'toast' => 0 === $stock
+                ? Toast::warning('Dernier article réservé')->description('ART-1188 est épuisé.')
+                : Toast::success('Article réservé')->description(\sprintf('Il en reste %d.', $stock)),
+        ]);
+    }
+
     #[Route('/lignes', name: 'line')]
     public function addLine(Request $request): Response
     {

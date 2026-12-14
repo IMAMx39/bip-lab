@@ -22,4 +22,12 @@
             {% endfor %}
         </div>
     </div>
+    <div>
+        <p class="label">durations</p>
+        <div class="row" role="group" aria-label="Durées">
+            {% for value, label in {short: 'courtes', default: 'par défaut', long: 'longues'} %}
+                <button type="button" class="bip-button" data-action="toaster-settings#durations" data-toaster-settings-value-param="{{ value }}">{{ label }}</button>
+            {% endfor %}
+        </div>
+    </div>
 </div>

@@ -11,7 +11,7 @@
     {% for example in category.examples %}
         {% set sources = example.code|map(reference => lab_source(reference))|merge([lab_source('templates/' ~ example.template)]) %}
 
-        <article class="example" id="{{ example.id }}">
+        <article class="example {{ (example.wide ?? false) ? 'example--wide' }}" id="{{ example.id }}">
             <div class="example__code" data-controller="tabs">
                 <div class="tabs" role="tablist">
                     {% for source in sources %}

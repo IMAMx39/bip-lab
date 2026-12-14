@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" class="{{ theme }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bip avec Tailwind</title>
+        {# Tailwind compilé dans le navigateur : pratique pour une démo, pas pour la production #}
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style type="text/tailwindcss">
+            @custom-variant dark (&:where(.dark, .dark *));
+
+            /* Un thème personnalisé : Bip prend cet accent, cet arrondi et cette police */
+            @theme static {
+                --color-indigo-600: oklch(51.1% 0.096 186.391);
+                --color-indigo-400: oklch(77.7% 0.152 181.912);
+                --radius-xl: 0.375rem;
+                --font-sans: ui-rounded, "Segoe UI", system-ui, sans-serif;
+            }
+        </style>
+        {{ importmap('frame-tailwind') }}
+    </head>
+    <body class="bg-white p-4 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100"
+          data-controller="frame-theme" data-frame-theme-framework-value="tailwind">
+        <div class="mb-4 flex items-center justify-between">
+            <h1 class="text-sm font-semibold">Tailwind CSS 4, accent indigo-600 redéfini</h1>
+            <div class="inline-flex overflow-hidden rounded-xl border border-zinc-300 text-xs dark:border-zinc-700" role="group" aria-label="Thème Tailwind">
+                <button type="button" class="px-3 py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800" data-action="frame-theme#light">Clair</button>
+                <button type="button" class="border-l border-zinc-300 px-3 py-1 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800" data-action="frame-theme#dark">Sombre</button>
+            </div>
+        </div>
+
+        <twig:Bip:Alert type="success" compact>Alerte Bip, aux couleurs du thème Tailwind.</twig:Bip:Alert>
+
+        <div class="mt-4 flex flex-wrap gap-2" data-controller="toast-types">
+            <button type="button" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-sm text-white" data-action="toast-types#show" data-toast-types-type-param="success">Toast</button>
+            <button type="button" class="rounded-xl border border-red-600 px-3 py-1.5 text-sm text-red-600" data-action="toast-types#show" data-toast-types-type-param="error">Toast d'erreur</button>
+            <button type="button" class="rounded-xl border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-700" data-bip-open="tailwind-dialog">Dialogue</button>
+        </div>
+
+        <twig:Bip:Dialog id="tailwind-dialog" title="Supprimer le client ?">
+            <p class="bip-dialog__text">Dupont SARL et ses 12 commandes seront supprimés.</p>
+            <twig:block name="footer">
+                <button type="button" class="bip-button" data-bip-dismiss>Annuler</button>
+                <button type="button" class="bip-button bip-button--danger" data-bip-dismiss="delete">Supprimer</button>
+            </twig:block>
+        </twig:Bip:Dialog>
+
+        {{ bip_toaster('bottom-right') }}
+    </body>
+</html>

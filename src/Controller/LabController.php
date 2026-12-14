@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Form\ContactType;
+use App\Form\PlaygroundType;
+use App\Lab\PlaygroundToast;
 use App\Lab\Catalog;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -24,7 +26,7 @@ final class LabController extends AbstractController
     }
 
     #[Route('/exemples/{category}', name: 'lab_example', methods: ['GET'])]
-    public function example(Request $request, string $category, ?FormInterface $contactForm = null): Response
+    public function example(Request $request, string $category, ?FormInterface $contactForm = null, ?FormInterface $playgroundForm = null): Response
     {
         $definition = Catalog::category($category) ?? throw $this->createNotFoundException(\sprintf('Catégorie "%s" inconnue.', $category));
 
@@ -36,8 +38,15 @@ final class LabController extends AbstractController
                 'action' => $this->generateUrl('confirm_contact'),
             ]);
         }
+        if ('bac-a-sable' === $category) {
+            // Rendu par PlaygroundController::show avec les erreurs, sinon formulaire prérempli
+            $parameters['playground_form'] = $playgroundForm ?? $this->createForm(PlaygroundType::class, new PlaygroundToast(), [
+                'action' => $this->generateUrl('playground_show'),
+            ]);
+        }
         if ('turbo-stream' === $category) {
             $parameters['lines'] = $request->getSession()->get('lines', []);
+            $parameters['stock'] = $request->getSession()->get('stock', 5);
         }
         if ('toasts' === $category) {
             $parameters['client_deleted'] = $request->getSession()->get('client_deleted', false);

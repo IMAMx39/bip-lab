@@ -1,3 +1,6 @@
+flash:
+    client_saved: 'Customer saved'
+
 order:
     saved: 'Order %number% saved'
     sent: 'Confirmation sent to %email%'

@@ -1,0 +1,19 @@
+{% set contents = constant('App\\Controller\\Example\\EdgeCaseController::CONTENTS') %}
+<table class="table">
+    <tbody>
+        {% for case, content in contents %}
+            <tr>
+                <td>{{ case }}</td>
+                <td class="right">
+                    <span class="row row--end">
+                        <button type="button" class="bip-button" data-controller="hard-content" data-action="hard-content#show"
+                                data-hard-content-title-param="{{ content[0] }}" data-hard-content-description-param="{{ content[1] }}">JS</button>
+                        <form method="post" action="{{ path('edge_content') }}">
+                            <button class="bip-button" name="case" value="{{ case }}">PHP</button>
+                        </form>
+                    </span>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
