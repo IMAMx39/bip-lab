@@ -1,0 +1,3 @@
+order:
+    saved: 'Commande %number% enregistrée'
+    sent: 'Confirmation envoyée à %email%'

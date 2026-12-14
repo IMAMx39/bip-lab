@@ -17,7 +17,7 @@
                     {% for source in sources %}
                         <button type="button" role="tab" class="tab" data-tabs-target="tab" data-action="tabs#select"
                                 aria-selected="{{ loop.first ? 'true' : 'false' }}" title="{{ source.label }}">
-                            {{ source.label|split('/')|last }}
+                            {{ source.tab }}
                         </button>
                     {% endfor %}
                 </div>

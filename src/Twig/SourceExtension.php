@@ -30,7 +30,7 @@ final class SourceExtension
     /**
      * @param string $reference « Classe::méthode », « Classe » ou chemin d'un fichier du projet
      *
-     * @return array{label: string, html: string}
+     * @return array{label: string, tab: string, html: string}
      */
     #[AsTwigFunction('lab_source')]
     public function source(string $reference): array
@@ -55,7 +55,10 @@ final class SourceExtension
         $language = self::LANGUAGES[pathinfo($file, \PATHINFO_EXTENSION)] ?? 'text';
         $label = ltrim(str_replace([$this->projectDir, '\\'], ['', '/'], $file), '/');
 
-        return ['label' => $label, 'html' => $this->highlighter->parse($code, $language)];
+        // Onglet : « Classe::méthode » pour une méthode, sinon le nom du fichier
+        $tab = str_contains($reference, '::') ? substr($reference, (int) strrpos($reference, '\\') + 1) : basename($file);
+
+        return ['label' => $label, 'tab' => $tab, 'html' => $this->highlighter->parse($code, $language)];
     }
 
     /**

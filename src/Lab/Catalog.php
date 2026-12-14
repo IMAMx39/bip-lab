@@ -29,7 +29,7 @@ final class Catalog
             ],
             'turbo-stream' => [
                 'title' => 'Sans rechargement',
-                'icon' => '⚡',
+                'icon' => '↯',
                 'summary' => 'Réponses Turbo Stream : le toast arrive, la page ne bouge pas.',
                 'examples' => [
                     ['id' => 'stream', 'title' => 'toastStream()', 'text' => 'Le formulaire est envoyé par Turbo ; la réponse Turbo Stream affiche le toast sans recharger.', 'code' => ['App\Controller\Example\StreamController::addToCart'], 'template' => 'example/turbo-stream/_stream.html.twig'],
@@ -65,7 +65,7 @@ final class Catalog
             ],
             'exceptions' => [
                 'title' => 'Exceptions métier',
-                'icon' => '⛔',
+                'icon' => '⊘',
                 'summary' => 'Une règle métier refusée s\'affiche en toast, sans try/catch.',
                 'examples' => [
                     ['id' => 'config', 'title' => 'Déclarée dans bip.exceptions', 'text' => 'Le domaine ne dépend pas de Bip. Avec Turbo, la page et la saisie restent en place ; sans Turbo, retour à la page précédente.', 'code' => ['App\Controller\Example\OrderController::order', 'App\Domain\Stock::reserve', 'App\Domain\StockInsuffisant', 'config/packages/bip.yaml'], 'template' => 'example/exceptions/_config.html.twig'],
@@ -79,7 +79,7 @@ final class Catalog
                 'examples' => [
                     ['id' => 'push', 'title' => 'ToastPublisher::push()', 'text' => 'Le worker Messenger envoie le toast 3 secondes plus tard, par Mercure, sur votre topic privé.', 'code' => ['App\Controller\Example\RealtimeController::later', 'App\MessageHandler\PushToastHandler::__invoke'], 'template' => 'example/temps-reel/_push.html.twig', 'needs' => 'user'],
                     ['id' => 'stamp', 'title' => 'ToastStamp : fin de tâche', 'text' => 'Le toast de chargement se transforme en succès ou en erreur quand le worker a fini. Le handler ne connaît pas Bip.', 'code' => ['App\Controller\Example\RealtimeController::export', 'App\MessageHandler\ExportClientsHandler::__invoke'], 'template' => 'example/temps-reel/_stamp.html.twig', 'needs' => 'user'],
-                    ['id' => 'command', 'title' => 'bin/console bip:toast', 'text' => 'Envoyez-vous un toast depuis un terminal, pour essayer Mercure sans écrire de code.', 'code' => [], 'template' => 'example/temps-reel/_command.html.twig', 'needs' => 'user'],
+                    ['id' => 'command', 'title' => 'bip:toast depuis le terminal', 'text' => 'Envoyez-vous un toast depuis un terminal, pour essayer Mercure sans écrire de code.', 'code' => [], 'template' => 'example/temps-reel/_command.html.twig', 'needs' => 'user'],
                 ],
             ],
             'live' => [

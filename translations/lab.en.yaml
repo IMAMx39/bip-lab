@@ -1,0 +1,3 @@
+order:
+    saved: 'Order %number% saved'
+    sent: 'Confirmation sent to %email%'

@@ -1,3 +1,3 @@
-<p class="muted">Gardez cette page ouverte et lancez, dans le dossier du projet :</p>
-<pre class="command"><code>php bin/console bip:toast {{ app.user.userIdentifier }} "Bonjour du terminal" --type=success</code></pre>
-<pre class="command"><code>php bin/console bip:toast {{ app.user.userIdentifier }} "Import…" --type=loading --id=import --progress=40</code></pre>
+<p class="muted">Gardez cette page ouverte et lancez, dans le dossier du projet (avec <code>symfony console</code>, qui transmet l'adresse du hub Docker) :</p>
+<pre class="command"><code>symfony console bip:toast {{ app.user.userIdentifier }} "Bonjour du terminal" --type=success</code></pre>
+<pre class="command"><code>symfony console bip:toast {{ app.user.userIdentifier }} "Import…" --type=loading --id=import --progress=40</code></pre>

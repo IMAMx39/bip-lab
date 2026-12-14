@@ -1,7 +1,7 @@
 <button type="button" class="bip-button bip-button--primary" data-bip-open="new-contact">Nouveau contact</button>
 
 <twig:Bip:Dialog id="new-contact" title="Nouveau contact" :open="contact_form.vars.submitted and not contact_form.vars.valid">
-    {{ form_start(contact_form, {attr: {id: 'contact-form', class: 'form'}}) }}
+    {{ form_start(contact_form, {attr: {id: 'contact-form', class: 'form', novalidate: 'novalidate'}}) }}
         {{ form_widget(contact_form) }}
     {{ form_end(contact_form) }}
 
