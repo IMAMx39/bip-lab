@@ -234,6 +234,8 @@ form { margin: 0; }
 .notice { margin: 0 0 12px; font-size: 14px; }
 .right { text-align: right; }
 .label { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.row + .label, .table + .label { margin-top: 16px; }
+.try .segmented { flex-wrap: wrap; }
 .input {
     padding: 7px 10px; border: 1px solid var(--lab-border); border-radius: 8px;
     font: inherit; color: inherit; background: var(--lab-field); min-width: 0;
@@ -285,6 +287,14 @@ kbd { padding: 0 5px; border: 1px solid var(--lab-border); border-bottom-width: 
 .playground__code { display: grid; gap: 10px; border-radius: 12px; overflow: hidden; background: var(--lab-code-bg); }
 .playground__head { display: flex; align-items: center; justify-content: space-between; }
 .playground__head .tab { padding: 2px 8px; }
+
+/* Toaster autonome (new Toaster) : sa pile reste dans le cadre au lieu du coin de la fenêtre */
+.mini-screen {
+    position: relative; height: 230px; overflow: hidden;
+    border: 6px solid var(--logo-ink); border-radius: 22px; background: var(--lab-surface);
+}
+.mini-screen::before { content: 'Terminal de livraison'; position: absolute; top: 12px; left: 16px; color: var(--lab-muted); font-size: 12px; font-weight: 600; }
+.mini-screen > .bip-toaster { position: absolute; --bip-toaster-offset: 12px; --bip-toaster-width: 280px; }
 
 /* Iframes Bootstrap et Tailwind */
 .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }

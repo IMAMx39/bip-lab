@@ -1,5 +1,8 @@
-<form method="post" action="{{ path('confirm_refuse', {id: 42}) }}"
-      data-controller="reason" data-action="submit->reason#ask">
-    <input type="hidden" name="reason" data-reason-target="reason">
-    <button class="bip-button">Refuser le devis D-42</button>
-</form>
+<div class="row">
+    <form method="post" action="{{ path('confirm_refuse', {id: 42}) }}"
+          data-controller="reason" data-action="submit->reason#ask">
+        <input type="hidden" name="reason" data-reason-target="reason">
+        <button class="bip-button">Refuser le devis D-42</button>
+    </form>
+    <button type="button" class="bip-button" data-controller="quantity" data-action="quantity#ask">Commander une quantité</button>
+</div>

@@ -1,0 +1,12 @@
+# Pas chargé par le lab : Symfony ne lit que config/packages/. Recopiez les clés voulues dans bip.yaml pour les essayer.
+# Chaque option coupe une fonctionnalité que Bip active par défaut.
+bip:
+    convert_flashes: false      # les addFlash() restent des flashes : seuls les objets Toast s'affichent
+    turbo_confirm: false        # data-turbo-confirm garde la boîte confirm() du navigateur
+    auto_errors:                # garder certaines erreurs automatiques, couper les autres
+        server_error: true
+        network: true
+        forbidden: false        # une réponse 403 n'affiche plus de toast
+        session_expired: true
+        offline: false          # pas de toast « Vous êtes hors ligne »
+    # auto_errors: false        # ou tout couper d'un coup

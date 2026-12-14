@@ -23,7 +23,8 @@
             <nav class="topbar__end" aria-label="Préférences et compte">
                 {{ include('lab/_theme_switch.html.twig') }}
                 <span class="segmented" role="group" aria-label="Langue">
-                    {% for locale in ['fr', 'en'] %}
+                    {# FR et EN, plus la langue en cours si c'en est une autre (les 7 langues sont dans Réglages) #}
+                    {% for locale in (app.request.locale in ['fr', 'en'] ? ['fr', 'en'] : ['fr', 'en', app.request.locale]) %}
                         <a href="{{ path('lab_locale', {locale: locale}) }}" aria-current="{{ app.request.locale == locale ? 'true' : 'false' }}">{{ locale|upper }}</a>
                     {% endfor %}
                 </span>
@@ -59,6 +60,6 @@
             </main>
         </div>
 
-        {{ bip_toaster() }}
+        {{ include('lab/_toaster.html.twig') }}
     </body>
 </html>

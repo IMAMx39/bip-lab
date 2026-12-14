@@ -9,6 +9,8 @@ use App\Message\ImportArticles;
 use Imamx95\Bip\Test\BipAssertionsTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\BrowserKit\Cookie;
+use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 
 final class ExamplesTest extends WebTestCase
@@ -189,6 +191,56 @@ final class ExamplesTest extends WebTestCase
 
         self::assertEqualsCanonicalizing(array_keys(Catalog::categories()), $grouped);
         self::assertSame(array_unique($grouped), $grouped);
+    }
+
+    public function testServiceAddsAToastForTheNextPage(): void
+    {
+        $client = static::createClient();
+        $client->request('POST', '/exemples/toasts/inventaire');
+        $client->followRedirect();
+
+        self::assertToastCount(1);
+        self::assertToastDisplayed('warning', 'Stock bas : ART-1188', '2 pièces restantes, seuil d\'alerte 5.');
+    }
+
+    public function testTerminalModeTurnsSoundOnForThePage(): void
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', '/exemples/son');
+        self::assertFalse(self::toasterOptions($crawler)['feedback']['sound']);
+
+        $client->getCookieJar()->set(new Cookie('lab_terminal', '1'));
+        $crawler = $client->request('GET', '/exemples/son');
+        $feedback = self::toasterOptions($crawler)['feedback'];
+        self::assertTrue($feedback['sound']);
+        self::assertContains('info', $feedback['types']);
+    }
+
+    public function testSilentToastNeverPlaysASound(): void
+    {
+        $client = static::createClient();
+        $client->request('POST', '/exemples/son/enregistrer', ['silent' => '1'], server: ['HTTP_ACCEPT' => 'text/vnd.turbo-stream.html']);
+
+        [$toast] = self::getDisplayedToasts();
+        self::assertSame([false, false], [$toast['sound'], $toast['vibrate']]);
+    }
+
+    public function testBipLabelsFollowTheRequestLanguage(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/langue/de');
+        $client->request('GET', '/exemples/reglages');
+
+        self::assertSelectorTextContains('#labels', 'Abbrechen');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function toasterOptions(Crawler $crawler): array
+    {
+        return json_decode((string) $crawler->filter('.bip-toaster')->attr('data-imamx95--bip--toaster-options-value'), true);
     }
 
     /**
