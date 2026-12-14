@@ -7,8 +7,10 @@
     <title>Bip Lab</title>
     <link rel="canonical" href="https://bip-lab.up.railway.app/">
     <script>
-        // Garde le chemin demandé : /exemples/toasts mène à la même page du lab
-        location.replace('https://bip-lab.up.railway.app' + location.pathname + location.search + location.hash);
+        // Garde le chemin demandé : /exemples/toasts mène à la même page du lab.
+        // Sur imamx39.github.io, le chemin commence par le nom du dépôt (/bip-lab/), qu'on retire.
+        var path = location.hostname.endsWith('.github.io') ? location.pathname.replace(/^\/[^/]+/, '') : location.pathname;
+        location.replace('https://bip-lab.up.railway.app' + (path || '/') + location.search + location.hash);
     </script>
     <meta http-equiv="refresh" content="0; url=https://bip-lab.up.railway.app/">
     <style>
