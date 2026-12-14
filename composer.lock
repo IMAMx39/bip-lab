@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "da844814ad4ef85be4d06885a7848bfc",
+    "content-hash": "9cde5ee9fa07587e0b34f2d169a57bf7",
     "packages": [
         {
             "name": "composer/semver",
@@ -601,16 +601,16 @@
         },
         {
             "name": "imamx95/bip",
-            "version": "v1.3.0",
+            "version": "v1.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/IMAMx39/bip.git",
-                "reference": "9fba9aac6a005010d8363e9f56afbf8910c306ee"
+                "reference": "a1cec209487e8a98513bcefaf6ebd6ad822a5b6c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/9fba9aac6a005010d8363e9f56afbf8910c306ee",
-                "reference": "9fba9aac6a005010d8363e9f56afbf8910c306ee",
+                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/a1cec209487e8a98513bcefaf6ebd6ad822a5b6c",
+                "reference": "a1cec209487e8a98513bcefaf6ebd6ad822a5b6c",
                 "shasum": ""
             },
             "require": {
@@ -633,7 +633,7 @@
                 "symfony/console": "^7.4 || ^8.0",
                 "symfony/error-handler": "^7.4.20 || ^8.0",
                 "symfony/framework-bundle": "^7.4 || ^8.0",
-                "symfony/mercure-bundle": "^0.3.9 || ^0.4",
+                "symfony/mercure-bundle": "^0.3.9 || ^0.4 || ^0.5 || ^0.6 || ^0.7",
                 "symfony/messenger": "^7.4 || ^8.0",
                 "symfony/security-bundle": "^7.4 || ^8.0",
                 "symfony/security-csrf": "^7.4 || ^8.0",
@@ -680,9 +680,9 @@
             ],
             "support": {
                 "issues": "https://github.com/IMAMx39/bip/issues",
-                "source": "https://github.com/IMAMx39/bip/tree/v1.3.0"
+                "source": "https://github.com/IMAMx39/bip/tree/v1.3.1"
             },
-            "time": "2026-12-14T11:24:18+00:00"
+            "time": "2026-12-14T12:13:14+00:00"
         },
         {
             "name": "lcobucci/jwt",
