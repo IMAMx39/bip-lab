@@ -4,44 +4,72 @@
 
 {% block body %}
     <header class="page-head">
-        <h1><span class="page-head__icon">{{ category.icon }}</span>{{ category.title }}</h1>
+        <h1><span class="page-head__icon" aria-hidden="true">{{ category.icon }}</span>{{ category.title }}</h1>
         <p>{{ category.summary }}</p>
+
+        {% if category.examples|length > 1 %}
+            <nav class="toc" aria-label="Exemples de la page">
+                {% for example in category.examples %}
+                    <a href="#{{ example.id }}">{{ example.title }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
     </header>
 
     {% for example in category.examples %}
         {% set sources = example.code|map(reference => lab_source(reference))|merge([lab_source('templates/' ~ example.template)]) %}
 
-        <article class="example {{ (example.wide ?? false) ? 'example--wide' }}" id="{{ example.id }}">
-            <div class="example__code" data-controller="tabs">
-                <div class="tabs" role="tablist">
+        <section class="example {{ (example.wide ?? false) ? 'example--wide' }}" id="{{ example.id }}" aria-labelledby="{{ example.id }}-title">
+            <header class="example__head">
+                <h2 id="{{ example.id }}-title"><a href="#{{ example.id }}">{{ example.title }}</a></h2>
+                <p class="example__text">{{ example.text }}</p>
+            </header>
+
+            <div class="example__body">
+                <div class="example__demo">
+                    <div class="try">
+                        {% if (example.needs ?? null) == 'user' and not app.user %}
+                            <p class="notice">Cet exemple envoie le toast à l'utilisateur connecté, par Mercure. Connectez-vous d'abord :</p>
+                            {{ include('lab/_quick_login.html.twig') }}
+                        {% else %}
+                            {{ include(example.template) }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="example__code" data-controller="tabs">
+                    <div class="tabs" role="tablist" aria-label="Code de l'exemple">
+                        {% for source in sources %}
+                            <button type="button" role="tab" class="tab" data-tabs-target="tab" data-action="tabs#select"
+                                    aria-selected="{{ loop.first ? 'true' : 'false' }}" title="{{ source.label }}">
+                                {{ source.tab }}
+                            </button>
+                        {% endfor %}
+                    </div>
                     {% for source in sources %}
-                        <button type="button" role="tab" class="tab" data-tabs-target="tab" data-action="tabs#select"
-                                aria-selected="{{ loop.first ? 'true' : 'false' }}" title="{{ source.label }}">
-                            {{ source.tab }}
-                        </button>
+                        <div class="code" role="tabpanel" data-tabs-target="panel" {{ not loop.first ? 'hidden' }}>
+                            <p class="code__path">{{ source.label }}</p>
+                            <pre><code>{{ source.html|raw }}</code></pre>
+                        </div>
                     {% endfor %}
                 </div>
-                {% for source in sources %}
-                    <div class="code" data-tabs-target="panel" {{ not loop.first ? 'hidden' }}>
-                        <p class="code__path">{{ source.label }}</p>
-                        <pre><code>{{ source.html|raw }}</code></pre>
-                    </div>
-                {% endfor %}
             </div>
-
-            <div class="example__demo">
-                <h2>{{ example.title }}</h2>
-                <p class="example__text">{{ example.text }}</p>
-
-                <div class="try">
-                    {% if (example.needs ?? null) == 'user' and not app.user %}
-                        <p class="notice">Cet exemple envoie le toast à l'utilisateur connecté, par Mercure. Connectez-vous d'abord :</p>
-                        {{ include('lab/_quick_login.html.twig') }}
-                    {% else %}
-                        {{ include(example.template) }}
-                    {% endif %}
-                </div>
-            </div>
-        </article>
+        </section>
     {% endfor %}
+
+    {% set neighbors = lab_neighbors(slug) %}
+    <nav class="pager" aria-label="Pages voisines">
+        {% if neighbors.previous %}
+            {% set previous = lab_categories()[neighbors.previous] %}
+            <a class="pager__link" href="{{ path('lab_example', {category: neighbors.previous}) }}" rel="prev">
+                <span>Précédent</span>{{ previous.title }}
+            </a>
+        {% endif %}
+        {% if neighbors.next %}
+            {% set next = lab_categories()[neighbors.next] %}
+            <a class="pager__link pager__link--next" href="{{ path('lab_example', {category: neighbors.next}) }}" rel="next">
+                <span>Suivant</span>{{ next.title }}
+            </a>
+        {% endif %}
+    </nav>
 {% endblock %}

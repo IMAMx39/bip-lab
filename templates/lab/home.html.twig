@@ -1,28 +1,58 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <section class="hero">
-        <h1>Modifiez un contrôleur, rechargez, voyez le toast.</h1>
-        <p>
-            Chaque page montre, à gauche, le code qui s'exécute vraiment (lu dans <code>src/</code> au moment de l'affichage)
-            et, à droite, le bouton pour l'essayer. Changez un titre de toast dans un contrôleur, rechargez : le nouveau code
-            et le nouveau toast apparaissent.
-        </p>
+    {% set spring = lab_spring() %}
+
+    <section class="hero" data-controller="symbol"
+             data-symbol-stiffness-value="{{ spring.stiffness }}" data-symbol-damping-value="{{ spring.damping }}">
+        <div class="hero__symbol">
+            {{ include('lab/_symbol.html.twig') }}
+        </div>
+
+        <div class="hero__text">
+            <h1>Chaque fonctionnalité de Bip, avec le code qui la fait tourner.</h1>
+            <p>
+                Chaque exemple affiche le code lu dans <code>src/</code> au moment de la requête, et de quoi l'essayer.
+                Changez un titre de toast dans un contrôleur, rechargez : le nouveau code et le nouveau toast apparaissent.
+            </p>
+            <div class="row">
+                <a class="bip-button bip-button--primary" href="{{ path('lab_example', {category: 'bac-a-sable'}) }}">Composer un toast</a>
+                <button type="button" class="bip-button" data-action="symbol#launch">Lancer un toast</button>
+            </div>
+            <p class="hero__spring">
+                Le symbole et les toasts utilisent le ressort de <code>bip.yaml</code> :
+                raideur {{ spring.stiffness }}, amortissement {{ spring.damping }}.
+                <a href="{{ path('lab_example', {category: 'reglages', _fragment: 'config'}) }}">Le modifier</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="start" aria-labelledby="start-title">
+        <h2 id="start-title">Lancer le lab</h2>
         <ol class="steps">
-            <li><code>docker compose up -d</code> <span>hub Mercure</span></li>
-            <li><code>symfony serve -d</code> <span>serveur et worker Messenger</span></li>
-            <li><a href="{{ path('lab_example', {category: 'toasts'}) }}">Commencer par les toasts →</a></li>
+            <li><code>docker compose up -d</code> démarre le hub Mercure.</li>
+            <li><code>symfony serve -d</code> démarre le serveur et le worker Messenger.</li>
+            <li>Ouvrez une page du menu. Les exemples en temps réel demandent une connexion (mot de passe <code>demo</code>).</li>
         </ol>
     </section>
 
-    <div class="cards">
-        {% for slug, category in lab_categories() %}
-            <a class="card" href="{{ path('lab_example', {category: slug}) }}">
-                <span class="card__icon">{{ category.icon }}</span>
-                <strong>{{ category.title }}</strong>
-                <span>{{ category.summary }}</span>
-                <small>{{ category.examples|length }} exemple{{ category.examples|length > 1 ? 's' }}</small>
-            </a>
+    <div class="index">
+        {% for group, categories in lab_groups() %}
+            <section class="index__group" aria-labelledby="group-{{ loop.index }}">
+                <h2 id="group-{{ loop.index }}">{{ group }}</h2>
+                <ul class="index__list">
+                    {% for slug, category in categories %}
+                        <li>
+                            <a href="{{ path('lab_example', {category: slug}) }}">
+                                <span class="index__icon" aria-hidden="true">{{ category.icon }}</span>
+                                <span class="index__title">{{ category.title }}</span>
+                                <span class="index__summary">{{ category.summary }}</span>
+                                <span class="index__count">{{ category.examples|length }} exemple{{ category.examples|length > 1 ? 's' }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
         {% endfor %}
     </div>
 {% endblock %}

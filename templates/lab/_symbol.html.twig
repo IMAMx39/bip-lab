@@ -1,0 +1,11 @@
+{# Le symbole du logo, animé : le toast arrive dans son coin avec le ressort de bip.yaml (symbol_controller.js) #}
+<svg class="symbol" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+        <clipPath id="symbol-screen"><rect x="8" y="8" width="48" height="48" rx="13"/></clipPath>
+    </defs>
+    <g clip-path="url(#symbol-screen)">
+        <rect data-symbol-target="previous" x="30" y="25" width="21" height="8" rx="4" fill="var(--logo-accent)" opacity=".4"/>
+        <rect data-symbol-target="toast" x="21" y="37" width="30" height="14" rx="7" fill="var(--logo-accent)"/>
+    </g>
+    <rect x="5" y="5" width="54" height="54" rx="16" fill="none" stroke="var(--logo-ink)" stroke-width="6"/>
+</svg>

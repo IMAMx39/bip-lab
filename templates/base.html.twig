@@ -4,7 +4,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Bip Lab{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%235b5bd6%22/><circle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22white%22/></svg>">
+        {# Favicon de Bip (coloris indigo, docs/art/indigo du bundle) : il suit le thème clair ou sombre du système #}
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
         {{ include('lab/_theme_script.html.twig') }}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
@@ -12,16 +14,17 @@
     </head>
     <body>
         <header class="topbar">
-            <a class="brand" href="{{ path('lab_home') }}">
-                <span class="brand__dot"></span>Bip Lab
+            <a class="brand" href="{{ path('lab_home') }}" aria-label="Bip Lab, accueil">
+                {{ include('lab/_logo.html.twig') }}
+                <span class="brand__lab">Lab</span>
             </a>
             <span class="badge">imamx95/bip 1.3</span>
 
-            <nav class="topbar__end">
+            <nav class="topbar__end" aria-label="Préférences et compte">
                 {{ include('lab/_theme_switch.html.twig') }}
-                <span class="lang">
+                <span class="segmented" role="group" aria-label="Langue">
                     {% for locale in ['fr', 'en'] %}
-                        <a href="{{ path('lab_locale', {locale: locale}) }}" class="{{ app.request.locale == locale ? 'is-active' }}">{{ locale|upper }}</a>
+                        <a href="{{ path('lab_locale', {locale: locale}) }}" aria-current="{{ app.request.locale == locale ? 'true' : 'false' }}">{{ locale|upper }}</a>
                     {% endfor %}
                 </span>
                 {% if app.user %}
@@ -34,17 +37,22 @@
         </header>
 
         <div class="layout">
-            <aside class="sidebar">
+            <nav class="sidebar" aria-label="Exemples">
                 <a class="sidebar__link {{ app.request.attributes.get('_route') == 'lab_home' ? 'is-active' }}" href="{{ path('lab_home') }}">
-                    <span class="sidebar__icon">⌂</span> Accueil
+                    <span class="sidebar__icon" aria-hidden="true">⌂</span> Accueil
                 </a>
-                <p class="sidebar__title">Exemples</p>
-                {% for slug, category in lab_categories() %}
-                    <a class="sidebar__link {{ app.request.attributes.get('category') == slug ? 'is-active' }}" href="{{ path('lab_example', {category: slug}) }}">
-                        <span class="sidebar__icon">{{ category.icon }}</span> {{ category.title }}
-                    </a>
+                {% for group, categories in lab_groups() %}
+                    <p class="sidebar__title">{{ group }}</p>
+                    {% for slug, category in categories %}
+                        <a class="sidebar__link {{ app.request.attributes.get('category') == slug ? 'is-active' }}" href="{{ path('lab_example', {category: slug}) }}"
+                           {{ app.request.attributes.get('category') == slug ? 'aria-current="page"' }}>
+                            <span class="sidebar__icon" aria-hidden="true">{{ category.icon }}</span>
+                            {{ category.title }}
+                            <span class="sidebar__count">{{ category.examples|length }}</span>
+                        </a>
+                    {% endfor %}
                 {% endfor %}
-            </aside>
+            </nav>
 
             <main class="main">
                 {% block body %}{% endblock %}

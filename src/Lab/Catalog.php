@@ -146,7 +146,7 @@ final class Catalog
             ],
             'cas-limites' => [
                 'title' => 'Cas limites',
-                'icon' => '⚡',
+                'icon' => '◬',
                 'summary' => 'Rafale, contenu difficile, onglet caché, plusieurs onglets, clavier : ce qui casse souvent.',
                 'examples' => [
                     ['id' => 'burst', 'title' => 'Rafale de 20 toasts', 'text' => 'Seuls max_visible toasts restent à l\'écran (5 par défaut). Avec le son, une rafale ne fait qu\'un signal.', 'code' => ['assets/controllers/burst_controller.js'], 'template' => 'example/cas-limites/_burst.html.twig'],
@@ -177,6 +177,23 @@ final class Catalog
                     ['id' => 'profiler', 'title' => 'Panneau Bip du Profiler', 'text' => 'La barre de débogage compte les toasts de la requête ; le panneau Bip montre ceux affichés, ceux en attente, leur canal et la configuration.', 'code' => ['App\Controller\Example\ProfilerController::profiler'], 'template' => 'example/tests/_profiler.html.twig'],
                 ],
             ],
+        ];
+    }
+
+    /**
+     * Le menu : les catégories regroupées par usage, dans l'ordre de lecture.
+     *
+     * @return array<string, list<string>>
+     */
+    public static function groups(): array
+    {
+        return [
+            'Commencer' => ['bac-a-sable'],
+            'Afficher un message' => ['toasts', 'javascript', 'turbo-stream', 'alertes', 'confirmations'],
+            'Sans écrire de code' => ['erreurs', 'exceptions', 'securite'],
+            'En temps réel' => ['temps-reel', 'live'],
+            'Régler' => ['apparence', 'son', 'reglages'],
+            'Vérifier' => ['cas-limites', 'tests'],
         ];
     }
 

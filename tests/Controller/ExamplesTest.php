@@ -181,6 +181,17 @@ final class ExamplesTest extends WebTestCase
     }
 
     /**
+     * Le menu montre chaque catégorie une fois : une catégorie oubliée dans Catalog::groups() serait introuvable.
+     */
+    public function testEveryCategoryIsInOneMenuGroup(): void
+    {
+        $grouped = array_merge(...array_values(Catalog::groups()));
+
+        self::assertEqualsCanonicalizing(array_keys(Catalog::categories()), $grouped);
+        self::assertSame(array_unique($grouped), $grouped);
+    }
+
+    /**
      * Chaque page s'affiche, avec le code de ses exemples.
      */
     #[DataProvider('categories')]
