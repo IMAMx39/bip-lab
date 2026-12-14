@@ -7,3 +7,5 @@ public/assets
 public/bundles
 var
 vendor
+pages-redirect
+.gitlab-ci.yml
