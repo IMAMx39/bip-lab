@@ -1,8 +1,8 @@
 <div data-controller="client-action">
     <ul class="lines">
-        <li data-client-action-target="line">Clavier mécanique × 2</li>
-        <li data-client-action-target="line">Souris sans fil × 1</li>
-        <li data-client-action-target="line">Tapis de souris × 4</li>
+        <li data-client-action-target="line">{{ 'demo.common.keyboard'|trans }} × 2</li>
+        <li data-client-action-target="line">{{ 'demo.javascript.mouse'|trans }} × 1</li>
+        <li data-client-action-target="line">{{ 'demo.javascript.mouse_pad'|trans }} × 4</li>
     </ul>
-    <button type="button" class="bip-button bip-button--danger" data-client-action-target="remove" data-action="client-action#remove">Supprimer les lignes</button>
+    <button type="button" class="bip-button bip-button--danger" data-client-action-target="remove" data-action="client-action#remove">{{ 'demo.javascript.delete_lines'|trans }}</button>
 </div>

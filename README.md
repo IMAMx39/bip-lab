@@ -53,10 +53,14 @@ L'exemple Tailwind charge Tailwind depuis jsDelivr : il demande un accès à int
 - `src/Lab/Catalog.php` : la liste des exemples, avec le code à afficher pour chacun.
 - `src/Controller/Example/` : un contrôleur par page, une méthode par exemple.
 - `templates/example/<page>/_<exemple>.html.twig` : la partie « Essayer », à la fois affichée et rendue.
+- `translations/` : les textes en français et en anglais, dans `catalog.*.yaml` (titres et textes des exemples),
+  `messages.*.yaml` (interface et démos) et `validators.*.yaml` (erreurs de formulaire). Les toasts d'exemple restent en
+  français, pour garder un code court. Dans les autres langues, le lab est en anglais.
 - `src/Twig/SourceExtension.php` : `lab_source()`, qui lit une méthode par réflexion (ou un fichier) et la colore
   avec tempest/highlight.
 
-Pour ajouter un exemple : une méthode dans un contrôleur, un gabarit, une entrée dans `Catalog`.
+Pour ajouter un exemple : une méthode dans un contrôleur, un gabarit, une entrée dans `Catalog`, son titre et son
+texte dans `catalog.fr.yaml` et `catalog.en.yaml`.
 
 ## Tests
 

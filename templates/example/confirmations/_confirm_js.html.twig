@@ -1,4 +1,13 @@
-<div class="row" data-controller="validate">
-    <button type="button" class="bip-button bip-button--primary" data-action="validate#validate">Valider la facture</button>
-    <button type="button" class="bip-button bip-button--danger" data-action="validate#discard">Supprimer le brouillon</button>
+<div class="row" data-controller="validate"
+     data-validate-labels-value="{{ {
+         approveTitle: 'demo.confirm.approve_title'|trans,
+         approveMessage: 'demo.confirm.approve_message'|trans,
+         approve: 'demo.confirm.approve'|trans,
+         discardTitle: 'demo.confirm.discard_title'|trans,
+         discardMessage: 'demo.confirm.discard_message'|trans,
+         discard: 'demo.common.delete'|trans,
+         keep: 'demo.confirm.keep'|trans,
+     }|json_encode }}">
+    <button type="button" class="bip-button bip-button--primary" data-action="validate#validate">{{ 'demo.common.approve_invoice'|trans }}</button>
+    <button type="button" class="bip-button bip-button--danger" data-action="validate#discard">{{ 'demo.confirm.discard_draft'|trans }}</button>
 </div>

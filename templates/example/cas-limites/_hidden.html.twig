@@ -1,4 +1,9 @@
-<div data-controller="hidden-tab">
-    <button type="button" class="bip-button bip-button--primary" data-action="hidden-tab#start">Lancer le compte à rebours</button>
+<div data-controller="hidden-tab"
+     data-hidden-tab-labels-value="{{ {
+         countdown: 'demo.edge.hidden_countdown'|trans,
+         hidden: 'demo.edge.hidden_hidden'|trans,
+         visible: 'demo.edge.hidden_visible'|trans,
+     }|json_encode }}">
+    <button type="button" class="bip-button bip-button--primary" data-action="hidden-tab#start">{{ 'demo.edge.hidden_start'|trans }}</button>
     <p class="muted" data-hidden-tab-target="status" aria-live="polite"></p>
 </div>

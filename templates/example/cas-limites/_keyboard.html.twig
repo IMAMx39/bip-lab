@@ -1,19 +1,19 @@
 <ul class="checklist">
-    <li><kbd>Tab</kbd> atteint les boutons du toast ; la pile se met en pause tant que le focus y est.</li>
-    <li><kbd>Entrée</kbd> sur « Recharger » ou « Garder la mienne » lance l'action.</li>
-    <li>Dans le dialogue, <kbd>Tab</kbd> ne sort pas du dialogue et <kbd>Échap</kbd> le ferme.</li>
-    <li>À la fermeture, le focus revient sur le bouton qui a ouvert le dialogue.</li>
+    <li>{{ 'demo.edge.keyboard_tab'|trans|raw }}</li>
+    <li>{{ 'demo.edge.keyboard_enter'|trans|raw }}</li>
+    <li>{{ 'demo.edge.keyboard_escape'|trans|raw }}</li>
+    <li>{{ 'demo.edge.keyboard_focus'|trans }}</li>
 </ul>
 <div class="row">
-    <button type="button" class="bip-button bip-button--primary" data-controller="keyboard" data-action="keyboard#show">Toast avec deux actions</button>
-    <button type="button" class="bip-button" data-bip-open="keyboard-dialog">Ouvrir un dialogue</button>
+    <button type="button" class="bip-button bip-button--primary" data-controller="keyboard" data-action="keyboard#show">{{ 'demo.edge.keyboard_toast'|trans }}</button>
+    <button type="button" class="bip-button" data-bip-open="keyboard-dialog">{{ 'demo.common.open_dialog'|trans }}</button>
 </div>
 
-<twig:Bip:Dialog id="keyboard-dialog" title="Renommer le dossier">
-    <label class="form"><span>Nom du dossier</span><input class="input" value="Factures 2026"></label>
+<twig:Bip:Dialog id="keyboard-dialog" title="{{ 'demo.edge.rename_title'|trans }}">
+    <label class="form"><span>{{ 'demo.edge.rename_label'|trans }}</span><input class="input" value="{{ 'demo.edge.rename_value'|trans }}"></label>
 
     <twig:block name="footer">
-        <button type="button" class="bip-button" data-bip-dismiss>Annuler</button>
-        <button type="button" class="bip-button bip-button--primary" data-bip-dismiss="save">Renommer</button>
+        <button type="button" class="bip-button" data-bip-dismiss>{{ 'demo.common.cancel'|trans }}</button>
+        <button type="button" class="bip-button bip-button--primary" data-bip-dismiss="save">{{ 'demo.edge.rename'|trans }}</button>
     </twig:block>
 </twig:Bip:Dialog>

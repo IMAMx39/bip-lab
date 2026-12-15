@@ -8,6 +8,7 @@ const TITLES = { success: 'Colis validé', error: 'Code-barres inconnu', warning
  */
 export default class extends Controller {
     static targets = ['mute'];
+    static values = { labels: Object };
 
     connect() {
         this.render();
@@ -24,7 +25,7 @@ export default class extends Controller {
 
     render() {
         const muted = toast.mute();
-        this.muteTarget.textContent = muted ? 'Rétablir le son' : 'Couper le son';
+        this.muteTarget.textContent = muted ? this.labelsValue.unmute : this.labelsValue.mute;
         this.muteTarget.setAttribute('aria-pressed', String(muted));
     }
 }

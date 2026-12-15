@@ -5,11 +5,13 @@ import { confirm, toast } from '@imamx95/bip';
  * confirm() renvoie une promesse : true si l'utilisateur confirme, false sinon.
  */
 export default class extends Controller {
+    static values = { labels: Object };
+
     async validate({ currentTarget }) {
         const ok = await confirm({
-            title: 'Valider la facture F-2026-119 ?',
-            message: 'Elle ne pourra plus être modifiée.',
-            confirmLabel: 'Valider',
+            title: this.labelsValue.approveTitle,
+            message: this.labelsValue.approveMessage,
+            confirmLabel: this.labelsValue.approve,
             trigger: currentTarget,
         });
 
@@ -18,10 +20,10 @@ export default class extends Controller {
 
     async discard({ currentTarget }) {
         const ok = await confirm({
-            title: 'Supprimer le brouillon ?',
-            message: 'Les 3 lignes saisies seront perdues.',
-            confirmLabel: 'Supprimer',
-            cancelLabel: 'Garder',
+            title: this.labelsValue.discardTitle,
+            message: this.labelsValue.discardMessage,
+            confirmLabel: this.labelsValue.discard,
+            cancelLabel: this.labelsValue.keep,
             danger: true,
             trigger: currentTarget,
         });

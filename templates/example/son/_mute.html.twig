@@ -1,4 +1,5 @@
-<div class="stack" data-controller="mute">
+<div class="stack" data-controller="mute"
+     data-mute-labels-value="{{ {mute: 'demo.sound.mute'|trans, unmute: 'demo.sound.unmute'|trans}|json_encode }}">
     <div class="row">
         {% for type in ['success', 'error', 'warning', 'info'] %}
             <button type="button" class="bip-button" data-action="mute#play" data-mute-type-param="{{ type }}">{{ type }}</button>

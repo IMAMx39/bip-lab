@@ -6,5 +6,7 @@
     </tbody>
 </table>
 <div class="row">
-    <button type="button" class="bip-button" data-controller="labels" data-action="labels#custom">confirm() avec setLabels()</button>
+    <button type="button" class="bip-button" data-controller="labels" data-action="labels#custom"
+            data-labels-title-value="{{ 'demo.settings.labels_title'|trans }}"
+            data-labels-custom-value="{{ {confirm: 'demo.settings.labels_confirm'|trans, cancel: 'demo.settings.labels_cancel'|trans}|json_encode }}">{{ 'demo.settings.set_labels'|trans }}</button>
 </div>

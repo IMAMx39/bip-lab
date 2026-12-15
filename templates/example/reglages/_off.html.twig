@@ -1,6 +1,6 @@
-<p class="notice">Le lab garde tout activé. Pour essayer une option, recopiez-la dans <code>config/packages/bip.yaml</code>, puis rechargez une page.</p>
+<p class="notice">{{ 'demo.settings.off_notice'|trans|raw }}</p>
 <div class="row">
-    <a class="bip-button" href="{{ path('lab_example', {category: 'toasts', _fragment: 'flash'}) }}">Tester convert_flashes</a>
-    <a class="bip-button" href="{{ path('lab_example', {category: 'confirmations', _fragment: 'turbo-confirm'}) }}">Tester turbo_confirm</a>
-    <a class="bip-button" href="{{ path('lab_example', {category: 'erreurs', _fragment: 'http'}) }}">Tester auto_errors</a>
+    <a class="bip-button" href="{{ path('lab_example', {category: 'toasts', _fragment: 'flash'}) }}">{{ 'demo.settings.test_option'|trans({'%option%': 'convert_flashes'}) }}</a>
+    <a class="bip-button" href="{{ path('lab_example', {category: 'confirmations', _fragment: 'turbo-confirm'}) }}">{{ 'demo.settings.test_option'|trans({'%option%': 'turbo_confirm'}) }}</a>
+    <a class="bip-button" href="{{ path('lab_example', {category: 'erreurs', _fragment: 'http'}) }}">{{ 'demo.settings.test_option'|trans({'%option%': 'auto_errors'}) }}</a>
 </div>

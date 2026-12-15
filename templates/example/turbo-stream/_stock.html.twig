@@ -1,9 +1,9 @@
-<p>ART-1188, clavier mécanique : <strong>{{ stock }}</strong> en stock</p>
+<p>{{ 'demo.stream.article'|trans }} <strong>{{ stock }}</strong> {{ 'demo.stream.in_stock'|trans }}</p>
 <div class="row">
     <form method="post" action="{{ path('stream_reserve') }}">
-        <button class="bip-button bip-button--primary" {{ stock == 0 ? 'disabled' }}>Réserver 1</button>
+        <button class="bip-button bip-button--primary" {{ stock == 0 ? 'disabled' }}>{{ 'demo.stream.reserve'|trans }}</button>
     </form>
     {# Erreurs dans la frame : Bip garde son contenu et affiche le toast #}
-    <form method="post" action="{{ path('error_forbidden') }}"><button class="bip-button">Erreur 403</button></form>
-    <form method="post" action="{{ path('error_server') }}"><button class="bip-button">Erreur 500</button></form>
+    <form method="post" action="{{ path('error_forbidden') }}"><button class="bip-button">{{ 'demo.errors.e403'|trans }}</button></form>
+    <form method="post" action="{{ path('error_server') }}"><button class="bip-button">{{ 'demo.errors.e500'|trans }}</button></form>
 </div>

@@ -20,16 +20,16 @@ final class PlaygroundType extends AbstractType
     {
         $builder
             ->add('type', EnumType::class, ['class' => ToastType::class, 'choice_label' => static fn (ToastType $type): string => $type->value])
-            ->add('title', TextType::class, ['label' => 'Titre'])
+            ->add('title', TextType::class, ['label' => 'form.playground.title'])
             ->add('description', TextType::class, ['required' => false])
             ->add('id', TextType::class, ['required' => false, 'label' => 'id', 'attr' => ['placeholder' => 'import-42']])
-            ->add('duration', IntegerType::class, ['required' => false, 'label' => 'Durée (ms)', 'attr' => ['placeholder' => 'selon le type']])
-            ->add('persistent', CheckboxType::class, ['required' => false, 'label' => 'Persistant'])
-            ->add('progress', IntegerType::class, ['required' => false, 'label' => 'Progression (0 à 100)'])
-            ->add('actionLabel', TextType::class, ['required' => false, 'label' => 'Libellé de l\'action', 'attr' => ['placeholder' => 'Ouvrir']])
-            ->add('actionUrl', TextType::class, ['required' => false, 'label' => 'URL de l\'action', 'attr' => ['placeholder' => '/exemples/toasts']])
-            ->add('sound', CheckboxType::class, ['required' => false, 'label' => 'Son'])
-            ->add('vibrate', CheckboxType::class, ['required' => false, 'label' => 'Vibration']);
+            ->add('duration', IntegerType::class, ['required' => false, 'label' => 'form.playground.duration', 'attr' => ['placeholder' => 'form.playground.duration_placeholder']])
+            ->add('persistent', CheckboxType::class, ['required' => false, 'label' => 'form.playground.persistent'])
+            ->add('progress', IntegerType::class, ['required' => false, 'label' => 'form.playground.progress'])
+            ->add('actionLabel', TextType::class, ['required' => false, 'label' => 'form.playground.action_label', 'attr' => ['placeholder' => 'form.playground.action_label_placeholder']])
+            ->add('actionUrl', TextType::class, ['required' => false, 'label' => 'form.playground.action_url', 'attr' => ['placeholder' => '/exemples/toasts']])
+            ->add('sound', CheckboxType::class, ['required' => false, 'label' => 'form.playground.sound'])
+            ->add('vibrate', CheckboxType::class, ['required' => false, 'label' => 'form.playground.vibrate']);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

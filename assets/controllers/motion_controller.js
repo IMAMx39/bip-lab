@@ -6,6 +6,7 @@ import { prefersReducedMotion, toast } from '@imamx95/bip';
  */
 export default class extends Controller {
     static targets = ['status'];
+    static values = { labels: Object };
 
     connect() {
         this.query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,8 +21,8 @@ export default class extends Controller {
 
     render() {
         this.statusTarget.textContent = prefersReducedMotion()
-            ? 'Animations réduites : oui. Les toasts apparaissent sans ressort.'
-            : 'Animations réduites : non. Les toasts sont animés par le ressort.';
+            ? this.labelsValue.reduced
+            : this.labelsValue.animated;
     }
 
     show() {

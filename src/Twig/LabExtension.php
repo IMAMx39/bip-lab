@@ -18,16 +18,7 @@ final class LabExtension
     }
 
     /**
-     * @return array<string, array{title: string, icon: string, summary: string, examples: list<array<string, mixed>>}>
-     */
-    #[AsTwigFunction('lab_categories')]
-    public function categories(): array
-    {
-        return Catalog::categories();
-    }
-
-    /**
-     * @return array<string, array<string, array{title: string, icon: string, summary: string, examples: list<array<string, mixed>>}>>
+     * @return array<string, array<string, array{icon: string, examples: list<array<string, mixed>>}>>
      */
     #[AsTwigFunction('lab_groups')]
     public function groups(): array
