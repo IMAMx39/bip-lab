@@ -1,10 +1,10 @@
 <div class="stack">
     {{ include('lab/_theme_switch.html.twig') }}
 
-    <twig:Bip:Alert type="info" compact>Cette alerte change de thème avec la page.</twig:Bip:Alert>
+    <twig:Bip:Alert type="info" compact>{{ 'demo.appearance.theme_alert'|trans }}</twig:Bip:Alert>
 
     <div class="row" data-controller="toast-types">
-        <button type="button" class="bip-button bip-button--primary" data-action="toast-types#show" data-toast-types-type-param="success">Afficher un toast</button>
-        <button type="button" class="bip-button" data-action="toast-types#show" data-toast-types-type-param="error">Toast d'erreur</button>
+        <button type="button" class="bip-button bip-button--primary" data-action="toast-types#show" data-toast-types-type-param="success">{{ 'demo.common.show_toast'|trans }}</button>
+        <button type="button" class="bip-button" data-action="toast-types#show" data-toast-types-type-param="error">{{ 'demo.common.error_toast'|trans }}</button>
     </div>
 </div>

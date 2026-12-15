@@ -11,17 +11,17 @@
             {{ form_row(playground_form.vibrate) }}
         </div>
         <div class="row">
-            <button type="button" class="bip-button bip-button--primary" data-action="playground#show">Afficher avec JS</button>
-            <button class="bip-button bip-button--primary">Afficher avec PHP</button>
+            <button type="button" class="bip-button bip-button--primary" data-action="playground#show">{{ 'demo.playground.show_js'|trans }}</button>
+            <button class="bip-button bip-button--primary">{{ 'demo.playground.show_php'|trans }}</button>
         </div>
     {{ form_end(playground_form) }}
 
     <div class="playground__code">
-        {% for lang, label in {php: 'PHP, dans un contrôleur', js: 'JavaScript'} %}
+        {% for lang, label in {php: 'demo.playground.code_php'|trans, js: 'JavaScript'} %}
             <div class="code">
                 <p class="code__path playground__head">
                     {{ label }}
-                    <button type="button" class="tab" data-action="playground#copy" data-playground-lang-param="{{ lang }}">Copier</button>
+                    <button type="button" class="tab" data-action="playground#copy" data-playground-lang-param="{{ lang }}">{{ 'demo.playground.copy'|trans }}</button>
                 </p>
                 <pre><code data-playground-target="{{ lang }}"></code></pre>
             </div>

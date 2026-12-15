@@ -1,14 +1,15 @@
-<div data-controller="terms" data-action="bip:dialog:open->terms#opened bip:dialog:close->terms#closed">
-    <button type="button" class="bip-button bip-button--primary" data-bip-open="terms">Lire les conditions</button>
+<div data-controller="terms" data-action="bip:dialog:open->terms#opened bip:dialog:close->terms#closed"
+     data-terms-opened-value="{{ 'demo.confirm.terms_opened'|trans }}">
+    <button type="button" class="bip-button bip-button--primary" data-bip-open="terms">{{ 'demo.confirm.terms_read'|trans }}</button>
 
     {# closable: false, pas de bouton × : l'utilisateur choisit dans le pied du dialogue #}
-    <twig:Bip:Dialog id="terms" title="Conditions d'utilisation" :closable="false">
-        <p class="bip-dialog__text">Les données de vos clients restent hébergées en France et ne sont jamais revendues.</p>
+    <twig:Bip:Dialog id="terms" title="{{ 'demo.confirm.terms_title'|trans }}" :closable="false">
+        <p class="bip-dialog__text">{{ 'demo.confirm.terms_text'|trans }}</p>
         <p class="bip-dialog__text muted" data-terms-target="openedAt"></p>
 
         <twig:block name="footer">
-            <button type="button" class="bip-button" data-bip-dismiss="refuse">Refuser</button>
-            <button type="button" class="bip-button bip-button--primary" data-bip-dismiss="accept">Accepter</button>
+            <button type="button" class="bip-button" data-bip-dismiss="refuse">{{ 'demo.confirm.refuse'|trans }}</button>
+            <button type="button" class="bip-button bip-button--primary" data-bip-dismiss="accept">{{ 'demo.confirm.accept'|trans }}</button>
         </twig:block>
     </twig:Bip:Dialog>
 </div>

@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon compte · Bip Lab{% endblock %}
+{% block title %}{{ 'account.page_title'|trans }} · Bip Lab{% endblock %}
 
 {% block body %}
     <header class="page-head">
-        <h1>Page protégée</h1>
-        <p>Connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.</p>
+        <h1>{{ 'account.title'|trans }}</h1>
+        <p>{{ 'login.logged_in_as'|trans }} <strong>{{ app.user.userIdentifier }}</strong>.</p>
     </header>
-    <a class="bip-button" href="{{ path('lab_example', {category: 'securite'}) }}">← Retour aux exemples de sécurité</a>
+    <a class="bip-button" href="{{ path('lab_example', {category: 'securite'}) }}">← {{ 'account.back'|trans }}</a>
 {% endblock %}

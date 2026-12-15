@@ -6,10 +6,11 @@ import { toast } from '@imamx95/bip';
  */
 export default class extends Controller {
     static targets = ['openedAt'];
+    static values = { opened: String };
 
     opened() {
         this.openedAt = Date.now();
-        this.openedAtTarget.textContent = `Ouvert à ${new Date().toLocaleTimeString('fr-FR')}.`;
+        this.openedAtTarget.textContent = this.openedValue.replace('{time}', new Date().toLocaleTimeString(document.documentElement.lang));
     }
 
     closed({ detail: { returnValue } }) {

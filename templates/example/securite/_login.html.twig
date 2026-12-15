@@ -1,6 +1,6 @@
 {% if app.user %}
-    <p>Connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.</p>
-    <a class="bip-button" href="{{ path('lab_logout') }}">Se déconnecter</a>
+    <p>{{ 'login.logged_in_as'|trans }} <strong>{{ app.user.userIdentifier }}</strong>.</p>
+    <a class="bip-button" href="{{ path('lab_logout') }}">{{ 'demo.security.logout'|trans }}</a>
 {% else %}
     {{ include('lab/_quick_login.html.twig') }}
 {% endif %}

@@ -1,4 +1,4 @@
 <div class="row" data-controller="promise" data-promise-url-value="{{ path('javascript_export') }}">
-    <button type="button" class="bip-button bip-button--primary" data-action="promise#run">Exporter</button>
-    <button type="button" class="bip-button" data-action="promise#run" data-promise-fail-param="true">Exporter (échec)</button>
+    <button type="button" class="bip-button bip-button--primary" data-action="promise#run">{{ 'demo.javascript.export'|trans }}</button>
+    <button type="button" class="bip-button" data-action="promise#run" data-promise-fail-param="true">{{ 'demo.common.export_fail'|trans }}</button>
 </div>

@@ -1,10 +1,10 @@
 <div class="stack" data-controller="standalone">
     <div class="mini-screen">
         {# new Toaster() pose la classe bip-toaster sur cet élément : il devient la pile du cadre #}
-        <div data-standalone-target="screen" aria-live="polite" aria-label="Notifications du terminal"></div>
+        <div data-standalone-target="screen" aria-live="polite" aria-label="{{ 'demo.javascript.terminal_label'|trans }}"></div>
     </div>
     <div class="row">
-        <button type="button" class="bip-button bip-button--primary" data-action="standalone#show">Afficher dans le cadre</button>
-        <button type="button" class="bip-button" data-action="standalone#clear">Vider</button>
+        <button type="button" class="bip-button bip-button--primary" data-action="standalone#show">{{ 'demo.javascript.show_in_frame'|trans }}</button>
+        <button type="button" class="bip-button" data-action="standalone#clear">{{ 'demo.javascript.clear'|trans }}</button>
     </div>
 </div>

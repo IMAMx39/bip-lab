@@ -1,0 +1,252 @@
+nav:
+    home_label: 'Bip Lab, home page'
+    account_label: 'Preferences and account'
+    language: Language
+    logout: 'Log out'
+    login: 'Log in'
+    examples: Examples
+    home: Home
+
+theme:
+    label: Theme
+    follow_system: 'Follow the system'
+    auto: Auto
+    light: Light
+    dark: Dark
+
+home:
+    title: 'Every Bip feature, with the code that runs it.'
+    intro: 'Each example shows the code, read from <code>src/</code> during the request, and a way to try it. Change the title of a toast in a controller, then reload: the new code and the new toast appear.'
+    build_toast: 'Build a toast'
+    launch_toast: 'Launch a toast'
+    spring: 'The symbol and the toasts use the spring of <code>bip.yaml</code>: stiffness %stiffness%, damping %damping%.'
+    edit_spring: 'Change it'
+    start: 'Start the lab'
+    start_docker: '<code>docker compose up -d</code> starts the Mercure hub.'
+    start_server: '<code>symfony serve -d</code> starts the server and the Messenger worker.'
+    start_open: 'Open a page from the menu. You must log in to use the real-time examples (password <code>demo</code>).'
+    examples: '%count% example|%count% examples'
+
+example:
+    toc: 'Examples in this page'
+    needs_user: 'This example sends the toast to the logged-in user, through Mercure. Log in first:'
+    code: 'Code of the example'
+    neighbors: 'Previous and next pages'
+    previous: Previous
+    next: Next
+
+login:
+    as: 'Log in as %name%'
+    logged_in_as: 'Logged in as'
+    title: Login
+    intro: 'Two demo accounts, password <code>demo</code>.'
+    email: Email
+    password: Password
+
+account:
+    page_title: 'My account'
+    title: 'Protected page'
+    back: 'Back to the security examples'
+
+form:
+    contact:
+        name: Name
+        email: Email
+    playground:
+        title: Title
+        duration: 'Duration (ms)'
+        duration_placeholder: 'depends on the type'
+        persistent: Persistent
+        progress: 'Progress (0 to 100)'
+        action_label: 'Action label'
+        action_label_placeholder: Open
+        action_url: 'Action URL'
+        sound: Sound
+        vibrate: Vibration
+
+demo:
+    common:
+        keyboard: 'Mechanical keyboard'
+        save: Save
+        show_toast: 'Show a toast'
+        open_dialog: 'Open a dialog'
+        error_toast: 'Error toast'
+        cancel: Cancel
+        delete: Delete
+        approve_invoice: 'Approve the invoice'
+        export_fail: 'Export (failure)'
+    alerts:
+        credit_title: 'Customer over the credit limit'
+        credit_text: 'Balance of €12,400 for a limit of €10,000.'
+        saved: 'Saved automatically at 15:42'
+        terms: 'A new version of the terms of sale applies since December 1.'
+        payment_title: 'Payment declined'
+        payment_text: 'The bank declined the card ending in 4242.'
+    appearance:
+        motion_reduced: 'Reduced motion: on. Toasts appear without the spring.'
+        motion_animated: 'Reduced motion: off. The spring animates the toasts.'
+        motion_dialog: 'Test dialog'
+        motion_text: 'Without animation, it opens and closes immediately.'
+        theme_alert: 'The theme of this alert changes with the page.'
+        preview: Preview
+        radius: 'The radius also applies to alerts and dialogs.'
+        reset: Reset
+    playground:
+        show_js: 'Show with JS'
+        show_php: 'Show with PHP'
+        code_php: 'PHP, in a controller'
+        copy: Copy
+    edge:
+        burst: 'Send 20 toasts'
+        burst_sound: 'with the sound'
+        content:
+            long_text: 'Long text'
+            no_space: 'Word without spaces'
+            html: 'HTML and script'
+            emojis: Emojis
+            arabic: 'Arabic (right to left)'
+        hidden_start: 'Start the countdown'
+        hidden_countdown: 'Go to another tab: the toast leaves in {seconds} s…'
+        hidden_hidden: 'Sent while the tab was hidden.'
+        hidden_visible: 'Sent while the tab was visible: try again and go to another tab.'
+        keyboard_tab: '<kbd>Tab</kbd> reaches the buttons of the toast. The stack is paused while the focus is there.'
+        keyboard_enter: '<kbd>Enter</kbd> on “Recharger” (reload) or “Garder la mienne” (keep mine) runs the action.'
+        keyboard_escape: 'In the dialog, <kbd>Tab</kbd> does not leave the dialog and <kbd>Esc</kbd> closes it.'
+        keyboard_focus: 'When the dialog closes, the focus goes back to the button that opened it.'
+        keyboard_toast: 'Toast with two actions'
+        rename_title: 'Rename the folder'
+        rename_label: 'Folder name'
+        rename_value: 'Invoices 2026'
+        rename: Rename
+        persistent: 'Show a persistent toast'
+        go_to_toasts: 'Go to the Toasts page'
+        same: 'Send the same toast'
+        changed: 'Same id, different content'
+        second_tab: 'Open a second tab'
+    realtime:
+        later: 'Get a toast in 3 s'
+        command: 'Keep this page open and run these commands in the project folder (with <code>symfony console</code>, which passes the address of the Docker hub):'
+        command_title: 'Hello from the terminal'
+        import: 'Import the articles'
+        export: 'Export the customers'
+    confirm:
+        delete_d42: 'Delete quote D-42?'
+        lines_deleted: 'Its lines will be deleted too.'
+        delete_quote: 'Delete the quote'
+        delete_d43: 'Delete quote D-43?'
+        irreversible: 'This action cannot be undone.'
+        approve_title: 'Approve invoice F-2026-119?'
+        approve_message: 'You will not be able to edit it afterwards.'
+        approve: Approve
+        discard_title: 'Delete the draft?'
+        discard_message: 'The 3 lines you entered will be lost.'
+        keep: Keep
+        discard_draft: 'Delete the draft'
+        new_contact: 'New contact'
+        create: Create
+        change_plan: 'Change plan'
+        plan_text: 'The change applies to the next invoice.'
+        plan_starter: '3 users, €19 per month'
+        plan_pro: 'Unlimited users, €49 per month'
+        terms_opened: 'Opened at {time}.'
+        terms_read: 'Read the terms'
+        terms_title: 'Terms of use'
+        terms_text: 'The data of your customers stays hosted in France and is never sold.'
+        refuse: Decline
+        accept: Accept
+        refuse_title: 'Decline quote D-42'
+        order_quantity: 'Order a quantity'
+        refuse_reason: 'Reason for declining'
+        quantity_title: 'Quantity to order'
+        quantity_message: 'ART-1188, mechanical keyboard. 12 in stock.'
+        quantity: Quantity
+        order: Order
+        quantity_positive: 'The quantity must be greater than zero.'
+        quantity_stock: 'Only 12 are in stock.'
+    errors:
+        e500: 'Error 500'
+        e403: 'Error 403'
+        e401: 'Error 401'
+        offline: 'Go offline for 3 s'
+        unreachable: 'Unreachable server'
+    exceptions:
+        stock: 'Available stock of ART-1188: 2. Order 5 of them.'
+        order_turbo: 'Order (Turbo)'
+        order_no_turbo: 'Order (without Turbo)'
+        cancel_order: 'Cancel order C-2026-0042'
+    javascript:
+        mouse: 'Wireless mouse'
+        mouse_pad: 'Mouse pad'
+        delete_lines: 'Delete the lines'
+        send_event: 'Send the bip:toast event'
+        import_batches: 'Import 8 batches'
+        export: Export
+        terminal_label: 'Terminal notifications'
+        show_in_frame: 'Show in the frame'
+        clear: Clear
+        persistent: 'Persistent toast'
+        dismiss: 'Close the loading toast'
+        close_all: 'Close all'
+    settings:
+        set_labels: 'confirm() with setLabels()'
+        labels_title: 'Send the invoice to the customer?'
+        labels_confirm: 'Yes, send it'
+        labels_cancel: 'Not now'
+        translated_toast: 'Translated toast'
+        translated_flash: 'Translated addFlash()'
+        request_language: 'Language of the request'
+        off_notice: 'The lab keeps everything on. To try an option, copy it to <code>config/packages/bip.yaml</code>, then reload a page.'
+        test_option: 'Test %option%'
+        position: Position
+        stack: Stack
+        visible: 'Number of visible toasts'
+        durations: Durations
+        durations_short: short
+        durations_default: default
+        durations_long: long
+    security:
+        logout: 'Log out'
+        open_protected: 'Open the protected page'
+        exit: 'Leave the account of Bob'
+        switch: 'Switch to the account of Bob'
+    sound:
+        mute: 'Mute the sound'
+        unmute: 'Turn the sound back on'
+        scan: 'Scan %code%'
+        terminal: 'Terminal mode:'
+        active: 'on'
+        inactive: 'off'
+        turn_on: 'Turn on terminal mode'
+        turn_off: 'Turn off terminal mode'
+        confirm_order: 'Confirm the order'
+        save_draft: 'Save the draft (silent)'
+    tests:
+        two_toasts: 'Show two toasts'
+        open_panel: 'Open the Bip panel'
+    toasts:
+        start_import: '1. Start the import'
+        finish_import: '2. Finish the import'
+        check_stock: 'Check the stock'
+        deleted: deleted
+    stream:
+        line_label: 'Label of the row'
+        line_value: 'Security audit'
+        add_line: 'Add the row'
+        article: 'ART-1188, mechanical keyboard:'
+        in_stock: 'in stock'
+        reserve: 'Reserve 1'
+        price: €89
+        add_to_cart: 'Add to cart'
+
+frame:
+    bootstrap_title: 'Bip with Bootstrap'
+    tailwind_title: 'Bip with Tailwind'
+    bootstrap_theme: 'Bootstrap theme'
+    bootstrap_native: 'Bootstrap alert, to compare.'
+    bootstrap_alert: 'Bip alert, with the Bootstrap colors.'
+    dialog: Dialog
+    delete_title: 'Delete the customer?'
+    delete_text: 'Dupont SARL and its 12 orders will be deleted.'
+    tailwind_theme: 'Tailwind theme'
+    tailwind_heading: 'Tailwind CSS 4, custom indigo-600 accent'
+    tailwind_alert: 'Bip alert, with the colors of the Tailwind theme.'

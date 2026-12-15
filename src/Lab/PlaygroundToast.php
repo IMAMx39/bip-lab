@@ -17,28 +17,28 @@ final class PlaygroundToast
     #[Assert\NotBlank]
     public ?ToastType $type = ToastType::Success;
 
-    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\NotBlank(message: 'playground.title_required')]
     #[Assert\Length(max: 300)]
     public ?string $title = 'Client enregistré';
 
     #[Assert\Length(max: 500)]
     public ?string $description = 'Dupont SARL, Lyon';
 
-    #[Assert\Regex('/^[\w-]+$/', message: 'Lettres, chiffres, tirets et soulignés seulement.')]
+    #[Assert\Regex('/^[\w-]+$/', message: 'playground.id_characters')]
     public ?string $id = null;
 
-    #[Assert\Range(min: 500, max: 60000, notInRangeMessage: 'Entre {{ min }} et {{ max }} millisecondes.')]
+    #[Assert\Range(min: 500, max: 60000, notInRangeMessage: 'playground.duration_range')]
     public ?int $duration = null;
 
     public bool $persistent = false;
 
-    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'Entre {{ min }} et {{ max }}.')]
+    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'playground.progress_range')]
     public ?int $progress = null;
 
     #[Assert\Length(max: 40)]
     public ?string $actionLabel = null;
 
-    #[Assert\Regex('#^(/|https?://)#', message: 'Une URL qui commence par /, http:// ou https://.')]
+    #[Assert\Regex('#^(/|https?://)#', message: 'playground.url_format')]
     public ?string $actionUrl = null;
 
     public bool $sound = false;
@@ -49,7 +49,7 @@ final class PlaygroundToast
     public function validateAction(ExecutionContextInterface $context): void
     {
         if ($this->actionLabel && !$this->actionUrl) {
-            $context->buildViolation('Une action a besoin d\'une URL.')->atPath('actionUrl')->addViolation();
+            $context->buildViolation('playground.url_required')->atPath('actionUrl')->addViolation();
         }
     }
 

@@ -1,0 +1,12 @@
+contact:
+    name_required: 'The name is required.'
+    email_required: 'The email address is required.'
+    email_invalid: 'This email address is not valid.'
+
+playground:
+    title_required: 'The title is required.'
+    id_characters: 'Letters, digits, hyphens and underscores only.'
+    duration_range: 'Between {{ min }} and {{ max }} milliseconds.'
+    progress_range: 'Between {{ min }} and {{ max }}.'
+    url_format: 'A URL that starts with /, http:// or https://.'
+    url_required: 'An action needs a URL.'

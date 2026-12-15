@@ -1,11 +1,11 @@
 {% set terminal = app.request.cookies.has('lab_terminal') %}
 <div class="stack">
-    <p class="notice">Mode terminal : <strong>{{ terminal ? 'activé' : 'désactivé' }}</strong></p>
+    <p class="notice">{{ 'demo.sound.terminal'|trans }} <strong>{{ (terminal ? 'demo.sound.active' : 'demo.sound.inactive')|trans }}</strong></p>
     <form method="post" action="{{ path('feedback_terminal') }}">
-        <button class="bip-button {{ terminal ? '' : 'bip-button--primary' }}">{{ terminal ? 'Désactiver' : 'Activer' }} le mode terminal</button>
+        <button class="bip-button {{ terminal ? '' : 'bip-button--primary' }}">{{ (terminal ? 'demo.sound.turn_off' : 'demo.sound.turn_on')|trans }}</button>
     </form>
     <form method="post" action="{{ path('feedback_save') }}" class="row">
-        <button class="bip-button" name="silent" value="0">Valider la commande</button>
-        <button class="bip-button" name="silent" value="1">Enregistrer le brouillon (silent)</button>
+        <button class="bip-button" name="silent" value="0">{{ 'demo.sound.confirm_order'|trans }}</button>
+        <button class="bip-button" name="silent" value="1">{{ 'demo.sound.save_draft'|trans }}</button>
     </form>
 </div>

@@ -12,10 +12,10 @@
         <output data-appearance-target="output"></output>
     </label>
 
-    <twig:Bip:Alert type="warning" title="Aperçu">L'arrondi s'applique aussi aux alertes et aux dialogues.</twig:Bip:Alert>
+    <twig:Bip:Alert type="warning" title="{{ 'demo.appearance.preview'|trans }}">{{ 'demo.appearance.radius'|trans }}</twig:Bip:Alert>
 
     <div class="row">
-        <button type="button" class="bip-button bip-button--primary" data-action="appearance#preview">Afficher un toast</button>
-        <button type="button" class="bip-button" data-action="appearance#reset">Réinitialiser</button>
+        <button type="button" class="bip-button bip-button--primary" data-action="appearance#preview">{{ 'demo.common.show_toast'|trans }}</button>
+        <button type="button" class="bip-button" data-action="appearance#reset">{{ 'demo.appearance.reset'|trans }}</button>
     </div>
 </div>

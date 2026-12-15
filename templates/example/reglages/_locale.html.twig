@@ -1,13 +1,13 @@
 <div class="row">
     <form method="post" action="{{ path('settings_translated') }}">
-        <button class="bip-button bip-button--primary">Toast traduit</button>
+        <button class="bip-button bip-button--primary">{{ 'demo.settings.translated_toast'|trans }}</button>
     </form>
     <form method="post" action="{{ path('settings_translated_flash') }}">
-        <button class="bip-button">addFlash() traduit</button>
+        <button class="bip-button">{{ 'demo.settings.translated_flash'|trans }}</button>
     </form>
 </div>
-<p class="label">Langue de la requête</p>
-<span class="segmented" role="group" aria-label="Langue">
+<p class="label">{{ 'demo.settings.request_language'|trans }}</p>
+<span class="segmented" role="group" aria-label="{{ 'nav.language'|trans }}">
     {% for locale, name in {fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', nl: 'Nederlands', pt: 'Português'} %}
         <a href="{{ path('lab_locale', {locale: locale}) }}" lang="{{ locale }}" aria-current="{{ app.request.locale == locale ? 'true' : 'false' }}">{{ name }}</a>
     {% endfor %}

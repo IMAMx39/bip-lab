@@ -132,7 +132,7 @@ final class ExamplesTest extends WebTestCase
     public function testHtmlInAToastStaysText(): void
     {
         $client = static::createClient();
-        $client->request('POST', '/exemples/cas-limites/contenu', ['case' => 'HTML et script'], server: ['HTTP_ACCEPT' => 'text/vnd.turbo-stream.html']);
+        $client->request('POST', '/exemples/cas-limites/contenu', ['case' => 'html'], server: ['HTTP_ACCEPT' => 'text/vnd.turbo-stream.html']);
 
         self::assertResponseIsSuccessful();
         self::assertToastDisplayed('info', '<img src=x onerror=alert(1)>', '<b>pas en gras</b> & <script>alert(2)</script>');
@@ -142,7 +142,7 @@ final class ExamplesTest extends WebTestCase
     public function testRightToLeftTextIsKept(): void
     {
         $client = static::createClient();
-        $client->request('POST', '/exemples/cas-limites/contenu', ['case' => 'Arabe (droite à gauche)'], server: ['HTTP_ACCEPT' => 'text/vnd.turbo-stream.html']);
+        $client->request('POST', '/exemples/cas-limites/contenu', ['case' => 'arabic'], server: ['HTTP_ACCEPT' => 'text/vnd.turbo-stream.html']);
 
         self::assertToastDisplayed('info', 'تم حفظ العميل', 'شركة دوبون، ليون · 12 طلبًا');
     }
