@@ -6,29 +6,31 @@ nav:
     login: 'Se connecter'
     examples: Exemples
     home: Accueil
+    menu: Menu
 
 theme:
     label: Thème
     follow_system: 'Suivre le système'
-    auto: Auto
     light: Clair
     dark: Sombre
 
 home:
     title: 'Chaque fonctionnalité de Bip, avec le code qui la fait tourner.'
-    intro: "Chaque exemple affiche le code lu dans <code>src/</code> au moment de la requête, et de quoi l'essayer. Changez un titre de toast dans un contrôleur, rechargez : le nouveau code et le nouveau toast apparaissent."
+    intro: "Chaque exemple affiche le code lu au moment de la requête, et de quoi l'essayer. Changez un titre de toast dans un contrôleur, rechargez : le nouveau toast apparaît."
     build_toast: 'Composer un toast'
     launch_toast: 'Lancer un toast'
-    spring: 'Le symbole et les toasts utilisent le ressort de <code>bip.yaml</code> : raideur %stiffness%, amortissement %damping%.'
+    spring: 'Ressort de bip.yaml : raideur %stiffness%, amortissement %damping%.'
     edit_spring: 'Le modifier'
     start: 'Lancer le lab'
-    start_docker: '<code>docker compose up -d</code> démarre le hub Mercure.'
-    start_server: '<code>symfony serve -d</code> démarre le serveur et le worker Messenger.'
-    start_open: 'Ouvrez une page du menu. Les exemples en temps réel demandent une connexion (mot de passe <code>demo</code>).'
-    examples: '%count% exemple|%count% exemples'
+    start_docker: 'le hub Mercure'
+    start_server: 'le serveur et le worker Messenger'
+    start_login: 'Les exemples en temps réel demandent une connexion, avec le mot de passe <code>demo</code>.'
 
 example:
-    toc: 'Exemples de la page'
+    toc: 'Sur cette page'
+    live_code: "Le code affiché est celui qui s'exécute. Modifiez <code>%file%</code>, rechargez : la page montre le nouveau code."
+    copy: Copier
+    copied: Copié
     needs_user: "Cet exemple envoie le toast à l'utilisateur connecté, par Mercure. Connectez-vous d'abord :"
     code: "Code de l'exemple"
     neighbors: 'Pages voisines'
@@ -181,6 +183,7 @@ demo:
         send_event: "Envoyer l'événement bip:toast"
         import_batches: 'Importer 8 lots'
         export: Exporter
+        terminal: 'Terminal de livraison'
         terminal_label: 'Notifications du terminal'
         show_in_frame: 'Afficher dans le cadre'
         clear: Vider

@@ -21,9 +21,9 @@
     </head>
     <body class="bg-white p-4 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100"
           data-controller="frame-theme" data-frame-theme-framework-value="tailwind">
-        <div class="mb-4 flex items-center justify-between">
+        <div class="mb-4 flex items-center justify-between gap-3">
             <h1 class="text-sm font-semibold">{{ 'frame.tailwind_heading'|trans }}</h1>
-            <div class="inline-flex overflow-hidden rounded-xl border border-zinc-300 text-xs dark:border-zinc-700" role="group" aria-label="{{ 'frame.tailwind_theme'|trans }}">
+            <div class="inline-flex shrink-0 overflow-hidden rounded-xl border border-zinc-300 text-xs dark:border-zinc-700" role="group" aria-label="{{ 'frame.tailwind_theme'|trans }}">
                 <button type="button" class="px-3 py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800" data-action="frame-theme#light">{{ 'theme.light'|trans }}</button>
                 <button type="button" class="border-l border-zinc-300 px-3 py-1 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800" data-action="frame-theme#dark">{{ 'theme.dark'|trans }}</button>
             </div>

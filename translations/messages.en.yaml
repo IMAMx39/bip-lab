@@ -6,29 +6,31 @@ nav:
     login: 'Log in'
     examples: Examples
     home: Home
+    menu: Menu
 
 theme:
     label: Theme
     follow_system: 'Follow the system'
-    auto: Auto
     light: Light
     dark: Dark
 
 home:
     title: 'Every Bip feature, with the code that runs it.'
-    intro: 'Each example shows the code, read from <code>src/</code> during the request, and a way to try it. Change the title of a toast in a controller, then reload: the new code and the new toast appear.'
+    intro: 'Each example shows the code, read during the request, and a way to try it. Change the title of a toast in a controller, then reload: the new toast appears.'
     build_toast: 'Build a toast'
     launch_toast: 'Launch a toast'
-    spring: 'The symbol and the toasts use the spring of <code>bip.yaml</code>: stiffness %stiffness%, damping %damping%.'
+    spring: 'Spring of bip.yaml: stiffness %stiffness%, damping %damping%.'
     edit_spring: 'Change it'
     start: 'Start the lab'
-    start_docker: '<code>docker compose up -d</code> starts the Mercure hub.'
-    start_server: '<code>symfony serve -d</code> starts the server and the Messenger worker.'
-    start_open: 'Open a page from the menu. You must log in to use the real-time examples (password <code>demo</code>).'
-    examples: '%count% example|%count% examples'
+    start_docker: 'the Mercure hub'
+    start_server: 'the server and the Messenger worker'
+    start_login: 'You must log in to use the real-time examples, with the password <code>demo</code>.'
 
 example:
-    toc: 'Examples in this page'
+    toc: 'On this page'
+    live_code: 'The code shown is the code that runs. Change <code>%file%</code>, then reload: the page shows the new code.'
+    copy: Copy
+    copied: Copied
     needs_user: 'This example sends the toast to the logged-in user, through Mercure. Log in first:'
     code: 'Code of the example'
     neighbors: 'Previous and next pages'
@@ -181,6 +183,7 @@ demo:
         send_event: 'Send the bip:toast event'
         import_batches: 'Import 8 batches'
         export: Export
+        terminal: 'Delivery terminal'
         terminal_label: 'Terminal notifications'
         show_in_frame: 'Show in the frame'
         clear: Clear

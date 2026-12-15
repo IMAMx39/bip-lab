@@ -1,0 +1,6 @@
+{% if app.user %}
+    <a class="user" href="{{ path('lab_account') }}">{{ app.user.userIdentifier }}</a>
+    <a class="topbar__button" href="{{ path('lab_logout') }}">{{ 'nav.logout'|trans }}</a>
+{% else %}
+    <a class="topbar__button" href="{{ path('lab_example', {category: 'securite'}) }}">{{ 'nav.login'|trans }}</a>
+{% endif %}

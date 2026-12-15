@@ -18,6 +18,12 @@ final class SourceExtension
 {
     private const LANGUAGES = ['php' => 'php', 'twig' => 'twig', 'yaml' => 'yaml', 'js' => 'javascript', 'css' => 'css'];
 
+    /** Les appels qui affichent un toast ou un dialogue, par langage */
+    private const MARKED_CALLS = [
+        'php' => '/->(addFlash|toast|toastStream|toaster->\w+|toasts->\w+)\(/',
+        'javascript' => '/(?<![\w.>])(toast(\.\w+|\[\w+\])?|confirm|prompt)\(/',
+    ];
+
     private readonly Highlighter $highlighter;
 
     public function __construct(
@@ -30,7 +36,7 @@ final class SourceExtension
     /**
      * @param string $reference « Classe::méthode », « Classe » ou chemin d'un fichier du projet
      *
-     * @return array{label: string, tab: string, html: string}
+     * @return array{label: string, tab: string, html: string, marks: list<array{line: int, lines: int}>}
      */
     #[AsTwigFunction('lab_source')]
     public function source(string $reference): array
@@ -65,7 +71,41 @@ final class SourceExtension
         // Onglet : « Classe::méthode » pour une méthode, sinon le nom du fichier
         $tab = str_contains($reference, '::') ? substr($reference, (int) strrpos($reference, '\\') + 1) : basename($file);
 
-        return ['label' => $label, 'tab' => $tab, 'html' => $this->highlighter->parse($code, $language)];
+        return ['label' => $label, 'tab' => $tab, 'html' => $this->highlighter->parse($code, $language), 'marks' => $this->marks($code, $language)];
+    }
+
+    /**
+     * Les lignes à surligner : chaque appel de MARKED_CALLS, jusqu'à sa parenthèse fermante.
+     *
+     * @return list<array{line: int, lines: int}> « line » commence à 0
+     */
+    private function marks(string $code, string $language): array
+    {
+        $marks = [];
+        // Sans le contenu des chaînes : un appel ou une parenthèse cités dans un texte ne comptent pas
+        $lines = array_map(
+            static fn (string $line): string => (string) preg_replace('/\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"/', "''", $line),
+            explode("\n", $code),
+        );
+        $count = \count($lines);
+
+        for ($i = 0; $i < $count; ++$i) {
+            if (!isset(self::MARKED_CALLS[$language])
+                || preg_match('#^\s*(/?\*|//)#', $lines[$i])
+                || !preg_match(self::MARKED_CALLS[$language], $lines[$i], $match, \PREG_OFFSET_CAPTURE)
+            ) {
+                continue;
+            }
+
+            $start = $i;
+            $call = substr($lines[$i], $match[0][1]);
+            while (substr_count($call, '(') > substr_count($call, ')') && $i + 1 < $count) {
+                $call .= $lines[++$i];
+            }
+            $marks[] = ['line' => $start, 'lines' => $i - $start + 1];
+        }
+
+        return $marks;
     }
 
     /**

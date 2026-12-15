@@ -1,6 +1,11 @@
 <span class="segmented" role="group" aria-label="{{ 'theme.label'|trans }}"
       data-controller="theme" data-action="lab:theme@document->theme#render">
-    <button type="button" data-theme-target="choice" data-action="theme#choose" data-theme-theme-param="auto" title="{{ 'theme.follow_system'|trans }}">◐ {{ 'theme.auto'|trans }}</button>
-    <button type="button" data-theme-target="choice" data-action="theme#choose" data-theme-theme-param="light">☀ {{ 'theme.light'|trans }}</button>
-    <button type="button" data-theme-target="choice" data-action="theme#choose" data-theme-theme-param="dark">☾ {{ 'theme.dark'|trans }}</button>
+    {% for theme, choice in {
+        auto: {icon: 'screen', label: 'theme.follow_system'|trans},
+        light: {icon: 'sun', label: 'theme.light'|trans},
+        dark: {icon: 'moon', label: 'theme.dark'|trans},
+    } %}
+        <button type="button" data-theme-target="choice" data-action="theme#choose" data-theme-theme-param="{{ theme }}"
+                aria-label="{{ choice.label }}" title="{{ choice.label }}">{{ include('lab/_icon.html.twig', {name: choice.icon}) }}</button>
+    {% endfor %}
 </span>
