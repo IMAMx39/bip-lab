@@ -19,9 +19,9 @@
     <div class="playground__code">
         {% for lang, label in {php: 'demo.playground.code_php'|trans, js: 'JavaScript'} %}
             <div class="code">
-                <p class="code__path playground__head">
+                <p class="playground__head">
                     {{ label }}
-                    <button type="button" class="tab" data-action="playground#copy" data-playground-lang-param="{{ lang }}">{{ 'demo.playground.copy'|trans }}</button>
+                    <button type="button" class="copy" data-action="playground#copy" data-playground-lang-param="{{ lang }}">{{ 'demo.playground.copy'|trans }}</button>
                 </p>
                 <pre><code data-playground-target="{{ lang }}"></code></pre>
             </div>

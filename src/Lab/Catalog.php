@@ -6,24 +6,24 @@ namespace App\Lab;
 
 /**
  * Les exemples du lab, par catégorie. Chaque exemple affiche son code (méthodes, classes, fichiers)
- * à côté de son gabarit, qui est à la fois montré et rendu : le code affiché est celui qui s'exécute.
+ * sous son gabarit, qui est à la fois montré et rendu : le code affiché est celui qui s'exécute.
  */
 final class Catalog
 {
     /**
-     * @return array<string, array{icon: string, examples: list<array{id: string, code: list<string>, template: string, needs?: string, wide?: bool}>}>
+     * @return array<string, array{icon: string, examples: list<array{id: string, code: list<string>, template: string, needs?: string}>}>
      */
     public static function categories(): array
     {
         return [
             'bac-a-sable' => [
-                'icon' => '✎',
+                'icon' => 'sliders',
                 'examples' => [
-                    ['id' => 'playground', 'code' => ['App\Lab\PlaygroundToast', 'App\Controller\Example\PlaygroundController::show', 'assets/controllers/playground_controller.js'], 'template' => 'example/bac-a-sable/_playground.html.twig', 'wide' => true],
+                    ['id' => 'playground', 'code' => ['App\Lab\PlaygroundToast', 'App\Controller\Example\PlaygroundController::show', 'assets/controllers/playground_controller.js'], 'template' => 'example/bac-a-sable/_playground.html.twig'],
                 ],
             ],
             'toasts' => [
-                'icon' => '◉',
+                'icon' => 'toast',
                 'examples' => [
                     ['id' => 'flash', 'code' => ['App\Controller\Example\ToastController::flash'], 'template' => 'example/toasts/_flash.html.twig'],
                     ['id' => 'toast', 'code' => ['App\Controller\Example\ToastController::invoice'], 'template' => 'example/toasts/_toast.html.twig'],
@@ -33,7 +33,7 @@ final class Catalog
                 ],
             ],
             'javascript' => [
-                'icon' => '{}',
+                'icon' => 'braces',
                 'examples' => [
                     ['id' => 'types', 'code' => ['assets/controllers/toast_types_controller.js'], 'template' => 'example/javascript/_types.html.twig'],
                     ['id' => 'promise', 'code' => ['assets/controllers/promise_controller.js', 'App\Controller\Example\JavascriptController::export'], 'template' => 'example/javascript/_promise.html.twig'],
@@ -44,7 +44,7 @@ final class Catalog
                 ],
             ],
             'turbo-stream' => [
-                'icon' => '↯',
+                'icon' => 'bolt',
                 'examples' => [
                     ['id' => 'stream', 'code' => ['App\Controller\Example\StreamController::addToCart'], 'template' => 'example/turbo-stream/_stream.html.twig'],
                     ['id' => 'line', 'code' => ['App\Controller\Example\StreamController::addLine', 'templates/example/turbo-stream/line_added.stream.html.twig'], 'template' => 'example/turbo-stream/_line.html.twig'],
@@ -52,7 +52,7 @@ final class Catalog
                 ],
             ],
             'confirmations' => [
-                'icon' => '◫',
+                'icon' => 'dialog',
                 'examples' => [
                     ['id' => 'bip-confirm', 'code' => ['App\Controller\Example\ConfirmController::delete'], 'template' => 'example/confirmations/_bip_confirm.html.twig'],
                     ['id' => 'turbo-confirm', 'code' => ['App\Controller\Example\ConfirmController::delete'], 'template' => 'example/confirmations/_turbo_confirm.html.twig'],
@@ -64,27 +64,27 @@ final class Catalog
                 ],
             ],
             'alertes' => [
-                'icon' => '▭',
+                'icon' => 'message',
                 'examples' => [
                     ['id' => 'alert', 'code' => [], 'template' => 'example/alertes/_alert.html.twig'],
                 ],
             ],
             'erreurs' => [
-                'icon' => '⚠',
+                'icon' => 'triangle',
                 'examples' => [
                     ['id' => 'http', 'code' => ['App\Controller\Example\ErrorController::serverError', 'App\Controller\Example\ErrorController::forbidden', 'App\Controller\Example\ErrorController::unauthorized'], 'template' => 'example/erreurs/_http.html.twig'],
                     ['id' => 'network', 'code' => ['assets/controllers/network_controller.js'], 'template' => 'example/erreurs/_network.html.twig'],
                 ],
             ],
             'exceptions' => [
-                'icon' => '⊘',
+                'icon' => 'forbidden',
                 'examples' => [
                     ['id' => 'config', 'code' => ['App\Controller\Example\OrderController::order', 'App\Domain\Stock::reserve', 'App\Domain\StockInsuffisant', 'config/packages/bip.yaml'], 'template' => 'example/exceptions/_config.html.twig'],
                     ['id' => 'toastable', 'code' => ['App\Controller\Example\OrderController::cancel', 'App\Domain\CommandeVerrouillee'], 'template' => 'example/exceptions/_toastable.html.twig'],
                 ],
             ],
             'temps-reel' => [
-                'icon' => '⇄',
+                'icon' => 'arrows',
                 'examples' => [
                     ['id' => 'push', 'code' => ['App\Controller\Example\RealtimeController::later', 'App\MessageHandler\PushToastHandler::__invoke'], 'template' => 'example/temps-reel/_push.html.twig', 'needs' => 'user'],
                     ['id' => 'stamp', 'code' => ['App\Controller\Example\RealtimeController::export', 'App\MessageHandler\ExportClientsHandler::__invoke'], 'template' => 'example/temps-reel/_stamp.html.twig', 'needs' => 'user'],
@@ -93,20 +93,20 @@ final class Catalog
                 ],
             ],
             'live' => [
-                'icon' => '◈',
+                'icon' => 'pulse',
                 'examples' => [
                     ['id' => 'live', 'code' => ['App\Twig\Components\Cart', 'templates/components/Cart.html.twig'], 'template' => 'example/live/_live.html.twig'],
                 ],
             ],
             'securite' => [
-                'icon' => '⚿',
+                'icon' => 'lock',
                 'examples' => [
                     ['id' => 'login', 'code' => ['config/packages/security.yaml'], 'template' => 'example/securite/_login.html.twig'],
                     ['id' => 'protected', 'code' => ['App\Controller\SecurityController::account'], 'template' => 'example/securite/_protected.html.twig'],
                 ],
             ],
             'son' => [
-                'icon' => '♪',
+                'icon' => 'sound',
                 'examples' => [
                     ['id' => 'scan', 'code' => ['App\Controller\Example\FeedbackController::scan'], 'template' => 'example/son/_scan.html.twig'],
                     ['id' => 'terminal', 'code' => ['templates/lab/_toaster.html.twig', 'App\Controller\Example\FeedbackController::terminal', 'App\Controller\Example\FeedbackController::save', 'config/packages/bip.yaml'], 'template' => 'example/son/_terminal.html.twig'],
@@ -114,16 +114,16 @@ final class Catalog
                 ],
             ],
             'apparence' => [
-                'icon' => '◐',
+                'icon' => 'contrast',
                 'examples' => [
                     ['id' => 'theme', 'code' => ['assets/controllers/theme_controller.js', 'templates/lab/_theme_switch.html.twig', 'templates/lab/_theme_script.html.twig'], 'template' => 'example/apparence/_theme.html.twig'],
-                    ['id' => 'frameworks', 'code' => ['assets/frame-bootstrap.js', 'assets/frame-tailwind.js', 'templates/frame/tailwind.html.twig', 'assets/controllers/frame_theme_controller.js', 'importmap.php'], 'template' => 'example/apparence/_frameworks.html.twig', 'wide' => true],
+                    ['id' => 'frameworks', 'code' => ['assets/frame-bootstrap.js', 'assets/frame-tailwind.js', 'templates/frame/tailwind.html.twig', 'assets/controllers/frame_theme_controller.js', 'importmap.php'], 'template' => 'example/apparence/_frameworks.html.twig'],
                     ['id' => 'motion', 'code' => ['assets/controllers/motion_controller.js'], 'template' => 'example/apparence/_motion.html.twig'],
                     ['id' => 'variables', 'code' => ['assets/controllers/appearance_controller.js'], 'template' => 'example/apparence/_variables.html.twig'],
                 ],
             ],
             'cas-limites' => [
-                'icon' => '◬',
+                'icon' => 'corners',
                 'examples' => [
                     ['id' => 'burst', 'code' => ['assets/controllers/burst_controller.js'], 'template' => 'example/cas-limites/_burst.html.twig'],
                     ['id' => 'content', 'code' => ['App\Controller\Example\EdgeCaseController', 'assets/controllers/hard_content_controller.js'], 'template' => 'example/cas-limites/_content.html.twig'],
@@ -135,7 +135,7 @@ final class Catalog
                 ],
             ],
             'reglages' => [
-                'icon' => '⚙',
+                'icon' => 'hexagon',
                 'examples' => [
                     ['id' => 'config', 'code' => ['config/packages/bip.yaml'], 'template' => 'example/reglages/_config.html.twig'],
                     ['id' => 'toaster', 'code' => ['assets/controllers/toaster_settings_controller.js'], 'template' => 'example/reglages/_toaster.html.twig'],
@@ -145,7 +145,7 @@ final class Catalog
                 ],
             ],
             'tests' => [
-                'icon' => '✓',
+                'icon' => 'flask',
                 'examples' => [
                     ['id' => 'assertions', 'code' => ['App\Tests\Controller\ExamplesTest::testFlashBecomesAToast', 'App\Tests\Controller\ExamplesTest::testStreamShowsAToastWithoutReload', 'App\Tests\Controller\ExamplesTest::testBusinessExceptionKeepsThePage', 'App\Tests\Controller\ExamplesTest::testServiceAddsAToastForTheNextPage'], 'template' => 'example/tests/_tests.html.twig'],
                     ['id' => 'profiler', 'code' => ['App\Controller\Example\ProfilerController::profiler'], 'template' => 'example/tests/_profiler.html.twig'],
@@ -172,7 +172,7 @@ final class Catalog
     }
 
     /**
-     * @return array{icon: string, examples: list<array{id: string, code: list<string>, template: string, needs?: string, wide?: bool}>}|null
+     * @return array{icon: string, examples: list<array{id: string, code: list<string>, template: string, needs?: string}>}|null
      */
     public static function category(string $slug): ?array
     {

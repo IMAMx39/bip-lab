@@ -19,7 +19,7 @@ final class LanguageTest extends WebTestCase
         self::assertSelectorExists('html[lang="en"]');
         self::assertSelectorTextContains('.sidebar', 'Playground');
         self::assertSelectorTextContains('h1', 'Every Bip feature');
-        self::assertSelectorTextContains('.index', '1 example');
+        self::assertSelectorTextContains('.index', 'Build a toast, show it, copy its PHP and JavaScript code.');
         self::assertSelectorTextContains('.topbar', 'Log in');
     }
 

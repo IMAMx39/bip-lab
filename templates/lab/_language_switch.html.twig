@@ -1,0 +1,6 @@
+{# FR et EN, plus la langue en cours si c'en est une autre (les 7 langues sont dans Réglages) #}
+<span class="segmented" role="group" aria-label="{{ 'nav.language'|trans }}">
+    {% for locale in (app.request.locale in ['fr', 'en'] ? ['fr', 'en'] : ['fr', 'en', app.request.locale]) %}
+        <a href="{{ path('lab_locale', {locale: locale}) }}" aria-current="{{ app.request.locale == locale ? 'true' : 'false' }}">{{ locale|upper }}</a>
+    {% endfor %}
+</span>

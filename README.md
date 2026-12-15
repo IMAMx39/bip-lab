@@ -2,8 +2,8 @@
 
 Démo expérimentale de [imamx95/bip](https://packagist.org/packages/imamx95/bip) dans une vraie application Symfony 8.2.
 
-Chaque page montre, à gauche, le code qui s'exécute (lu dans `src/`, `templates/` et `config/` au moment de
-l'affichage) et, à droite, le bouton pour l'essayer. Modifiez un contrôleur, rechargez : le nouveau code et le nouveau
+Chaque page montre de quoi essayer un exemple et, dessous, le code qui s'exécute (lu dans `src/`, `templates/` et
+`config/` au moment de l'affichage). Les lignes qui affichent le toast sont surlignées. Modifiez un contrôleur, rechargez : le nouveau code et le nouveau
 comportement apparaissent.
 
 ## Lancer le lab
@@ -45,7 +45,7 @@ Comptes de démonstration (mot de passe `demo`) : `alice@bip.lab` (peut prendre 
 | Réglages | `config/packages/bip.yaml`, position, pile repliée, durées, ressort, 7 langues, flashes traduits, `bip_label()` et `setLabels()`, options qui coupent une fonctionnalité |
 | Tests et Profiler | `BipAssertionsTrait` (`assertToastDisplayed()`, `assertToastCount()`, `assertNoToast()`), panneau Bip du Profiler |
 
-Le sélecteur « Auto / Clair / Sombre » de la barre du haut change le thème du lab et celui de Bip (`data-theme` sur `<html>`).
+Le sélecteur de thème de la barre du haut (système, clair ou sombre) change le thème du lab et celui de Bip (`data-theme` sur `<html>`).
 L'exemple Tailwind charge Tailwind depuis jsDelivr : il demande un accès à internet.
 
 ## Organisation
@@ -60,7 +60,7 @@ L'exemple Tailwind charge Tailwind depuis jsDelivr : il demande un accès à int
   avec tempest/highlight.
 
 Pour ajouter un exemple : une méthode dans un contrôleur, un gabarit, une entrée dans `Catalog`, son titre et son
-texte dans `catalog.fr.yaml` et `catalog.en.yaml`.
+texte dans `catalog.fr.yaml` et `catalog.en.yaml`. Les icônes des pages sont dans `templates/lab/_icon.html.twig`.
 
 ## Tests
 

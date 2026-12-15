@@ -3,54 +3,53 @@
 {% block body %}
     {% set spring = lab_spring() %}
 
-    <section class="hero" data-controller="symbol"
-             data-symbol-stiffness-value="{{ spring.stiffness }}" data-symbol-damping-value="{{ spring.damping }}">
-        <div class="hero__symbol">
-            {{ include('lab/_symbol.html.twig') }}
-        </div>
-
-        <div class="hero__text">
-            <h1>{{ 'home.title'|trans }}</h1>
-            <p>
-                {{ 'home.intro'|trans|raw }}
-            </p>
-            <div class="row">
-                <a class="bip-button bip-button--primary" href="{{ path('lab_example', {category: 'bac-a-sable'}) }}">{{ 'home.build_toast'|trans }}</a>
-                <button type="button" class="bip-button" data-action="symbol#launch">{{ 'home.launch_toast'|trans }}</button>
+    <div class="home">
+        <section class="hero" data-controller="symbol"
+                 data-symbol-stiffness-value="{{ spring.stiffness }}" data-symbol-damping-value="{{ spring.damping }}">
+            <div class="hero__text">
+                <h1>{{ 'home.title'|trans }}</h1>
+                <p>{{ 'home.intro'|trans }}</p>
+                <div class="row">
+                    <button type="button" class="bip-button bip-button--primary" data-action="symbol#launch">{{ 'home.launch_toast'|trans }}</button>
+                    <a class="bip-button" href="{{ path('lab_example', {category: 'bac-a-sable'}) }}">{{ 'home.build_toast'|trans }}</a>
+                </div>
+                <p class="hero__spring">
+                    {{ 'home.spring'|trans({'%stiffness%': spring.stiffness, '%damping%': spring.damping}) }}
+                    <a href="{{ path('lab_example', {category: 'reglages', _fragment: 'config'}) }}">{{ 'home.edit_spring'|trans }}</a>
+                </p>
             </div>
-            <p class="hero__spring">
-                {{ 'home.spring'|trans({'%stiffness%': spring.stiffness, '%damping%': spring.damping})|raw }}
-                <a href="{{ path('lab_example', {category: 'reglages', _fragment: 'config'}) }}">{{ 'home.edit_spring'|trans }}</a>
-            </p>
+
+            <div class="hero__symbol">
+                {{ include('lab/_symbol.html.twig') }}
+            </div>
+        </section>
+
+        <section class="start" aria-labelledby="start-title">
+            <h2 id="start-title">{{ 'home.start'|trans }}</h2>
+            <pre class="command"><code>docker compose up -d   <span class="hl-comment"># {{ 'home.start_docker'|trans }}</span>
+symfony serve -d       <span class="hl-comment"># {{ 'home.start_server'|trans }}</span></code></pre>
+            <p>{{ 'home.start_login'|trans|raw }}</p>
+        </section>
+
+        <div class="index">
+            {% for group, categories in lab_groups() %}
+                <section class="index__group" aria-labelledby="group-{{ loop.index }}">
+                    <h2 id="group-{{ loop.index }}">{{ ('group.' ~ group)|trans({}, 'catalog') }}</h2>
+                    <ul class="index__list">
+                        {% for slug, category in categories %}
+                            <li>
+                                <a href="{{ path('lab_example', {category: slug}) }}">
+                                    <span class="index__icon">{{ include('lab/_icon.html.twig', {name: category.icon}) }}</span>
+                                    <span class="index__text">
+                                        <span class="index__title">{{ ('category.' ~ slug ~ '.title')|trans({}, 'catalog') }}</span>
+                                        <span class="index__summary">{{ ('category.' ~ slug ~ '.summary')|trans({}, 'catalog') }}</span>
+                                    </span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endfor %}
         </div>
-    </section>
-
-    <section class="start" aria-labelledby="start-title">
-        <h2 id="start-title">{{ 'home.start'|trans }}</h2>
-        <ol class="steps">
-            <li>{{ 'home.start_docker'|trans|raw }}</li>
-            <li>{{ 'home.start_server'|trans|raw }}</li>
-            <li>{{ 'home.start_open'|trans|raw }}</li>
-        </ol>
-    </section>
-
-    <div class="index">
-        {% for group, categories in lab_groups() %}
-            <section class="index__group" aria-labelledby="group-{{ loop.index }}">
-                <h2 id="group-{{ loop.index }}">{{ ('group.' ~ group)|trans({}, 'catalog') }}</h2>
-                <ul class="index__list">
-                    {% for slug, category in categories %}
-                        <li>
-                            <a href="{{ path('lab_example', {category: slug}) }}">
-                                <span class="index__icon" aria-hidden="true">{{ category.icon }}</span>
-                                <span class="index__title">{{ ('category.' ~ slug ~ '.title')|trans({}, 'catalog') }}</span>
-                                <span class="index__summary">{{ ('category.' ~ slug ~ '.summary')|trans({}, 'catalog') }}</span>
-                                <span class="index__count">{{ 'home.examples'|trans({'%count%': category.examples|length}) }}</span>
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            </section>
-        {% endfor %}
     </div>
 {% endblock %}
