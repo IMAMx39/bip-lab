@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e9ac728f1ef791aad006efef018b6b0d",
+    "content-hash": "19337840c3857f83596de5b782e3d271",
     "packages": [
         {
             "name": "composer/semver",
@@ -601,16 +601,16 @@
         },
         {
             "name": "imamx95/bip",
-            "version": "v1.3.4",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/IMAMx39/bip.git",
-                "reference": "3a18ae16c7f4577890a7bd71a87f1a97128890ad"
+                "reference": "d119d48c4316267118d3c8b0fed887ee0484ff60"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/3a18ae16c7f4577890a7bd71a87f1a97128890ad",
-                "reference": "3a18ae16c7f4577890a7bd71a87f1a97128890ad",
+                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/d119d48c4316267118d3c8b0fed887ee0484ff60",
+                "reference": "d119d48c4316267118d3c8b0fed887ee0484ff60",
                 "shasum": ""
             },
             "require": {
@@ -645,12 +645,12 @@
                 "symfony/yaml": "^7.4 || ^8.0"
             },
             "suggest": {
-                "symfony/mercure-bundle": "Afficher des toasts en temps réel depuis un worker Messenger ou une commande (ToastPublisher)",
-                "symfony/messenger": "Afficher automatiquement un toast à la fin d'une tâche Messenger (ToastStamp)",
-                "symfony/security-csrf": "Protéger par un jeton CSRF les actions POST des toasts (bouton Annuler…)",
-                "symfony/translation": "Traduire les libellés de l'interface et les toasts (TranslatableMessage)",
-                "symfony/ux-live-component": "Afficher un toast depuis une LiveAction (LiveToastTrait)",
-                "symfony/ux-turbo": "Afficher des toasts depuis une réponse Turbo Stream et remplacer data-turbo-confirm"
+                "symfony/mercure-bundle": "To show toasts in real time from a Messenger worker or a command (ToastPublisher)",
+                "symfony/messenger": "To show a toast automatically when a Messenger task is done (ToastStamp)",
+                "symfony/security-csrf": "To protect the POST actions of toasts with a CSRF token (Undo button…)",
+                "symfony/translation": "To translate the interface labels and the toasts (TranslatableMessage)",
+                "symfony/ux-live-component": "To show a toast from a LiveAction (LiveToastTrait)",
+                "symfony/ux-turbo": "To show toasts from a Turbo Stream response and replace data-turbo-confirm"
             },
             "type": "symfony-bundle",
             "autoload": {
@@ -667,7 +667,7 @@
                     "name": "Imam MAASSOU"
                 }
             ],
-            "description": "Toasts, alertes et dialogues animés par ressorts pour Symfony UX",
+            "description": "Spring-animated toasts, alerts and dialogs for Symfony UX",
             "keywords": [
                 "alert",
                 "dialog",
@@ -680,9 +680,9 @@
             ],
             "support": {
                 "issues": "https://github.com/IMAMx39/bip/issues",
-                "source": "https://github.com/IMAMx39/bip/tree/v1.3.4"
+                "source": "https://github.com/IMAMx39/bip/tree/v1.4.0"
             },
-            "time": "2026-12-15T10:02:10+00:00"
+            "time": "2026-12-15T13:11:49+00:00"
         },
         {
             "name": "lcobucci/jwt",
