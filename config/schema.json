@@ -1010,7 +1010,7 @@
                         "$ref": "#/$defs/types/integer",
                         "minimum": 1,
                         "default": 5,
-                        "description": "Nombre maximum de toasts visibles en même temps."
+                        "description": "Maximum number of toasts visible at the same time."
                     },
                     "stack": {
                         "anyOf": [
@@ -1025,7 +1025,7 @@
                             }
                         ],
                         "default": "expanded",
-                        "description": "expanded : toasts empilés les uns au-dessus des autres. collapsed : pile repliée, dépliée au survol."
+                        "description": "expanded: toasts stacked on top of each other. collapsed: folded stack that unfolds on hover."
                     },
                     "spring": {
                         "$ref": "#/$defs/types/object_null_or_true",
@@ -1035,14 +1035,14 @@
                                 "minimum": 1,
                                 "maximum": 10000,
                                 "default": 380,
-                                "description": "Raideur : plus elle est haute, plus le mouvement est vif."
+                                "description": "Stiffness: the higher it is, the snappier the movement."
                             },
                             "damping": {
                                 "$ref": "#/$defs/types/number",
                                 "minimum": 1,
                                 "maximum": 400,
                                 "default": 30,
-                                "description": "Amortissement : plus il est bas, plus le toast rebondit."
+                                "description": "Damping: the lower it is, the more the toast bounces."
                             }
                         },
                         "additionalProperties": false,
@@ -1050,22 +1050,22 @@
                             "stiffness": 380,
                             "damping": 30
                         },
-                        "description": "Ressort qui anime les toasts."
+                        "description": "Spring that animates the toasts."
                     },
                     "convert_flashes": {
                         "$ref": "#/$defs/types/boolean",
                         "default": true,
-                        "description": "Afficher aussi les flashes classiques (addFlash) sous forme de toasts."
+                        "description": "Also show regular flashes (addFlash) as toasts."
                     },
                     "flash_translation_domain": {
                         "$ref": "#/$defs/types/scalar",
                         "default": null,
-                        "description": "Domaine de traduction des flashes classiques (addFlash) convertis en toasts, par exemple \"messages\". null = pas de traduction."
+                        "description": "Translation domain of the regular flashes (addFlash) converted to toasts, for example \"messages\". null = no translation."
                     },
                     "turbo_confirm": {
                         "$ref": "#/$defs/types/boolean",
                         "default": true,
-                        "description": "Remplacer la boîte confirm() du navigateur par le dialogue Bip pour data-turbo-confirm."
+                        "description": "Replace the browser confirm() box with the Bip dialog for data-turbo-confirm."
                     },
                     "auto_errors": {
                         "anyOf": [
@@ -1079,37 +1079,37 @@
                                     "server_error": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "Réponse 5xx : « Une erreur est survenue »."
+                                        "description": "5xx response: \"Something went wrong\"."
                                     },
                                     "network": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "Requête impossible : « Connexion au serveur impossible »."
+                                        "description": "Failed request: \"Unable to reach the server\"."
                                     },
                                     "forbidden": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "Réponse 403 : « Vous n'avez pas l'autorisation »."
+                                        "description": "403 response: \"You are not allowed to do this\"."
                                     },
                                     "session_expired": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "Réponse 401 : « Votre session a expiré »."
+                                        "description": "401 response: \"Your session has expired\"."
                                     },
                                     "login_route": {
                                         "$ref": "#/$defs/types/scalar",
                                         "default": null,
-                                        "description": "Route de connexion : ajoute un bouton « Se reconnecter » au toast de session expirée."
+                                        "description": "Login route: adds a \"Log in again\" button to the expired session toast."
                                     },
                                     "offline": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "Hors ligne / retour en ligne."
+                                        "description": "Offline / back online."
                                     },
                                     "keep_page": {
                                         "$ref": "#/$defs/types/scalar",
                                         "default": null,
-                                        "description": "401, 403 et 5xx : garder la page et afficher le toast au lieu de la page d'erreur rendue par Turbo. null = oui, sauf pour une 5xx en mode debug (page d'exception de Symfony)."
+                                        "description": "401, 403 and 5xx: keep the page and show the toast instead of the error page rendered by Turbo. null = yes, except for a 5xx in debug mode (Symfony exception page)."
                                     }
                                 },
                                 "additionalProperties": false
@@ -1130,7 +1130,7 @@
                             "offline": true,
                             "keep_page": null
                         },
-                        "description": "Toasts d'erreur automatiques pour les formulaires et frames Turbo, et la connexion réseau."
+                        "description": "Automatic error toasts for Turbo forms and frames, and for the network connection."
                     },
                     "exceptions": {
                         "$ref": "#/$defs/types/object_null_or_true",
@@ -1157,12 +1157,12 @@
                                         "title": {
                                             "$ref": "#/$defs/types/scalar",
                                             "default": null,
-                                            "description": "Titre du toast (clé de traduction si translation_domain est défini) ; null = message de l'exception."
+                                            "description": "Toast title (translation key if translation_domain is set); null = exception message."
                                         },
                                         "translation_domain": {
                                             "$ref": "#/$defs/types/scalar",
                                             "default": null,
-                                            "description": "Domaine de traduction du titre ; null = pas de traduction."
+                                            "description": "Translation domain of the title; null = no translation."
                                         }
                                     },
                                     "additionalProperties": false
@@ -1175,7 +1175,7 @@
                                 }
                             ]
                         },
-                        "description": "Exceptions métier affichées en toast au lieu de la page d'erreur, dans l'ordre : { App\\Domain\\StockInsuffisant: warning }. Titre par défaut : le message de l'exception."
+                        "description": "Business exceptions shown as a toast instead of the error page, in this order: { App\\Domain\\OutOfStock: warning }. Default title: the exception message."
                     },
                     "mercure": {
                         "anyOf": [
@@ -1189,12 +1189,12 @@
                                     "topic": {
                                         "$ref": "#/$defs/types/scalar",
                                         "default": "bip/toasts/{user}",
-                                        "description": "Topic privé de chaque utilisateur ; {user} est remplacé par son identifiant."
+                                        "description": "Private topic of each user; {user} is replaced with the user identifier."
                                     },
                                     "hub": {
                                         "$ref": "#/$defs/types/scalar",
                                         "default": null,
-                                        "description": "Nom du hub Mercure ; null = hub par défaut."
+                                        "description": "Name of the Mercure hub; null = default hub."
                                     }
                                 },
                                 "additionalProperties": false
@@ -1210,7 +1210,7 @@
                             "topic": "bip/toasts/{user}",
                             "hub": null
                         },
-                        "description": "Toasts en temps réel via Mercure (symfony/mercure-bundle) : ToastPublisher et abonnement automatique."
+                        "description": "Real-time toasts through Mercure (symfony/mercure-bundle): ToastPublisher and automatic subscription."
                     },
                     "security": {
                         "anyOf": [
@@ -1236,37 +1236,37 @@
                                                 }
                                             }
                                         ],
-                                        "description": "Pare-feux concernés ; vide = tous (les pare-feux sans session sont toujours ignorés)."
+                                        "description": "Firewalls to watch; empty = all of them (stateless firewalls are always ignored)."
                                     },
                                     "login": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "« Bienvenue, … » après la connexion."
+                                        "description": "\"Welcome, …\" after login."
                                     },
                                     "logout": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "« Vous êtes déconnecté » après la déconnexion."
+                                        "description": "\"You have been logged out\" after logout."
                                     },
                                     "login_required": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "« Connectez-vous pour accéder à cette page » à la redirection vers la connexion."
+                                        "description": "\"Log in to access this page\" when redirected to the login page."
                                     },
                                     "switch_user": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true,
-                                        "description": "Rappel « Vous agissez en tant que … » avec un bouton Quitter, puis « Vous êtes de retour sur votre compte »."
+                                        "description": "\"You are acting as …\" reminder with an Exit button, then \"You are back on your account\"."
                                     },
                                     "user_name": {
                                         "$ref": "#/$defs/types/scalar",
                                         "default": null,
-                                        "description": "Propriété ou méthode de l'utilisateur pour son nom (firstName lit getFirstName()) ; null = getUserIdentifier()."
+                                        "description": "Property or method of the user that gives their name (firstName reads getFirstName()); null = getUserIdentifier()."
                                     },
                                     "remember_me": {
                                         "$ref": "#/$defs/types/boolean",
                                         "default": false,
-                                        "description": "Dire « Bienvenue » aussi lors d'une reconnexion automatique (se souvenir de moi)."
+                                        "description": "Also say \"Welcome\" on automatic login (remember me)."
                                     }
                                 },
                                 "additionalProperties": false
@@ -1287,7 +1287,7 @@
                             "user_name": null,
                             "remember_me": false
                         },
-                        "description": "Toasts de connexion, déconnexion, page protégée et prise de contrôle d'un compte (symfony/security-bundle)."
+                        "description": "Toasts for login, logout, protected pages and user impersonation (symfony/security-bundle)."
                     },
                     "feedback": {
                         "$ref": "#/$defs/types/object_null_or_true",
@@ -1295,12 +1295,12 @@
                             "sound": {
                                 "$ref": "#/$defs/types/boolean",
                                 "default": false,
-                                "description": "Jouer un son selon le type du toast."
+                                "description": "Play a sound that depends on the toast type."
                             },
                             "vibrate": {
                                 "$ref": "#/$defs/types/boolean",
                                 "default": false,
-                                "description": "Faire vibrer l'appareil selon le type (Android)."
+                                "description": "Vibrate the device depending on the toast type (Android)."
                             },
                             "volume": {
                                 "$ref": "#/$defs/types/number",
@@ -1352,14 +1352,14 @@
                                     "warning",
                                     "success"
                                 ],
-                                "description": "Types de toasts qui sonnent et vibrent."
+                                "description": "Toast types that play a sound and vibrate."
                             },
                             "sounds": {
                                 "$ref": "#/$defs/types/object_null_or_true",
                                 "additionalProperties": {
                                     "$ref": "#/$defs/types/scalar"
                                 },
-                                "description": "Fichiers audio à la place des sons générés, par type : { error: /sons/erreur.mp3 }."
+                                "description": "Audio files used instead of the generated sounds, by type: { error: /sounds/error.mp3 }."
                             }
                         },
                         "additionalProperties": false,
@@ -1374,7 +1374,7 @@
                             ],
                             "sounds": []
                         },
-                        "description": "Son et vibration des toasts (désactivés par défaut)."
+                        "description": "Sound and vibration of the toasts (disabled by default)."
                     },
                     "durations": {
                         "$ref": "#/$defs/types/object_null_or_true",
@@ -1408,7 +1408,7 @@
                             "error": 8000,
                             "loading": null
                         },
-                        "description": "Durée d'affichage par type, en millisecondes. null = jusqu'à fermeture."
+                        "description": "Display time by type, in milliseconds. null = until dismissed."
                     }
                 },
                 "additionalProperties": false

@@ -994,53 +994,53 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type BipConfig = array{
  *     position?: "top-left"|"top-center"|"top-right"|"bottom-left"|"bottom-center"|"bottom-right"|Param, // Default: "bottom-right"
- *     max_visible?: int|Param, // Nombre maximum de toasts visibles en même temps. // Default: 5
- *     stack?: "expanded"|"collapsed"|Param, // expanded : toasts empilés les uns au-dessus des autres. collapsed : pile repliée, dépliée au survol. // Default: "expanded"
- *     spring?: array{ // Ressort qui anime les toasts.
- *         stiffness?: float|Param, // Raideur : plus elle est haute, plus le mouvement est vif. // Default: 380
- *         damping?: float|Param, // Amortissement : plus il est bas, plus le toast rebondit. // Default: 30
+ *     max_visible?: int|Param, // Maximum number of toasts visible at the same time. // Default: 5
+ *     stack?: "expanded"|"collapsed"|Param, // expanded: toasts stacked on top of each other. collapsed: folded stack that unfolds on hover. // Default: "expanded"
+ *     spring?: array{ // Spring that animates the toasts.
+ *         stiffness?: float|Param, // Stiffness: the higher it is, the snappier the movement. // Default: 380
+ *         damping?: float|Param, // Damping: the lower it is, the more the toast bounces. // Default: 30
  *     },
- *     convert_flashes?: bool|Param, // Afficher aussi les flashes classiques (addFlash) sous forme de toasts. // Default: true
- *     flash_translation_domain?: scalar|Param|null, // Domaine de traduction des flashes classiques (addFlash) convertis en toasts, par exemple "messages". null = pas de traduction. // Default: null
- *     turbo_confirm?: bool|Param, // Remplacer la boîte confirm() du navigateur par le dialogue Bip pour data-turbo-confirm. // Default: true
- *     auto_errors?: bool|array{ // Toasts d'erreur automatiques pour les formulaires et frames Turbo, et la connexion réseau.
+ *     convert_flashes?: bool|Param, // Also show regular flashes (addFlash) as toasts. // Default: true
+ *     flash_translation_domain?: scalar|Param|null, // Translation domain of the regular flashes (addFlash) converted to toasts, for example "messages". null = no translation. // Default: null
+ *     turbo_confirm?: bool|Param, // Replace the browser confirm() box with the Bip dialog for data-turbo-confirm. // Default: true
+ *     auto_errors?: bool|array{ // Automatic error toasts for Turbo forms and frames, and for the network connection.
  *         enabled?: bool|Param, // Resolved at compile time // Default: true
- *         server_error?: bool|Param, // Réponse 5xx : « Une erreur est survenue ». // Default: true
- *         network?: bool|Param, // Requête impossible : « Connexion au serveur impossible ». // Default: true
- *         forbidden?: bool|Param, // Réponse 403 : « Vous n'avez pas l'autorisation ». // Default: true
- *         session_expired?: bool|Param, // Réponse 401 : « Votre session a expiré ». // Default: true
- *         login_route?: scalar|Param|null, // Route de connexion : ajoute un bouton « Se reconnecter » au toast de session expirée. // Default: null
- *         offline?: bool|Param, // Hors ligne / retour en ligne. // Default: true
- *         keep_page?: scalar|Param|null, // 401, 403 et 5xx : garder la page et afficher le toast au lieu de la page d'erreur rendue par Turbo. null = oui, sauf pour une 5xx en mode debug (page d'exception de Symfony). // Default: null
+ *         server_error?: bool|Param, // 5xx response: "Something went wrong". // Default: true
+ *         network?: bool|Param, // Failed request: "Unable to reach the server". // Default: true
+ *         forbidden?: bool|Param, // 403 response: "You are not allowed to do this". // Default: true
+ *         session_expired?: bool|Param, // 401 response: "Your session has expired". // Default: true
+ *         login_route?: scalar|Param|null, // Login route: adds a "Log in again" button to the expired session toast. // Default: null
+ *         offline?: bool|Param, // Offline / back online. // Default: true
+ *         keep_page?: scalar|Param|null, // 401, 403 and 5xx: keep the page and show the toast instead of the error page rendered by Turbo. null = yes, except for a 5xx in debug mode (Symfony exception page). // Default: null
  *     },
  *     exceptions?: array<Param|null|string|array{ // Default: []
  *         type?: "error"|"warning"|"info"|Param, // Default: "error"
- *         title?: scalar|Param|null, // Titre du toast (clé de traduction si translation_domain est défini) ; null = message de l'exception. // Default: null
- *         translation_domain?: scalar|Param|null, // Domaine de traduction du titre ; null = pas de traduction. // Default: null
+ *         title?: scalar|Param|null, // Toast title (translation key if translation_domain is set); null = exception message. // Default: null
+ *         translation_domain?: scalar|Param|null, // Translation domain of the title; null = no translation. // Default: null
  *     }>,
- *     mercure?: bool|array{ // Toasts en temps réel via Mercure (symfony/mercure-bundle) : ToastPublisher et abonnement automatique.
+ *     mercure?: bool|array{ // Real-time toasts through Mercure (symfony/mercure-bundle): ToastPublisher and automatic subscription.
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
- *         topic?: scalar|Param|null, // Topic privé de chaque utilisateur ; {user} est remplacé par son identifiant. // Default: "bip/toasts/{user}"
- *         hub?: scalar|Param|null, // Nom du hub Mercure ; null = hub par défaut. // Default: null
+ *         topic?: scalar|Param|null, // Private topic of each user; {user} is replaced with the user identifier. // Default: "bip/toasts/{user}"
+ *         hub?: scalar|Param|null, // Name of the Mercure hub; null = default hub. // Default: null
  *     },
- *     security?: bool|array{ // Toasts de connexion, déconnexion, page protégée et prise de contrôle d'un compte (symfony/security-bundle).
+ *     security?: bool|array{ // Toasts for login, logout, protected pages and user impersonation (symfony/security-bundle).
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *         firewalls?: list<scalar|Param|null>,
- *         login?: bool|Param, // « Bienvenue, … » après la connexion. // Default: true
- *         logout?: bool|Param, // « Vous êtes déconnecté » après la déconnexion. // Default: true
- *         login_required?: bool|Param, // « Connectez-vous pour accéder à cette page » à la redirection vers la connexion. // Default: true
- *         switch_user?: bool|Param, // Rappel « Vous agissez en tant que … » avec un bouton Quitter, puis « Vous êtes de retour sur votre compte ». // Default: true
- *         user_name?: scalar|Param|null, // Propriété ou méthode de l'utilisateur pour son nom (firstName lit getFirstName()) ; null = getUserIdentifier(). // Default: null
- *         remember_me?: bool|Param, // Dire « Bienvenue » aussi lors d'une reconnexion automatique (se souvenir de moi). // Default: false
+ *         login?: bool|Param, // "Welcome, …" after login. // Default: true
+ *         logout?: bool|Param, // "You have been logged out" after logout. // Default: true
+ *         login_required?: bool|Param, // "Log in to access this page" when redirected to the login page. // Default: true
+ *         switch_user?: bool|Param, // "You are acting as …" reminder with an Exit button, then "You are back on your account". // Default: true
+ *         user_name?: scalar|Param|null, // Property or method of the user that gives their name (firstName reads getFirstName()); null = getUserIdentifier(). // Default: null
+ *         remember_me?: bool|Param, // Also say "Welcome" on automatic login (remember me). // Default: false
  *     },
- *     feedback?: array{ // Son et vibration des toasts (désactivés par défaut).
- *         sound?: bool|Param, // Jouer un son selon le type du toast. // Default: false
- *         vibrate?: bool|Param, // Faire vibrer l'appareil selon le type (Android). // Default: false
+ *     feedback?: array{ // Sound and vibration of the toasts (disabled by default).
+ *         sound?: bool|Param, // Play a sound that depends on the toast type. // Default: false
+ *         vibrate?: bool|Param, // Vibrate the device depending on the toast type (Android). // Default: false
  *         volume?: float|Param, // Default: 0.4
  *         types?: list<"success"|"error"|"warning"|"info"|Param>,
  *         sounds?: array<scalar|Param|null>,
  *     },
- *     durations?: array{ // Durée d'affichage par type, en millisecondes. null = jusqu'à fermeture.
+ *     durations?: array{ // Display time by type, in milliseconds. null = until dismissed.
  *         success?: scalar|Param|null, // Default: 4000
  *         info?: scalar|Param|null, // Default: 4000
  *         warning?: scalar|Param|null, // Default: 6000
