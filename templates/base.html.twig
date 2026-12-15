@@ -3,6 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        {# Un exemple qui redirige vers sa propre page garde la position de lecture (voir aussi app.js) #}
+        <meta name="turbo-refresh-scroll" content="preserve">
         <title>{% block title %}Bip Lab{% endblock %}</title>
         {# Favicon de Bip (coloris indigo, docs/art/indigo du bundle) : il suit le thème clair ou sombre du système #}
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
