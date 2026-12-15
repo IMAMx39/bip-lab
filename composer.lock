@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "69ba43f8fc6e505cb7db15129989fcb1",
+    "content-hash": "9dcda371711fa8f733619ffac2cd992d",
     "packages": [
         {
             "name": "composer/semver",
@@ -601,16 +601,16 @@
         },
         {
             "name": "imamx95/bip",
-            "version": "v1.3.2",
+            "version": "v1.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/IMAMx39/bip.git",
-                "reference": "31f2c54293ab2763559f06d1ae981b9acef35d63"
+                "reference": "4f61357105223107c0cd28cd6cda63098641309f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/31f2c54293ab2763559f06d1ae981b9acef35d63",
-                "reference": "31f2c54293ab2763559f06d1ae981b9acef35d63",
+                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/4f61357105223107c0cd28cd6cda63098641309f",
+                "reference": "4f61357105223107c0cd28cd6cda63098641309f",
                 "shasum": ""
             },
             "require": {
@@ -680,9 +680,9 @@
             ],
             "support": {
                 "issues": "https://github.com/IMAMx39/bip/issues",
-                "source": "https://github.com/IMAMx39/bip/tree/v1.3.2"
+                "source": "https://github.com/IMAMx39/bip/tree/v1.3.3"
             },
-            "time": "2026-12-14T14:15:17+00:00"
+            "time": "2026-12-15T09:48:20+00:00"
         },
         {
             "name": "lcobucci/jwt",
