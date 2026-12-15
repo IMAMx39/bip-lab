@@ -1,15 +1,15 @@
 <div data-controller="dialog-result" data-action="bip:dialog:close->dialog-result#closed">
-    <button type="button" class="bip-button bip-button--primary" data-bip-open="change-plan">Changer d'offre</button>
+    <button type="button" class="bip-button bip-button--primary" data-bip-open="change-plan">{{ 'demo.confirm.change_plan'|trans }}</button>
 
-    <twig:Bip:Dialog id="change-plan" title="Changer d'offre" size="lg">
-        <p class="bip-dialog__text">Le changement s'applique à la prochaine facture.</p>
+    <twig:Bip:Dialog id="change-plan" title="{{ 'demo.confirm.change_plan'|trans }}" size="lg">
+        <p class="bip-dialog__text">{{ 'demo.confirm.plan_text'|trans }}</p>
         <div class="plans">
-            <div><strong>Starter</strong>3 utilisateurs, 19 € par mois</div>
-            <div><strong>Pro</strong>Utilisateurs illimités, 49 € par mois</div>
+            <div><strong>Starter</strong>{{ 'demo.confirm.plan_starter'|trans }}</div>
+            <div><strong>Pro</strong>{{ 'demo.confirm.plan_pro'|trans }}</div>
         </div>
 
         <twig:block name="footer">
-            <button type="button" class="bip-button" data-bip-dismiss>Annuler</button>
+            <button type="button" class="bip-button" data-bip-dismiss>{{ 'demo.common.cancel'|trans }}</button>
             <button type="button" class="bip-button" data-bip-dismiss="Starter">Starter</button>
             <button type="button" class="bip-button bip-button--primary" data-bip-dismiss="Pro">Pro</button>
         </twig:block>

@@ -1,8 +1,8 @@
 <div class="row">
     <form method="post" action="{{ path('toasts_import_start') }}">
-        <button class="bip-button">1. Lancer l'import</button>
+        <button class="bip-button">{{ 'demo.toasts.start_import'|trans }}</button>
     </form>
     <form method="post" action="{{ path('toasts_import_done') }}">
-        <button class="bip-button bip-button--primary">2. Terminer l'import</button>
+        <button class="bip-button bip-button--primary">{{ 'demo.toasts.finish_import'|trans }}</button>
     </form>
 </div>

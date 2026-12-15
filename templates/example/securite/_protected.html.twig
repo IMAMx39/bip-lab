@@ -1,8 +1,8 @@
 <div class="row">
-    <a class="bip-button bip-button--primary" href="{{ path('lab_account') }}">Ouvrir la page protégée</a>
+    <a class="bip-button bip-button--primary" href="{{ path('lab_account') }}">{{ 'demo.security.open_protected'|trans }}</a>
     {% if is_granted('IS_IMPERSONATOR') %}
-        <a class="bip-button" href="{{ impersonation_exit_path(path('lab_example', {category: 'securite'})) }}">Quitter le compte de Bob</a>
+        <a class="bip-button" href="{{ impersonation_exit_path(path('lab_example', {category: 'securite'})) }}">{{ 'demo.security.exit'|trans }}</a>
     {% elseif is_granted('ROLE_ALLOWED_TO_SWITCH') %}
-        <a class="bip-button" href="{{ impersonation_path('bob@bip.lab') }}">Prendre le compte de Bob</a>
+        <a class="bip-button" href="{{ impersonation_path('bob@bip.lab') }}">{{ 'demo.security.switch'|trans }}</a>
     {% endif %}
 </div>

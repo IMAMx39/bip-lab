@@ -1,9 +1,9 @@
 <div class="row">
     <form method="post" action="{{ path('realtime_export') }}">
-        <button class="bip-button bip-button--primary">Exporter les clients</button>
+        <button class="bip-button bip-button--primary">{{ 'demo.realtime.export'|trans }}</button>
     </form>
     <form method="post" action="{{ path('realtime_export') }}">
         <input type="hidden" name="fail" value="1">
-        <button class="bip-button">Exporter (échec)</button>
+        <button class="bip-button">{{ 'demo.common.export_fail'|trans }}</button>
     </form>
 </div>

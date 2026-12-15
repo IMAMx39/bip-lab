@@ -20,23 +20,23 @@ final class EdgeCaseController extends AbstractController
      * Contenus qui cassent souvent une mise en page ou ouvrent une faille XSS : [titre, description].
      */
     public const CONTENTS = [
-        'Texte long' => [
+        'long_text' => [
             'Le fichier de 1 248 lignes a été importé, mais 37 lignes ont été ignorées parce que leur code article n\'existe pas dans le catalogue ou qu\'il est désactivé depuis la dernière synchronisation',
             'Téléchargez le rapport d\'import pour voir les lignes ignorées, corrigez-les dans votre fichier, puis relancez l\'import : les lignes déjà importées ne seront pas dupliquées.',
         ],
-        'Mot sans espace' => [
+        'no_space' => [
             'Fichier_export_clients_2026_12_14_version_finale_definitive_v3_corrigee.csv',
             'https://exemple.fr/exports/clients/2026/12/14/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0.csv',
         ],
-        'HTML et script' => [
+        'html' => [
             '<img src=x onerror=alert(1)>',
             '<b>pas en gras</b> & <script>alert(2)</script>',
         ],
-        'Emojis' => [
+        'emojis' => [
             '🎉 Commande livrée 📦',
             'Merci ! 👍🏽 👨‍👩‍👧 🇫🇷',
         ],
-        'Arabe (droite à gauche)' => [
+        'arabic' => [
             'تم حفظ العميل',
             'شركة دوبون، ليون · 12 طلبًا',
         ],

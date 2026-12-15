@@ -1,16 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ category.title }} · Bip Lab{% endblock %}
+{% block title %}{{ ('category.' ~ slug ~ '.title')|trans({}, 'catalog') }} · Bip Lab{% endblock %}
 
 {% block body %}
     <header class="page-head">
-        <h1><span class="page-head__icon" aria-hidden="true">{{ category.icon }}</span>{{ category.title }}</h1>
-        <p>{{ category.summary }}</p>
+        <h1><span class="page-head__icon" aria-hidden="true">{{ category.icon }}</span>{{ ('category.' ~ slug ~ '.title')|trans({}, 'catalog') }}</h1>
+        <p>{{ ('category.' ~ slug ~ '.summary')|trans({}, 'catalog') }}</p>
 
         {% if category.examples|length > 1 %}
-            <nav class="toc" aria-label="Exemples de la page">
+            <nav class="toc" aria-label="{{ 'example.toc'|trans }}">
                 {% for example in category.examples %}
-                    <a href="#{{ example.id }}">{{ example.title }}</a>
+                    <a href="#{{ example.id }}">{{ ('category.' ~ slug ~ '.examples.' ~ example.id ~ '.title')|trans({}, 'catalog') }}</a>
                 {% endfor %}
             </nav>
         {% endif %}
@@ -21,15 +21,15 @@
 
         <section class="example {{ (example.wide ?? false) ? 'example--wide' }}" id="{{ example.id }}" aria-labelledby="{{ example.id }}-title">
             <header class="example__head">
-                <h2 id="{{ example.id }}-title"><a href="#{{ example.id }}">{{ example.title }}</a></h2>
-                <p class="example__text">{{ example.text }}</p>
+                <h2 id="{{ example.id }}-title"><a href="#{{ example.id }}">{{ ('category.' ~ slug ~ '.examples.' ~ example.id ~ '.title')|trans({}, 'catalog') }}</a></h2>
+                <p class="example__text">{{ ('category.' ~ slug ~ '.examples.' ~ example.id ~ '.text')|trans({}, 'catalog') }}</p>
             </header>
 
             <div class="example__body">
                 <div class="example__demo">
                     <div class="try">
                         {% if (example.needs ?? null) == 'user' and not app.user %}
-                            <p class="notice">Cet exemple envoie le toast à l'utilisateur connecté, par Mercure. Connectez-vous d'abord :</p>
+                            <p class="notice">{{ 'example.needs_user'|trans }}</p>
                             {{ include('lab/_quick_login.html.twig') }}
                         {% else %}
                             {{ include(example.template) }}
@@ -38,7 +38,7 @@
                 </div>
 
                 <div class="example__code" data-controller="tabs">
-                    <div class="tabs" role="tablist" aria-label="Code de l'exemple">
+                    <div class="tabs" role="tablist" aria-label="{{ 'example.code'|trans }}">
                         {% for source in sources %}
                             <button type="button" role="tab" class="tab" data-tabs-target="tab" data-action="tabs#select"
                                     aria-selected="{{ loop.first ? 'true' : 'false' }}" title="{{ source.label }}">
@@ -58,17 +58,15 @@
     {% endfor %}
 
     {% set neighbors = lab_neighbors(slug) %}
-    <nav class="pager" aria-label="Pages voisines">
+    <nav class="pager" aria-label="{{ 'example.neighbors'|trans }}">
         {% if neighbors.previous %}
-            {% set previous = lab_categories()[neighbors.previous] %}
             <a class="pager__link" href="{{ path('lab_example', {category: neighbors.previous}) }}" rel="prev">
-                <span>Précédent</span>{{ previous.title }}
+                <span>{{ 'example.previous'|trans }}</span>{{ ('category.' ~ neighbors.previous ~ '.title')|trans({}, 'catalog') }}
             </a>
         {% endif %}
         {% if neighbors.next %}
-            {% set next = lab_categories()[neighbors.next] %}
             <a class="pager__link pager__link--next" href="{{ path('lab_example', {category: neighbors.next}) }}" rel="next">
-                <span>Suivant</span>{{ next.title }}
+                <span>{{ 'example.next'|trans }}</span>{{ ('category.' ~ neighbors.next ~ '.title')|trans({}, 'catalog') }}
             </a>
         {% endif %}
     </nav>

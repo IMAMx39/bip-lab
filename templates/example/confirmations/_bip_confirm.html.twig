@@ -1,7 +1,7 @@
 <form method="post" action="{{ path('confirm_delete', {id: 42}) }}"
-      data-bip-confirm="Supprimer le devis D-42 ?"
-      data-bip-confirm-message="Ses lignes seront supprimées aussi."
-      data-bip-confirm-label="Supprimer"
+      data-bip-confirm="{{ 'demo.confirm.delete_d42'|trans }}"
+      data-bip-confirm-message="{{ 'demo.confirm.lines_deleted'|trans }}"
+      data-bip-confirm-label="{{ 'demo.common.delete'|trans }}"
       data-bip-confirm-danger>
-    <button class="bip-button bip-button--danger">Supprimer le devis</button>
+    <button class="bip-button bip-button--danger">{{ 'demo.confirm.delete_quote'|trans }}</button>
 </form>

@@ -1,7 +1,7 @@
 <div class="stack" data-controller="toaster-settings">
     <div>
         <p class="label">position</p>
-        <div class="grid-3" role="group" aria-label="Position">
+        <div class="grid-3" role="group" aria-label="{{ 'demo.settings.position'|trans }}">
             {% for position in ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'] %}
                 <button type="button" class="bip-button" data-action="toaster-settings#position" data-toaster-settings-value-param="{{ position }}">{{ position }}</button>
             {% endfor %}
@@ -9,14 +9,14 @@
     </div>
     <div>
         <p class="label">stack</p>
-        <div class="row" role="group" aria-label="Pile">
+        <div class="row" role="group" aria-label="{{ 'demo.settings.stack'|trans }}">
             <button type="button" class="bip-button" data-action="toaster-settings#stack" data-toaster-settings-value-param="expanded">expanded</button>
             <button type="button" class="bip-button" data-action="toaster-settings#stack" data-toaster-settings-value-param="collapsed">collapsed</button>
         </div>
     </div>
     <div>
         <p class="label">max_visible</p>
-        <div class="row" role="group" aria-label="Nombre de toasts visibles">
+        <div class="row" role="group" aria-label="{{ 'demo.settings.visible'|trans }}">
             {% for max in [1, 3, 5] %}
                 <button type="button" class="bip-button" data-action="toaster-settings#maxVisible" data-toaster-settings-value-param="{{ max }}">{{ max }}</button>
             {% endfor %}
@@ -24,9 +24,9 @@
     </div>
     <div>
         <p class="label">durations</p>
-        <div class="row" role="group" aria-label="Durées">
-            {% for value, label in {short: 'courtes', default: 'par défaut', long: 'longues'} %}
-                <button type="button" class="bip-button" data-action="toaster-settings#durations" data-toaster-settings-value-param="{{ value }}">{{ label }}</button>
+        <div class="row" role="group" aria-label="{{ 'demo.settings.durations'|trans }}">
+            {% for value in ['short', 'default', 'long'] %}
+                <button type="button" class="bip-button" data-action="toaster-settings#durations" data-toaster-settings-value-param="{{ value }}">{{ ('demo.settings.durations_' ~ value)|trans }}</button>
             {% endfor %}
         </div>
     </div>

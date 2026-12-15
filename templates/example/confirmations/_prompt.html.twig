@@ -1,8 +1,17 @@
 <div class="row">
     <form method="post" action="{{ path('confirm_refuse', {id: 42}) }}"
-          data-controller="reason" data-action="submit->reason#ask">
+          data-controller="reason" data-action="submit->reason#ask"
+          data-reason-labels-value="{{ {title: 'demo.confirm.refuse_title'|trans, reason: 'demo.confirm.refuse_reason'|trans}|json_encode }}">
         <input type="hidden" name="reason" data-reason-target="reason">
-        <button class="bip-button">Refuser le devis D-42</button>
+        <button class="bip-button">{{ 'demo.confirm.refuse_title'|trans }}</button>
     </form>
-    <button type="button" class="bip-button" data-controller="quantity" data-action="quantity#ask">Commander une quantité</button>
+    <button type="button" class="bip-button" data-controller="quantity" data-action="quantity#ask"
+            data-quantity-labels-value="{{ {
+                title: 'demo.confirm.quantity_title'|trans,
+                message: 'demo.confirm.quantity_message'|trans,
+                quantity: 'demo.confirm.quantity'|trans,
+                order: 'demo.confirm.order'|trans,
+                positive: 'demo.confirm.quantity_positive'|trans,
+                stock: 'demo.confirm.quantity_stock'|trans,
+            }|json_encode }}">{{ 'demo.confirm.order_quantity'|trans }}</button>
 </div>

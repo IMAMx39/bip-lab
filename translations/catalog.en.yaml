@@ -1,0 +1,237 @@
+group:
+    start: 'Get started'
+    message: 'Show a message'
+    no_code: 'Without writing code'
+    realtime: 'In real time'
+    settings: Customize
+    check: Check
+category:
+    bac-a-sable:
+        title: Playground
+        summary: 'Build a toast, show it, copy its PHP and JavaScript code.'
+        examples:
+            playground:
+                title: 'Build a toast'
+                text: 'Each Bip option has its field. “Show with JS” calls toast() in the browser. “Show with PHP” sends the form to the server, which responds with toastStream(). The two toasts are identical.'
+    toasts:
+        title: Toasts
+        summary: 'addFlash(), Toast object, Toaster service, in-place update, undo protected by a CSRF token.'
+        examples:
+            flash:
+                title: 'addFlash() becomes a toast'
+                text: 'Nothing to change in your controllers: success, danger, warning and notice flashes are shown as toasts after the redirect.'
+            toast:
+                title: 'The Toast object'
+                text: 'Description, action button and persistent toast, with ToastTrait.'
+            service:
+                title: 'From a service'
+                text: 'Inject the Toaster service anywhere: form handler, listener, business service. The toast is shown on the next page, like an addFlash().'
+            morph:
+                title: 'Same id: the toast changes in place'
+                text: 'A toast sent again with the same id replaces the previous one in place: start the import, then finish it.'
+            undo:
+                title: 'Delete, then undo'
+                text: 'The undo button of the toast (“Annuler”) sends a POST request protected by a CSRF token, which Bip generates.'
+    javascript:
+        title: 'JavaScript API'
+        summary: 'toast(), toast.promise(), toast.progress(), onClick actions, bip:toast event.'
+        examples:
+            types:
+                title: 'toast() and its five types'
+                text: "import { toast } from '@imamx95/bip': success, error, warning, info, loading, a persistent toast (duration: null), toast.dismiss(id) to close one, toast.clear() to close them all."
+            promise:
+                title: toast.promise()
+                text: 'A loading toast during the fetch() request, which becomes a success or an error with the message returned by the server.'
+            progress:
+                title: 'Progress bar'
+                text: 'toast.progress(id, value) moves the bar without showing the toast again. The same id then turns it into a success.'
+            action:
+                title: 'Client-side action'
+                text: 'The undo button of the toast (“Annuler”) calls a function (onClick) instead of opening a URL.'
+            standalone:
+                title: 'Without Symfony: new Toaster()'
+                text: 'The Toaster class works on any element, without the bundle or Stimulus. Here, a second stack in a frame, collapsed, with its own options.'
+            event:
+                title: 'Without an import: the bip:toast event'
+                text: 'A script that does not load Bip (third-party widget, legacy code) shows a toast with a CustomEvent on window.'
+    turbo-stream:
+        title: 'Without a reload'
+        summary: 'Turbo Stream responses and Turbo Frames: the toast arrives, the page does not move.'
+        examples:
+            stream:
+                title: toastStream()
+                text: 'Turbo sends the form. The Turbo Stream response shows the toast without a reload.'
+            line:
+                title: 'A row and its toast'
+                text: 'A single Turbo Stream adds the row to the table and shows the toast, with bip_toast_stream().'
+            frame:
+                title: 'In a Turbo Frame'
+                text: 'The form is in a <turbo-frame>: the response updates the frame and shows the toast. A 403 or 500 error keeps the content of the frame instead of showing “Content missing”.'
+    confirmations:
+        title: 'Confirmations and dialogs'
+        summary: 'data-bip-confirm, data-turbo-confirm, confirm() and prompt() in JavaScript, <twig:Bip:Dialog>.'
+        examples:
+            bip-confirm:
+                title: data-bip-confirm
+                text: 'A declarative confirmation on a form, a button or a link, with no JavaScript to write.'
+            turbo-confirm:
+                title: data-turbo-confirm
+                text: 'The Turbo attribute opens the Bip dialog instead of the confirm() box of the browser.'
+            confirm-js:
+                title: 'confirm() in JavaScript'
+                text: 'confirm() returns a promise: true if the user confirms. Options: confirmLabel, cancelLabel, danger, trigger.'
+            dialog-events:
+                title: 'Dialog: size and return value'
+                text: '<twig:Bip:Dialog size="lg">. The value of the clicked data-bip-dismiss button is in the bip:dialog:close event.'
+            dialog-terms:
+                title: 'Dialog without a close button, and bip:dialog:open'
+                text: 'With :closable="false", there is no × button: the user chooses in the footer. bip:dialog:open and bip:dialog:close mark the start and the end of the reading.'
+            dialog:
+                title: 'Form in a dialog'
+                text: 'Send the empty form: the dialog opens again by itself, with the errors.'
+            prompt:
+                title: 'prompt(): ask for a value'
+                text: "A Bip dialog asks for the reason of the refusal, then the form sends it. The quantity uses type: 'number' and validate: the error is shown below the field."
+    alertes:
+        title: Alerts
+        summary: 'The <twig:Bip:Alert> component, in the page.'
+        examples:
+            alert:
+                title: '<twig:Bip:Alert>'
+                text: 'A message that stays in the page, with or without a title, dismissible or not.'
+    erreurs:
+        title: 'Automatic errors'
+        summary: '500, 403, 401, unreachable server and offline: a toast without a line of code.'
+        examples:
+            http:
+                title: 'Error responses'
+                text: 'The controller fails. Bip keeps the page and shows the toast that matches the status.'
+            network:
+                title: 'Unreachable server'
+                text: 'The request does not reach the server (network down, server stopped): Bip shows “Unable to reach the server”. Here, the failure is simulated by sending the request to a closed port.'
+    exceptions:
+        title: 'Business exceptions'
+        summary: 'A refused business rule is shown as a toast, without try/catch.'
+        examples:
+            config:
+                title: 'Declared in bip.exceptions'
+                text: 'The domain does not depend on Bip. With Turbo, the page and the form values stay in place. Without Turbo, the user goes back to the previous page.'
+            toastable:
+                title: ToastableException
+                text: 'The exception chooses its own toast.'
+    temps-reel:
+        title: 'Real time'
+        summary: 'Mercure and Messenger: a toast that comes from a worker.'
+        examples:
+            push:
+                title: 'ToastPublisher::push()'
+                text: 'The Messenger worker sends the toast 3 seconds later, through Mercure, on your private topic.'
+            stamp:
+                title: 'ToastStamp: end of a task'
+                text: 'The loading toast becomes a success or an error when the worker has finished. The handler does not know Bip.'
+            progress:
+                title: 'Import with progress'
+                text: 'The worker sends the same toast again with a new progress value after each batch: the bar moves, then the toast becomes a success.'
+            command:
+                title: 'bip:toast from the terminal'
+                text: 'Send yourself a toast from a terminal, to try Mercure without writing code.'
+    live:
+        title: 'Live Components'
+        summary: 'A toast from a #[LiveAction], with LiveToastTrait.'
+        examples:
+            live:
+                title: LiveToastTrait
+                text: 'The toast arrives with the response of the component, without JavaScript.'
+    securite:
+        title: 'Login and security'
+        summary: 'Welcome, logout, protected page, switch_user.'
+        examples:
+            login:
+                title: 'Login and logout'
+                text: 'Bip shows “Welcome” after the login and “You have been logged out” after the logout. Password: demo.'
+            protected:
+                title: 'Protected page and switch_user'
+                text: 'When you are not logged in, the protected page redirects to the login page with a toast. Alice can switch to the account of Bob.'
+    son:
+        title: 'Sound and vibration'
+        summary: 'A signal for each type, for terminals and warehouses: per toast, per page, silent(), toast.mute().'
+        examples:
+            scan:
+                title: 'Force the sound of a toast'
+                text: 'bip.feedback is disabled in this lab: sound() and vibrate() force it for one toast. Vibration only works on Android.'
+            terminal:
+                title: 'Sound for a whole page'
+                text: 'bip_toaster(sound: true) turns on the signal of every toast in the page, for example on a warehouse terminal. bip.feedback.types chooses the types that make a sound, and silent() mutes a single toast.'
+            mute:
+                title: 'A sound for each type, and toast.mute()'
+                text: 'Listen to the four signals, then mute the sound: the browser keeps this choice, even for toasts that force the sound.'
+    apparence:
+        title: Appearance
+        summary: 'Light or dark theme, Bootstrap and Tailwind, reduced motion, --bip-* CSS variables.'
+        examples:
+            theme:
+                title: 'Light, dark or automatic'
+                text: 'Bip follows prefers-color-scheme. data-theme="dark" or "light" on <html> forces the theme. With Bootstrap or Tailwind, bip-bootstrap.css and bip-tailwind.css follow the dark mode of the framework.'
+            frameworks:
+                title: 'Bootstrap and Tailwind'
+                text: 'bip-bootstrap.css and bip-tailwind.css connect Bip to the variables of the framework: font, radius, shadow, colors and dark mode (data-bs-theme, dark class). Each framework is loaded in an iframe, so that the style of the lab does not change.'
+            motion:
+                title: 'Reduced motion'
+                text: 'With prefers-reduced-motion: reduce, toasts and dialogs appear without the spring. To try it: DevTools, ⋮ menu > More tools > Rendering > Emulate CSS media feature prefers-reduced-motion.'
+            variables:
+                title: 'CSS variables'
+                text: 'Colors and sizes are --bip-* variables: change them live here, then copy them to your stylesheet.'
+    cas-limites:
+        title: 'Edge cases'
+        summary: 'Burst, difficult content, hidden tab, several tabs, keyboard: what often breaks.'
+        examples:
+            burst:
+                title: 'Burst of 20 toasts'
+                text: 'Only max_visible toasts stay on the screen (5 by default). With the sound on, a burst makes a single signal.'
+            content:
+                title: 'Difficult content'
+                text: 'Long text, word without spaces, HTML, emojis, Arabic: the same content sent by JavaScript and by PHP. The HTML must stay text.'
+            same:
+                title: 'The same toast, twice'
+                text: 'Same id and same content: the toast does not move, its timer starts again. Same id and different content: the toast changes in place.'
+            navigation:
+                title: 'Go to another page'
+                text: 'The toast container is permanent for Turbo: a visible toast stays after the navigation.'
+            hidden:
+                title: 'Hidden tab'
+                text: 'Start the countdown, go to another tab, come back after 10 seconds: the toast is waiting for you.'
+            tabs:
+                title: 'Several tabs'
+                text: 'Open a second tab, then ask the worker for a toast: Mercure shows it in all the tabs of the user.'
+            keyboard:
+                title: 'With the keyboard'
+                text: 'Without a mouse: check each item of the list.'
+    reglages:
+        title: Settings
+        summary: 'bip.yaml, position, collapsed stack, durations, spring, languages, labels, options to turn off.'
+        examples:
+            config:
+                title: config/packages/bip.yaml
+                text: 'Edit this file, then reload the page: in dev mode, Symfony applies the change immediately. Try damping: 12 for more bounce.'
+            toaster:
+                title: 'Position, stack, visible toasts, durations'
+                text: 'Try the position, stack, max_visible and durations options of bip.yaml without a reload. With stack: collapsed, the stack opens on hover.'
+            locale:
+                title: Language
+                text: 'The labels of Bip (Close, Cancel…), translatable toasts and, with flash_translation_domain, addFlash() messages follow the language of the request. Bip is translated into 7 languages, and the texts of the lab into French and English.'
+            labels:
+                title: 'Labels: bip_label(), label(), setLabels()'
+                text: 'bip_label() returns a Bip label in Twig, in the language of the request. In JavaScript, setLabels() replaces some of them, for example for a single dialog.'
+            'off':
+                title: 'Turn off a feature'
+                text: 'By default, Bip converts flashes, replaces the Turbo confirmation and shows automatic errors. These options turn them off, entirely or in part.'
+    tests:
+        title: 'Tests and Profiler'
+        summary: 'assertToastDisplayed() in functional tests, Bip panel of the Profiler.'
+        examples:
+            assertions:
+                title: 'The tests of this lab'
+                text: 'BipAssertionsTrait reads the toasts of the page or of the Turbo Stream response. Run the tests with php bin/phpunit.'
+            profiler:
+                title: 'Bip panel of the Profiler'
+                text: 'The debug toolbar counts the toasts of the request. The Bip panel shows the displayed toasts, the pending toasts, their channel and the configuration.'

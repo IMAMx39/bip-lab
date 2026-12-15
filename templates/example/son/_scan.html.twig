@@ -1,4 +1,4 @@
 <form method="post" action="{{ path('feedback_scan') }}" class="row">
-    <button class="bip-button bip-button--primary" name="code" value="COL-4471">Scanner COL-4471</button>
-    <button class="bip-button" name="code" value="XZ-0000">Scanner XZ-0000</button>
+    <button class="bip-button bip-button--primary" name="code" value="COL-4471">{{ 'demo.sound.scan'|trans({'%code%': 'COL-4471'}) }}</button>
+    <button class="bip-button" name="code" value="XZ-0000">{{ 'demo.sound.scan'|trans({'%code%': 'XZ-0000'}) }}</button>
 </form>

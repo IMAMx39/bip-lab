@@ -16,14 +16,14 @@ final class ContactType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom',
-                'constraints' => [new Assert\NotBlank(message: 'Le nom est obligatoire.')],
+                'label' => 'form.contact.name',
+                'constraints' => [new Assert\NotBlank(message: 'contact.name_required')],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'E-mail',
+                'label' => 'form.contact.email',
                 'constraints' => [
-                    new Assert\NotBlank(message: 'L\'e-mail est obligatoire.'),
-                    new Assert\Email(message: 'Cet e-mail n\'est pas valide.'),
+                    new Assert\NotBlank(message: 'contact.email_required'),
+                    new Assert\Email(message: 'contact.email_invalid'),
                 ],
             ]);
     }

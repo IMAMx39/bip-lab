@@ -1,0 +1,252 @@
+nav:
+    home_label: 'Bip Lab, accueil'
+    account_label: 'Préférences et compte'
+    language: Langue
+    logout: Déconnexion
+    login: 'Se connecter'
+    examples: Exemples
+    home: Accueil
+
+theme:
+    label: Thème
+    follow_system: 'Suivre le système'
+    auto: Auto
+    light: Clair
+    dark: Sombre
+
+home:
+    title: 'Chaque fonctionnalité de Bip, avec le code qui la fait tourner.'
+    intro: "Chaque exemple affiche le code lu dans <code>src/</code> au moment de la requête, et de quoi l'essayer. Changez un titre de toast dans un contrôleur, rechargez : le nouveau code et le nouveau toast apparaissent."
+    build_toast: 'Composer un toast'
+    launch_toast: 'Lancer un toast'
+    spring: 'Le symbole et les toasts utilisent le ressort de <code>bip.yaml</code> : raideur %stiffness%, amortissement %damping%.'
+    edit_spring: 'Le modifier'
+    start: 'Lancer le lab'
+    start_docker: '<code>docker compose up -d</code> démarre le hub Mercure.'
+    start_server: '<code>symfony serve -d</code> démarre le serveur et le worker Messenger.'
+    start_open: 'Ouvrez une page du menu. Les exemples en temps réel demandent une connexion (mot de passe <code>demo</code>).'
+    examples: '%count% exemple|%count% exemples'
+
+example:
+    toc: 'Exemples de la page'
+    needs_user: "Cet exemple envoie le toast à l'utilisateur connecté, par Mercure. Connectez-vous d'abord :"
+    code: "Code de l'exemple"
+    neighbors: 'Pages voisines'
+    previous: Précédent
+    next: Suivant
+
+login:
+    as: 'Se connecter en %name%'
+    logged_in_as: 'Connecté en tant que'
+    title: Connexion
+    intro: 'Deux comptes de démonstration, mot de passe <code>demo</code>.'
+    email: E-mail
+    password: 'Mot de passe'
+
+account:
+    page_title: 'Mon compte'
+    title: 'Page protégée'
+    back: 'Retour aux exemples de sécurité'
+
+form:
+    contact:
+        name: Nom
+        email: E-mail
+    playground:
+        title: Titre
+        duration: 'Durée (ms)'
+        duration_placeholder: 'selon le type'
+        persistent: Persistant
+        progress: 'Progression (0 à 100)'
+        action_label: "Libellé de l'action"
+        action_label_placeholder: Ouvrir
+        action_url: "URL de l'action"
+        sound: Son
+        vibrate: Vibration
+
+demo:
+    common:
+        keyboard: 'Clavier mécanique'
+        save: Enregistrer
+        show_toast: 'Afficher un toast'
+        open_dialog: 'Ouvrir un dialogue'
+        error_toast: "Toast d'erreur"
+        cancel: Annuler
+        delete: Supprimer
+        approve_invoice: 'Valider la facture'
+        export_fail: 'Exporter (échec)'
+    alerts:
+        credit_title: 'Client au-dessus de son encours'
+        credit_text: 'Encours de 12 400 € pour un plafond de 10 000 €.'
+        saved: 'Enregistré automatiquement à 15:42'
+        terms: "Une nouvelle version des CGV s'applique depuis le 1er décembre."
+        payment_title: 'Paiement refusé'
+        payment_text: 'La banque a refusé la carte se terminant par 4242.'
+    appearance:
+        motion_reduced: 'Animations réduites : oui. Les toasts apparaissent sans ressort.'
+        motion_animated: 'Animations réduites : non. Les toasts sont animés par le ressort.'
+        motion_dialog: 'Dialogue de test'
+        motion_text: "Sans animation, il s'ouvre et se ferme directement."
+        theme_alert: 'Cette alerte change de thème avec la page.'
+        preview: Aperçu
+        radius: "L'arrondi s'applique aussi aux alertes et aux dialogues."
+        reset: Réinitialiser
+    playground:
+        show_js: 'Afficher avec JS'
+        show_php: 'Afficher avec PHP'
+        code_php: 'PHP, dans un contrôleur'
+        copy: Copier
+    edge:
+        burst: 'Envoyer 20 toasts'
+        burst_sound: 'avec le son'
+        content:
+            long_text: 'Texte long'
+            no_space: 'Mot sans espace'
+            html: 'HTML et script'
+            emojis: Emojis
+            arabic: 'Arabe (droite à gauche)'
+        hidden_start: 'Lancer le compte à rebours'
+        hidden_countdown: "Changez d'onglet : le toast part dans {seconds} s…"
+        hidden_hidden: "Envoyé pendant que l'onglet était caché."
+        hidden_visible: "Envoyé avec l'onglet visible : recommencez en changeant d'onglet."
+        keyboard_tab: '<kbd>Tab</kbd> atteint les boutons du toast ; la pile se met en pause tant que le focus y est.'
+        keyboard_enter: "<kbd>Entrée</kbd> sur « Recharger » ou « Garder la mienne » lance l'action."
+        keyboard_escape: 'Dans le dialogue, <kbd>Tab</kbd> ne sort pas du dialogue et <kbd>Échap</kbd> le ferme.'
+        keyboard_focus: 'À la fermeture, le focus revient sur le bouton qui a ouvert le dialogue.'
+        keyboard_toast: 'Toast avec deux actions'
+        rename_title: 'Renommer le dossier'
+        rename_label: 'Nom du dossier'
+        rename_value: 'Factures 2026'
+        rename: Renommer
+        persistent: 'Afficher un toast persistant'
+        go_to_toasts: 'Aller à la page Toasts'
+        same: 'Envoyer le même toast'
+        changed: 'Même id, autre contenu'
+        second_tab: 'Ouvrir un 2e onglet'
+    realtime:
+        later: 'Recevoir un toast dans 3 s'
+        command: "Gardez cette page ouverte et lancez, dans le dossier du projet (avec <code>symfony console</code>, qui transmet l'adresse du hub Docker) :"
+        command_title: 'Bonjour du terminal'
+        import: 'Importer les articles'
+        export: 'Exporter les clients'
+    confirm:
+        delete_d42: 'Supprimer le devis D-42 ?'
+        lines_deleted: 'Ses lignes seront supprimées aussi.'
+        delete_quote: 'Supprimer le devis'
+        delete_d43: 'Supprimer le devis D-43 ?'
+        irreversible: 'Cette action est irréversible.'
+        approve_title: 'Valider la facture F-2026-119 ?'
+        approve_message: 'Elle ne pourra plus être modifiée.'
+        approve: Valider
+        discard_title: 'Supprimer le brouillon ?'
+        discard_message: 'Les 3 lignes saisies seront perdues.'
+        keep: Garder
+        discard_draft: 'Supprimer le brouillon'
+        new_contact: 'Nouveau contact'
+        create: Créer
+        change_plan: "Changer d'offre"
+        plan_text: "Le changement s'applique à la prochaine facture."
+        plan_starter: '3 utilisateurs, 19 € par mois'
+        plan_pro: 'Utilisateurs illimités, 49 € par mois'
+        terms_opened: 'Ouvert à {time}.'
+        terms_read: 'Lire les conditions'
+        terms_title: "Conditions d'utilisation"
+        terms_text: 'Les données de vos clients restent hébergées en France et ne sont jamais revendues.'
+        refuse: Refuser
+        accept: Accepter
+        refuse_title: 'Refuser le devis D-42'
+        order_quantity: 'Commander une quantité'
+        refuse_reason: 'Motif du refus'
+        quantity_title: 'Quantité à commander'
+        quantity_message: 'ART-1188, clavier mécanique. 12 en stock.'
+        quantity: Quantité
+        order: Commander
+        quantity_positive: 'La quantité doit être positive.'
+        quantity_stock: "Il n'y en a que 12 en stock."
+    errors:
+        e500: 'Erreur 500'
+        e403: 'Erreur 403'
+        e401: 'Erreur 401'
+        offline: 'Passer hors ligne 3 s'
+        unreachable: 'Serveur injoignable'
+    exceptions:
+        stock: 'Stock disponible de ART-1188 : 2. Commandez-en 5.'
+        order_turbo: 'Commander (Turbo)'
+        order_no_turbo: 'Commander (sans Turbo)'
+        cancel_order: 'Annuler la commande C-2026-0042'
+    javascript:
+        mouse: 'Souris sans fil'
+        mouse_pad: 'Tapis de souris'
+        delete_lines: 'Supprimer les lignes'
+        send_event: "Envoyer l'événement bip:toast"
+        import_batches: 'Importer 8 lots'
+        export: Exporter
+        terminal_label: 'Notifications du terminal'
+        show_in_frame: 'Afficher dans le cadre'
+        clear: Vider
+        persistent: 'Toast persistant'
+        dismiss: 'Fermer le chargement'
+        close_all: 'Tout fermer'
+    settings:
+        set_labels: 'confirm() avec setLabels()'
+        labels_title: 'Envoyer la facture au client ?'
+        labels_confirm: 'Oui, envoyer'
+        labels_cancel: 'Pas maintenant'
+        translated_toast: 'Toast traduit'
+        translated_flash: 'addFlash() traduit'
+        request_language: 'Langue de la requête'
+        off_notice: 'Le lab garde tout activé. Pour essayer une option, recopiez-la dans <code>config/packages/bip.yaml</code>, puis rechargez une page.'
+        test_option: 'Tester %option%'
+        position: Position
+        stack: Pile
+        visible: 'Nombre de toasts visibles'
+        durations: Durées
+        durations_short: courtes
+        durations_default: 'par défaut'
+        durations_long: longues
+    security:
+        logout: 'Se déconnecter'
+        open_protected: 'Ouvrir la page protégée'
+        exit: 'Quitter le compte de Bob'
+        switch: 'Prendre le compte de Bob'
+    sound:
+        mute: 'Couper le son'
+        unmute: 'Rétablir le son'
+        scan: 'Scanner %code%'
+        terminal: 'Mode terminal :'
+        active: activé
+        inactive: désactivé
+        turn_on: 'Activer le mode terminal'
+        turn_off: 'Désactiver le mode terminal'
+        confirm_order: 'Valider la commande'
+        save_draft: 'Enregistrer le brouillon (silent)'
+    tests:
+        two_toasts: 'Afficher deux toasts'
+        open_panel: 'Ouvrir le panneau Bip'
+    toasts:
+        start_import: "1. Lancer l'import"
+        finish_import: "2. Terminer l'import"
+        check_stock: "Faire l'inventaire"
+        deleted: supprimé
+    stream:
+        line_label: 'Libellé de la ligne'
+        line_value: 'Audit de sécurité'
+        add_line: 'Ajouter la ligne'
+        article: 'ART-1188, clavier mécanique :'
+        in_stock: 'en stock'
+        reserve: 'Réserver 1'
+        price: '89 €'
+        add_to_cart: 'Ajouter au panier'
+
+frame:
+    bootstrap_title: 'Bip avec Bootstrap'
+    tailwind_title: 'Bip avec Tailwind'
+    bootstrap_theme: 'Thème Bootstrap'
+    bootstrap_native: 'Alerte Bootstrap, pour comparer.'
+    bootstrap_alert: 'Alerte Bip, aux couleurs de Bootstrap.'
+    dialog: Dialogue
+    delete_title: 'Supprimer le client ?'
+    delete_text: 'Dupont SARL et ses 12 commandes seront supprimés.'
+    tailwind_theme: 'Thème Tailwind'
+    tailwind_heading: 'Tailwind CSS 4, accent indigo-600 redéfini'
+    tailwind_alert: 'Alerte Bip, aux couleurs du thème Tailwind.'

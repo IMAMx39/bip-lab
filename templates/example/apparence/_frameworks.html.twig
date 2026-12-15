@@ -1,4 +1,4 @@
 <div class="frames" data-controller="frames" data-action="lab:theme@document->frames#load">
-    <iframe data-frames-target="frame" data-src="{{ path('lab_frame', {framework: 'bootstrap'}) }}" title="Bip avec Bootstrap" loading="lazy"></iframe>
-    <iframe data-frames-target="frame" data-src="{{ path('lab_frame', {framework: 'tailwind'}) }}" title="Bip avec Tailwind" loading="lazy"></iframe>
+    <iframe data-frames-target="frame" data-src="{{ path('lab_frame', {framework: 'bootstrap'}) }}" title="{{ 'frame.bootstrap_title'|trans }}" loading="lazy"></iframe>
+    <iframe data-frames-target="frame" data-src="{{ path('lab_frame', {framework: 'tailwind'}) }}" title="{{ 'frame.tailwind_title'|trans }}" loading="lazy"></iframe>
 </div>
