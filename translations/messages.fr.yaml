@@ -7,6 +7,9 @@ nav:
     examples: Exemples
     home: Accueil
     menu: Menu
+    sections: 'Sections de la page'
+    demo: Démo
+    start: Lancer
 
 theme:
     label: Thème
@@ -15,16 +18,66 @@ theme:
     dark: Sombre
 
 home:
-    title: 'Chaque fonctionnalité de Bip, avec le code qui la fait tourner.'
+    title: 'Chaque fonctionnalité de Bip, avec <b>le code qui la fait tourner.</b>'
     intro: "Chaque exemple affiche le code lu au moment de la requête, et de quoi l'essayer. Changez un titre de toast dans un contrôleur, rechargez : le nouveau toast apparaît."
     build_toast: 'Composer un toast'
     launch_toast: 'Lancer un toast'
-    spring: 'Ressort de bip.yaml : raideur %stiffness%, amortissement %damping%.'
-    edit_spring: 'Le modifier'
+    source: 'Voir sur GitHub'
     start: 'Lancer le lab'
+    start_title: 'Trois commandes, <b>et ça tourne.</b>'
     start_docker: 'le hub Mercure'
     start_server: 'le serveur et le worker Messenger'
     start_login: 'Les exemples en temps réel demandent une connexion, avec le mot de passe <code>demo</code>.'
+    closing: 'Composez votre premier toast.'
+    footer: 'imamx95/bip, toasts, alertes et dialogues pour Symfony UX. Licence MIT.'
+    examples:
+        title: '%count% pages <b>à essayer.</b>'
+        note: 'Le code affiché est celui qui tourne'
+    tuner:
+        name: Ressort
+        title: 'Réglez <b>le rebond.</b>'
+        note: "Le réglage s'applique à la démo"
+        text: 'Chaque toast suit un ressort amorti. Interrompu en plein mouvement, il garde son élan au lieu de repartir de zéro.'
+        curve: 'Position du toast dans le temps'
+        final_position: 'position finale'
+        presets: 'Réglages prêts'
+        default: 'Par défaut'
+        crisp: Sec
+        slow: Lent
+        stiffness: Raideur
+        damping: Amortissement
+        overshoot: 'de dépassement'
+        settle: 'pour se poser'
+        replay: Rejouer
+    shop:
+        live: 'Démo en direct'
+        fictional: 'Boutique fictive'
+        name: 'Ma boutique'
+        pages: 'Pages de la boutique'
+        orders: Commandes
+        articles: Articles
+        customers: Clients
+        invoices: Factures
+        paid: Payée
+        preparing: 'En préparation'
+        shipped: Expédiée
+        in_stock: 'en stock'
+        delete_label: 'Supprimer %name%'
+        delete_title: 'Supprimer %reference% ?'
+        delete_text: 'La commande de %customer% sera retirée de la liste.'
+        restock_label: 'Réapprovisionner %name%'
+        write_title: 'Écrire à %customer%'
+        message: Message
+        placeholder: 'Votre commande est prête.'
+        send: Envoyer
+        download_label: 'Télécharger %name%'
+        action_success: Succès
+        action_error: Erreur
+        action_promise: Promesse
+        action_progress: Progression
+        action_exception: 'Exception métier'
+        action_confirm: Confirmation
+        see_code: "Voir le code dans l'exemple"
 
 example:
     toc: 'Sur cette page'

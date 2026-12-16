@@ -28,6 +28,7 @@ Comptes de démonstration (mot de passe `demo`) : `alice@bip.lab` (peut prendre 
 
 | Page | Exemples |
 |---|---|
+| Accueil | Boutique fictive pour essayer les toasts et les dialogues, réglage du ressort avec sa courbe, index des exemples |
 | Bac à sable | Composer un toast, l'afficher avec JS ou PHP, copier son code |
 | Toasts | `addFlash()`, objet `Toast`, service `Toaster`, même `id` qui se transforme, « Annuler » en POST avec CSRF |
 | API JavaScript | `toast()` et ses types, `toast.dismiss()`, `toast.promise()`, `toast.progress()`, action `onClick`, `new Toaster()` sans Symfony, événement `bip:toast` |
@@ -53,6 +54,8 @@ L'exemple Tailwind charge Tailwind depuis jsDelivr : il demande un accès à int
 - `src/Lab/Catalog.php` : la liste des exemples, avec le code à afficher pour chacun.
 - `src/Controller/Example/` : un contrôleur par page, une méthode par exemple.
 - `templates/example/<page>/_<exemple>.html.twig` : la partie « Essayer », à la fois affichée et rendue.
+- `templates/lab/_shop.html.twig` et `_spring_lab.html.twig` : la boutique et le réglage du ressort de l'accueil.
+- `assets/styles/` : `app.css` pour tout le lab, `home.css` pour l'accueil.
 - `translations/` : les textes en français et en anglais, dans `catalog.*.yaml` (titres et textes des exemples),
   `messages.*.yaml` (interface et démos) et `validators.*.yaml` (erreurs de formulaire). Les toasts d'exemple restent en
   français, pour garder un code court. Dans les autres langues, le lab est en anglais.

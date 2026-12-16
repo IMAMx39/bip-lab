@@ -17,6 +17,22 @@ final class ExamplesTest extends WebTestCase
 {
     use BipAssertionsTrait;
 
+    /**
+     * Chaque action de la boutique de l'accueil mène au code d'un exemple qui existe.
+     */
+    public function testShopLinksToExistingExamples(): void
+    {
+        $client = static::createClient();
+        $urls = $client->request('GET', '/')->filter('.shop__source a')->extract(['href']);
+
+        self::assertNotEmpty($urls);
+        foreach ($urls as $url) {
+            $client->request('GET', $url);
+            self::assertResponseIsSuccessful();
+            self::assertSelectorExists('#'.parse_url($url, \PHP_URL_FRAGMENT));
+        }
+    }
+
     public function testFlashBecomesAToast(): void
     {
         $client = static::createClient();

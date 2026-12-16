@@ -1,0 +1,144 @@
+{# La boutique fictive de l'accueil (shop_controller.js). Les toasts restent en français, comme dans les exemples. #}
+{% set t = 'home.shop.' %}
+{% set orders = [
+    {ref: 'CMD-2042', name: 'Galerie Orme', amount: '890,00 €', status: 'paid', new: true},
+    {ref: 'CMD-2041', name: 'Atelier Noroît', amount: '1 240,00 €', status: 'paid'},
+    {ref: 'CMD-2040', name: 'Librairie Sézanne', amount: '86,50 €', status: 'preparing'},
+    {ref: 'CMD-2039', name: 'Café Belleroche', amount: '312,00 €', status: 'shipped'},
+    {ref: 'CMD-2038', name: 'Studio Lutèce', amount: '2 075,90 €', status: 'paid'},
+    {ref: 'CMD-2037', name: 'Ferme des Aulnes', amount: '154,20 €', status: 'shipped'},
+    {ref: 'CMD-2036', name: 'Maison Verdier', amount: '498,00 €', status: 'shipped'},
+    {ref: 'CMD-2035', name: 'Garage Pastor', amount: '73,40 €', status: 'shipped'},
+    {ref: 'CMD-2034', name: 'Fleurs Amandier', amount: '41,00 €', status: 'shipped'},
+] %}
+{% set articles = [
+    {ref: 'ART-1188', name: 'Clavier mécanique', amount: '89,00 €', stock: 3},
+    {ref: 'ART-1204', name: 'Souris sans fil', amount: '39,00 €', stock: 48},
+    {ref: 'ART-1210', name: 'Casque audio', amount: '129,00 €', stock: 17},
+    {ref: 'ART-1217', name: 'Webcam HD', amount: '64,50 €', stock: 26},
+    {ref: 'ART-1223', name: 'Support d’écran', amount: '54,00 €', stock: 4},
+    {ref: 'ART-1231', name: 'Tapis de bureau', amount: '24,90 €', stock: 72},
+    {ref: 'ART-1240', name: 'Lampe de bureau', amount: '45,00 €', stock: 9},
+] %}
+{% set customers = [
+    {name: 'Atelier Noroît', email: 'contact@atelier-noroit.test', amount: '1 240,00 €', city: 'Brest'},
+    {name: 'Librairie Sézanne', email: 'contact@librairie-sezanne.test', amount: '86,50 €', city: 'Troyes'},
+    {name: 'Café Belleroche', email: 'contact@cafe-belleroche.test', amount: '312,00 €', city: 'Lyon'},
+    {name: 'Studio Lutèce', email: 'contact@studio-lutece.test', amount: '2 075,90 €', city: 'Paris'},
+    {name: 'Ferme des Aulnes', email: 'contact@ferme-des-aulnes.test', amount: '154,20 €', city: 'Rennes'},
+    {name: 'Maison Verdier', email: 'contact@maison-verdier.test', amount: '498,00 €', city: 'Nantes'},
+    {name: 'Garage Pastor', email: 'contact@garage-pastor.test', amount: '73,40 €', city: 'Nice'},
+] %}
+{% set actions = {
+    success: {method: 'success', color: 'success'},
+    error: {method: 'error', color: 'error'},
+    promise: {method: 'download', color: 'info'},
+    progress: {method: 'progress', color: 'info'},
+    exception: {method: 'exception', color: 'warning'},
+    confirm: {method: 'removeFirst', color: 'error'},
+} %}
+{# L'exemple du lab qui montre le code de chaque action #}
+{% set sources = {
+    success: ['toasts', 'flash'],
+    error: ['javascript', 'types'],
+    promise: ['javascript', 'promise'],
+    progress: ['javascript', 'progress'],
+    exception: ['exceptions', 'config'],
+    confirm: ['confirmations', 'confirm-js'],
+    morph: ['toasts', 'morph'],
+    prompt: ['confirmations', 'prompt'],
+} %}
+
+<div class="shop" id="demo" data-controller="shop" data-action="spring-lab:change@window->shop#tune"
+     data-shop-spring-value="{{ lab_spring()|json_encode }}"
+     data-shop-labels-value="{{ {
+         deleteTitle: (t ~ 'delete_title')|trans,
+         deleteText: (t ~ 'delete_text')|trans,
+         deleteLabel: 'demo.common.delete'|trans,
+         writeTitle: (t ~ 'write_title')|trans,
+         message: (t ~ 'message')|trans,
+         placeholder: (t ~ 'placeholder')|trans,
+         send: (t ~ 'send')|trans,
+     }|json_encode }}">
+    <div class="shop__caption hud"><span>{{ (t ~ 'live')|trans }}</span><span>{{ (t ~ 'fictional')|trans }}</span></div>
+
+    <div class="shop__stage">
+        <div class="shop__window">
+            <div class="shop__title"><i></i><i></i><i></i><span data-shop-target="address">boutique.test/{{ (t ~ 'orders')|trans|lower }}</span></div>
+
+            <div class="shop__menu" role="group" aria-label="{{ (t ~ 'pages')|trans }}">
+                <strong>{{ (t ~ 'name')|trans }}</strong>
+                {% for page in ['orders', 'articles', 'customers', 'invoices'] %}
+                    <button type="button" data-shop-target="tab" data-action="shop#open" data-shop-page-param="{{ page }}"
+                            data-address="boutique.test/{{ (t ~ page)|trans|lower }}" {{ loop.first ? 'aria-current="page"' }}>{{ (t ~ page)|trans }}</button>
+                {% endfor %}
+            </div>
+
+            <div class="shop__page" data-shop-target="page" data-page="orders">
+                <h2>{{ (t ~ 'orders')|trans }}</h2>
+                {% for order in orders %}
+                    <div class="shop__row" data-shop-target="order{{ order.new is defined ? ' newOrder' }}" data-reference="{{ order.ref }}" data-customer="{{ order.name }}" {{ order.new is defined ? 'hidden' }}>
+                        <span>{{ order.name }}<small>{{ order.ref }}</small></span>
+                        <span class="shop__status">{{ (t ~ order.status)|trans }}</span>
+                        <span class="shop__amount">{{ order.amount }}</span>
+                        <button type="button" class="shop__delete" data-action="shop#remove" aria-label="{{ (t ~ 'delete_label')|trans({'%name%': order.ref}) }}">{{ include('lab/_icon.html.twig', {name: 'bin'}) }}</button>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="shop__page" data-shop-target="page" data-page="articles" hidden>
+                <h2>{{ (t ~ 'articles')|trans }}</h2>
+                {% for article in articles %}
+                    {% set stock %}<span data-stock>{{ article.stock }}</span> {{ (t ~ 'in_stock')|trans }}{% endset %}
+                    <div class="shop__row">
+                        <span>{{ article.name }}<small>{{ article.ref }}<span class="shop__phone"> · <span>{{ stock }}</span></span></small></span>
+                        <span class="shop__status{{ article.stock < 5 ? ' shop__low' }}">{{ stock }}</span>
+                        <span class="shop__amount">{{ article.amount }}</span>
+                        <button type="button" data-action="shop#restock" data-shop-article-param="{{ article.name }}" aria-label="{{ (t ~ 'restock_label')|trans({'%name%': article.name}) }}">{{ include('lab/_icon.html.twig', {name: 'plus'}) }}</button>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="shop__page" data-shop-target="page" data-page="customers" hidden>
+                <h2>{{ (t ~ 'customers')|trans }}</h2>
+                {% for customer in customers %}
+                    <div class="shop__row">
+                        <span>{{ customer.name }}<small>{{ customer.email }}</small></span>
+                        <span class="shop__status">{{ customer.city }}</span>
+                        <span class="shop__amount">{{ customer.amount }}</span>
+                        <button type="button" data-action="shop#write" data-shop-customer-param="{{ customer.name }}" aria-label="{{ (t ~ 'write_title')|trans({'%customer%': customer.name}) }}">{{ include('lab/_icon.html.twig', {name: 'mail'}) }}</button>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="shop__page" data-shop-target="page" data-page="invoices" hidden>
+                <h2>{{ (t ~ 'invoices')|trans }}</h2>
+                {% for order in orders|filter(order => order.status != 'preparing' and order.new is not defined) %}
+                    {% set invoice = order.ref|replace({CMD: 'FAC'}) %}
+                    <div class="shop__row">
+                        <span>{{ order.name }}<small>{{ invoice }}</small></span>
+                        <span class="shop__status">{{ (t ~ 'paid')|trans }}</span>
+                        <span class="shop__amount">{{ order.amount }}</span>
+                        <button type="button" data-action="shop#download" data-shop-file-param="{{ invoice|lower }}" aria-label="{{ (t ~ 'download_label')|trans({'%name%': invoice}) }}">{{ include('lab/_icon.html.twig', {name: 'download'}) }}</button>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div data-shop-target="screen"></div>
+    </div>
+
+    <div class="shop__actions">
+        {% for name, action in actions %}
+            <button type="button" style="--color: var(--bip-{{ action.color }})" data-shop-target="action" data-source="{{ name }}"
+                    data-action="shop#{{ action.method }}" aria-pressed="false">{{ (t ~ 'action_' ~ name)|trans }}</button>
+        {% endfor %}
+    </div>
+
+    <p class="shop__source">
+        {% for name, source in sources %}
+            <a href="{{ path('lab_example', {category: source.0, _fragment: source.1}) }}" data-shop-target="source" data-source="{{ name }}" {{ not loop.first ? 'hidden' }}>
+                {{ (t ~ 'see_code')|trans }} <strong>{{ ('category.' ~ source.0 ~ '.examples.' ~ source.1 ~ '.title')|trans({}, 'catalog') }}</strong> {{ include('lab/_icon.html.twig', {name: 'arrow'}) }}
+            </a>
+        {% endfor %}
+    </p>
+</div>

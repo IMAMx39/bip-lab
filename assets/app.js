@@ -1,5 +1,6 @@
 import './stimulus_bootstrap.js';
 import './styles/app.css';
+import './styles/home.css';
 
 /*
  * Turbo ne reconnaît un retour sur la même page que si l'URL est identique, ancre comprise. Après un clic dans
