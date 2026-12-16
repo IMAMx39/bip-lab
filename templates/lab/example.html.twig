@@ -8,7 +8,7 @@
 
     <div class="doc">
         <header class="page-head">
-            <p class="page-head__group">{{ ('group.' ~ group)|trans({}, 'catalog') }}</p>
+            <p class="page-head__group hud">{{ ('group.' ~ group)|trans({}, 'catalog') }}</p>
             <h1>{{ ('category.' ~ slug ~ '.title')|trans({}, 'catalog') }}</h1>
             <p>{{ ('category.' ~ slug ~ '.summary')|trans({}, 'catalog') }}</p>
         </header>
@@ -16,7 +16,7 @@
         {% if category.examples|length > 1 %}
             <nav class="toc" aria-labelledby="toc-title" data-controller="toc" data-action="scroll@window->toc#render:passive">
                 <div class="toc__list">
-                    <p class="toc__title" id="toc-title">{{ 'example.toc'|trans }}</p>
+                    <p class="toc__title hud" id="toc-title">{{ 'example.toc'|trans }}</p>
                     {% for example in category.examples %}
                         <a href="#{{ example.id }}" data-toc-target="link">{{ ('category.' ~ slug ~ '.examples.' ~ example.id ~ '.title')|trans({}, 'catalog') }}</a>
                     {% endfor %}

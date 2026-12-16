@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 
 /**
- * Menu des exemples sur téléphone. Il se ferme avec Échap et avant que Turbo garde la page en cache.
+ * Menu des exemples, sur téléphone et sur l'accueil. Il se ferme avec Échap, au clic à côté et avant que Turbo garde la page en cache.
  */
 export default class extends Controller {
     static targets = ['button', 'menu'];
@@ -12,6 +12,10 @@ export default class extends Controller {
 
     close() {
         this.render(false);
+    }
+
+    closeOutside({ target }) {
+        if (!this.menuTarget.contains(target) && !this.buttonTarget.contains(target)) this.close();
     }
 
     render(open) {
