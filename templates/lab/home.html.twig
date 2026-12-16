@@ -4,52 +4,81 @@
     {% set spring = lab_spring() %}
 
     <div class="home">
-        <section class="hero" data-controller="symbol"
+        <section class="section" id="top">
+            {{ include('lab/_bar.html.twig', {number: '01', title: 'Bip Lab', note: 'Symfony UX · Stimulus · Turbo'}) }}
+            <div class="hero" data-controller="symbol"
                  data-symbol-stiffness-value="{{ spring.stiffness }}" data-symbol-damping-value="{{ spring.damping }}">
-            <div class="hero__text">
-                <h1>{{ 'home.title'|trans }}</h1>
+                {{ include('lab/_symbol.html.twig') }}
+                <h1>{{ 'home.title'|trans|raw }}</h1>
                 <p>{{ 'home.intro'|trans }}</p>
                 <div class="row">
                     <button type="button" class="bip-button bip-button--primary" data-action="symbol#launch">{{ 'home.launch_toast'|trans }}</button>
                     <a class="bip-button" href="{{ path('lab_example', {category: 'bac-a-sable'}) }}">{{ 'home.build_toast'|trans }}</a>
+                    <a class="bip-button" href="https://github.com/IMAMx39/bip-lab">{{ 'home.source'|trans }}</a>
                 </div>
-                <p class="hero__spring">
-                    {{ 'home.spring'|trans({'%stiffness%': spring.stiffness, '%damping%': spring.damping}) }}
-                    <a href="{{ path('lab_example', {category: 'reglages', _fragment: 'config'}) }}">{{ 'home.edit_spring'|trans }}</a>
-                </p>
             </div>
-
-            <div class="hero__symbol">
-                {{ include('lab/_symbol.html.twig') }}
-            </div>
+            {{ include('lab/_shop.html.twig') }}
         </section>
 
-        <section class="start" aria-labelledby="start-title">
-            <h2 id="start-title">{{ 'home.start'|trans }}</h2>
-            <pre class="command"><code>docker compose up -d   <span class="hl-comment"># {{ 'home.start_docker'|trans }}</span>
-symfony serve -d       <span class="hl-comment"># {{ 'home.start_server'|trans }}</span></code></pre>
-            <p>{{ 'home.start_login'|trans|raw }}</p>
+        <section class="section" id="spring">
+            {{ include('lab/_bar.html.twig', {number: '02', title: 'home.tuner.name'|trans, note: 'home.tuner.note'|trans}) }}
+            <header class="section__head">
+                <h2>{{ 'home.tuner.title'|trans|raw }}</h2>
+                <p>{{ 'home.tuner.text'|trans }}</p>
+            </header>
+            {{ include('lab/_spring_lab.html.twig') }}
         </section>
 
-        <div class="index">
-            {% for group, categories in lab_groups() %}
-                <section class="index__group" aria-labelledby="group-{{ loop.index }}">
-                    <h2 id="group-{{ loop.index }}">{{ ('group.' ~ group)|trans({}, 'catalog') }}</h2>
-                    <ul class="index__list">
-                        {% for slug, category in categories %}
-                            <li>
-                                <a href="{{ path('lab_example', {category: slug}) }}">
-                                    <span class="index__icon">{{ include('lab/_icon.html.twig', {name: category.icon}) }}</span>
-                                    <span class="index__text">
+        <section class="section" id="examples">
+            {{ include('lab/_bar.html.twig', {number: '03', title: 'nav.examples'|trans, note: 'home.examples.note'|trans}) }}
+            <header class="section__head"><h2>{{ 'home.examples.title'|trans({'%count%': lab_groups()|reduce((total, categories) => total + categories|length, 0)})|raw }}</h2></header>
+            <div class="index">
+                {% for group, categories in lab_groups() %}
+                    <section class="index__group" aria-labelledby="group-{{ loop.index }}">
+                        <h3 id="group-{{ loop.index }}">{{ ('group.' ~ group)|trans({}, 'catalog') }}</h3>
+                        <ul class="index__list">
+                            {% for slug, category in categories %}
+                                <li>
+                                    <a href="{{ path('lab_example', {category: slug}) }}">
+                                        {{ include('lab/_icon.html.twig', {name: category.icon}) }}
                                         <span class="index__title">{{ ('category.' ~ slug ~ '.title')|trans({}, 'catalog') }}</span>
                                         <span class="index__summary">{{ ('category.' ~ slug ~ '.summary')|trans({}, 'catalog') }}</span>
-                                    </span>
-                                </a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </section>
-            {% endfor %}
-        </div>
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section" id="start">
+            {{ include('lab/_bar.html.twig', {number: '04', title: 'home.start'|trans, note: 'PHP 8.4+ · Composer · Docker'}) }}
+            <div class="start">
+                <div>
+                    <h2>{{ 'home.start_title'|trans|raw }}</h2>
+                    <p>{{ 'home.start_login'|trans|raw }}</p>
+                </div>
+                <pre class="command" tabindex="0"><code>composer install
+docker compose up -d   <span class="hl-comment"># {{ 'home.start_docker'|trans }}</span>
+symfony serve -d       <span class="hl-comment"># {{ 'home.start_server'|trans }}</span></code></pre>
+            </div>
+        </section>
+
+        <section class="section closing" aria-labelledby="closing-title">
+            <h2 id="closing-title">{{ 'home.closing'|trans }}</h2>
+            <a class="bip-button" href="{{ path('lab_example', {category: 'bac-a-sable'}) }}">{{ 'home.build_toast'|trans }}</a>
+        </section>
+
+        <footer class="home__footer">
+            <p>{{ 'home.footer'|trans }}</p>
+            <a href="https://packagist.org/packages/imamx95/bip">Packagist</a>
+            <a href="https://github.com/IMAMx39/bip-lab">GitHub</a>
+        </footer>
+    </div>
+
+    <div class="ruler" aria-hidden="true" data-controller="ruler" data-action="scroll@window->ruler#move:passive click->ruler#jump">
+        <div data-ruler-target="marks"></div>
+        <b data-ruler-target="needle"></b>
     </div>
 {% endblock %}

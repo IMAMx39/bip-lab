@@ -7,6 +7,9 @@ nav:
     examples: Examples
     home: Home
     menu: Menu
+    sections: 'Sections of the page'
+    demo: Demo
+    start: Start
 
 theme:
     label: Theme
@@ -15,16 +18,66 @@ theme:
     dark: Dark
 
 home:
-    title: 'Every Bip feature, with the code that runs it.'
+    title: 'Every Bip feature, with <b>the code that runs it.</b>'
     intro: 'Each example shows the code, read during the request, and a way to try it. Change the title of a toast in a controller, then reload: the new toast appears.'
     build_toast: 'Build a toast'
     launch_toast: 'Launch a toast'
-    spring: 'Spring of bip.yaml: stiffness %stiffness%, damping %damping%.'
-    edit_spring: 'Change it'
+    source: 'See it on GitHub'
     start: 'Start the lab'
+    start_title: 'Three commands, <b>and it runs.</b>'
     start_docker: 'the Mercure hub'
     start_server: 'the server and the Messenger worker'
     start_login: 'You must log in to use the real-time examples, with the password <code>demo</code>.'
+    closing: 'Build your first toast.'
+    footer: 'imamx95/bip, toasts, alerts and dialogs for Symfony UX. MIT license.'
+    examples:
+        title: '%count% pages <b>to try.</b>'
+        note: 'The code shown is the code that runs'
+    tuner:
+        name: Spring
+        title: 'Tune <b>the bounce.</b>'
+        note: 'The settings apply to the demo'
+        text: 'Each toast follows a damped spring. When it is interrupted, it keeps its momentum instead of starting again from zero.'
+        curve: 'Position of the toast over time'
+        final_position: 'final position'
+        presets: 'Ready-made settings'
+        default: Default
+        crisp: Crisp
+        slow: Slow
+        stiffness: Stiffness
+        damping: Damping
+        overshoot: overshoot
+        settle: 'to settle'
+        replay: Replay
+    shop:
+        live: 'Live demo'
+        fictional: 'Fictional shop'
+        name: 'My shop'
+        pages: 'Pages of the shop'
+        orders: Orders
+        articles: Products
+        customers: Customers
+        invoices: Invoices
+        paid: Paid
+        preparing: 'In preparation'
+        shipped: Shipped
+        in_stock: 'in stock'
+        delete_label: 'Delete %name%'
+        delete_title: 'Delete %reference%?'
+        delete_text: 'The order of %customer% will be removed from the list.'
+        restock_label: 'Restock %name%'
+        write_title: 'Write to %customer%'
+        message: Message
+        placeholder: 'Your order is ready.'
+        send: Send
+        download_label: 'Download %name%'
+        action_success: Success
+        action_error: Error
+        action_promise: Promise
+        action_progress: Progress
+        action_exception: 'Business exception'
+        action_confirm: Confirmation
+        see_code: 'See the code in the example'
 
 example:
     toc: 'On this page'

@@ -1,0 +1,55 @@
+{# Réglage du ressort (spring_lab_controller.js). Il part de celui de config/packages/bip.yaml. #}
+{% set spring = lab_spring() %}
+{% set presets = {
+    'bip.yaml': spring,
+    (('home.tuner.default')|trans): {stiffness: 380, damping: 30},
+    (('home.tuner.crisp')|trans): {stiffness: 900, damping: 60},
+    (('home.tuner.slow')|trans): {stiffness: 80, damping: 16},
+} %}
+
+<div data-controller="spring-lab" data-spring-lab-final-position-value="{{ 'home.tuner.final_position'|trans }}">
+    <div class="tuner">
+        <div class="tuner__plot">
+            <svg data-spring-lab-target="plot" role="img" aria-label="{{ 'home.tuner.curve'|trans }}"></svg>
+            <div class="tuner__track" data-spring-lab-target="track" aria-hidden="true">
+                <div class="bip-toast bip-toast--success" data-spring-lab-target="toast">
+                    <span class="bip-toast__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                    <div class="bip-toast__body"><p class="bip-toast__title">Commande enregistrée</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tuner__controls">
+            <div class="tuner__presets" role="group" aria-label="{{ 'home.tuner.presets'|trans }}">
+                {% for name, preset in presets %}
+                    <button type="button" data-spring-lab-target="preset" data-action="spring-lab#choose"
+                            data-spring-lab-stiffness-param="{{ preset.stiffness }}" data-spring-lab-damping-param="{{ preset.damping }}">{{ name }}</button>
+                {% endfor %}
+            </div>
+            <div>
+                <label for="spring-stiffness">{{ 'home.tuner.stiffness'|trans }} <output for="spring-stiffness" data-spring-lab-target="stiffnessOutput">{{ spring.stiffness }}</output></label>
+                <input type="range" id="spring-stiffness" min="50" max="1000" step="10" value="{{ spring.stiffness }}" data-spring-lab-target="stiffness" data-action="input->spring-lab#update change->spring-lab#play">
+            </div>
+            <div>
+                <label for="spring-damping">{{ 'home.tuner.damping'|trans }} <output for="spring-damping" data-spring-lab-target="dampingOutput">{{ spring.damping }}</output></label>
+                <input type="range" id="spring-damping" min="4" max="60" step="1" value="{{ spring.damping }}" data-spring-lab-target="damping" data-action="input->spring-lab#update change->spring-lab#play">
+            </div>
+            <div class="tuner__figures">
+                <p><strong data-spring-lab-target="overshoot"></strong> {{ 'home.tuner.overshoot'|trans }}</p>
+                <p><strong data-spring-lab-target="settle"></strong> {{ 'home.tuner.settle'|trans }}</p>
+            </div>
+            <button type="button" class="bip-button bip-button--primary" data-action="spring-lab#play">{{ 'home.tuner.replay'|trans }}</button>
+        </div>
+    </div>
+
+    <div class="example__code" data-controller="tabs" data-tabs-copied-value="{{ 'example.copied'|trans }}">
+        <div class="code-head">
+            <span class="tabs"><span class="tab">config/packages/bip.yaml</span></span>
+            <button type="button" class="copy" data-action="tabs#copy">
+                {{ include('lab/_icon.html.twig', {name: 'copy'}) }}
+                <span data-tabs-target="copyLabel" aria-live="polite">{{ 'example.copy'|trans }}</span>
+            </button>
+        </div>
+        <div class="code" data-tabs-target="panel"><pre tabindex="0"><code data-spring-lab-target="yaml"></code></pre></div>
+    </div>
+</div>

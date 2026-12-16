@@ -14,7 +14,8 @@
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body data-controller="menu" data-action="keydown.esc@document->menu#close turbo:before-cache@document->menu#close">
+    {% set is_home = app.request.attributes.get('_route') == 'lab_home' %}
+    <body {{ is_home ? 'class="is-home"' }} data-controller="menu" data-action="keydown.esc@document->menu#close click@document->menu#closeOutside turbo:before-cache@document->menu#close">
         <header class="topbar">
             <button type="button" class="burger" data-menu-target="button" data-action="menu#toggle"
                     aria-controls="menu" aria-expanded="false" aria-label="{{ 'nav.menu'|trans }}">{{ include('lab/_icon.html.twig', {name: 'menu'}) }}</button>
@@ -23,6 +24,14 @@
                 <span class="brand__lab">Lab</span>
             </a>
             <a class="topbar__version" href="https://packagist.org/packages/imamx95/bip">imamx95/bip 1.4</a>
+            {% if is_home %}
+                <nav class="topbar__links hud" aria-label="{{ 'nav.sections'|trans }}">
+                    <a href="#demo">{{ 'nav.demo'|trans }}</a>
+                    <a href="#spring">{{ 'home.tuner.name'|trans }}</a>
+                    <a href="#examples">{{ 'nav.examples'|trans }}</a>
+                    <a href="#start">{{ 'nav.start'|trans }}</a>
+                </nav>
+            {% endif %}
 
             <nav class="topbar__end" aria-label="{{ 'nav.account_label'|trans }}">
                 {{ include('lab/_theme_switch.html.twig') }}
@@ -41,10 +50,9 @@
                     {{ include('lab/_account_links.html.twig') }}
                 </div>
 
-                {% set is_home = app.request.attributes.get('_route') == 'lab_home' %}
                 <a class="sidebar__home" href="{{ path('lab_home') }}" {{ is_home ? 'aria-current="page"' }}>{{ 'nav.home'|trans }}</a>
                 {% for group, categories in lab_groups() %}
-                    <p class="sidebar__title">{{ ('group.' ~ group)|trans({}, 'catalog') }}</p>
+                    <p class="sidebar__title hud">{{ ('group.' ~ group)|trans({}, 'catalog') }}</p>
                     <div class="sidebar__group">
                         {% for slug in categories|keys %}
                             <a class="sidebar__link" href="{{ path('lab_example', {category: slug}) }}"
