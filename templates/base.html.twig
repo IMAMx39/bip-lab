@@ -10,6 +10,8 @@
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
         <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
         {{ include('lab/_theme_script.html.twig') }}
+        {# Statistiques Umami, sans cookie. data-domains : seules les visites du lab en ligne sont comptées, pas le poste local #}
+        <script defer src="https://stats.imamdev.fr/script.js" data-website-id="14d90614-9773-4106-bd47-98097740c51f" data-domains="bip-lab.imamdev.fr"></script>
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
