@@ -71,32 +71,40 @@ texte dans `catalog.fr.yaml` et `catalog.en.yaml`. Les icônes des pages sont da
 php bin/phpunit
 ```
 
-## Mise en ligne (Railway)
+## Mise en ligne (Coolify)
+
+Le lab est en ligne sur https://bip-lab.imamdev.fr, sur un serveur géré par [Coolify](https://coolify.io).
 
 Le `Dockerfile` construit une seule image : FrankenPHP sert le lab et le hub Mercure sur le même domaine, et
-`docker/start.sh` lance aussi le worker Messenger. `railway.json` dit à Railway d'utiliser ce `Dockerfile`.
+`docker/start.sh` lance aussi le worker Messenger. Le proxy de Coolify reçoit le HTTPS et transmet en HTTP au port
+`8080` du conteneur.
 
-1. Sur railway.com, créez un projet avec « Deploy from GitHub repo » et choisissez `bip-lab`.
-2. Dans *Settings > Networking*, cliquez sur « Generate Domain », avec le port `8080`.
-3. Dans *Variables*, ajoutez :
+1. Dans Coolify, créez une ressource « Public Git Repository » avec ce dépôt, la branche `master` et le build pack
+   « Dockerfile ».
+2. Donnez-lui le domaine du lab, sans `www`, et mettez `8080` dans « Ports Exposes ».
+3. Dans « Environment Variables », ajoutez :
 
    | Variable | Valeur |
    |---|---|
-   | `PORT` | `8080` |
-   | `APP_SECRET` | 32 caractères au hasard (`openssl rand -hex 16`) |
+   | `APP_SECRET` | 64 caractères au hasard (`openssl rand -hex 32`) |
    | `MERCURE_JWT_SECRET` | 64 caractères au hasard (`openssl rand -hex 32`) |
    | `MERCURE_URL` | `http://localhost:8080/.well-known/mercure` |
+   | `MERCURE_PUBLIC_URL` | `https://<domaine>/.well-known/mercure` |
+   | `MERCURE_JWT_ISSUER` | `https://<domaine>` |
+   | `DEFAULT_URI` | `https://<domaine>` |
    | `SYMFONY_TRUSTED_PROXIES` | `REMOTE_ADDR` |
 
-   `docker/start.sh` construit `DEFAULT_URI`, `MERCURE_JWT_ISSUER` et `MERCURE_PUBLIC_URL` à partir de
-   `RAILWAY_PUBLIC_DOMAIN`, que Railway fournit quand le service a un domaine public. Sur un autre hébergeur,
-   définissez-les vous-même.
+   `docker/start.sh` s'arrête si `MERCURE_PUBLIC_URL` n'a pas de domaine. Sans `SYMFONY_TRUSTED_PROXIES`, Symfony
+   croit la requête en HTTP : ses redirections passent par `http://` et ses cookies n'ont pas l'attribut `Secure`.
 
-Railway redéploie à chaque push sur `master`. Pour essayer l'image sur votre machine :
+Sans application GitHub, Coolify ne reçoit pas les push : cliquez sur « Deploy » après chaque mise à jour de
+`master`. Pour essayer l'image sur votre machine :
 
 ```bash
 docker build -t bip-lab-prod .
-docker run -p 8099:8080 -e APP_SECRET=… -e MERCURE_JWT_SECRET=… bip-lab-prod
+docker run -p 8099:8080 -e APP_SECRET=… -e MERCURE_JWT_SECRET=… \
+    -e MERCURE_URL=http://localhost:8080/.well-known/mercure \
+    -e MERCURE_PUBLIC_URL=http://localhost:8099/.well-known/mercure bip-lab-prod
 ```
 
 En HTTP local, les toasts temps réel ne marchent pas pour un utilisateur connecté : en production, le cookie
